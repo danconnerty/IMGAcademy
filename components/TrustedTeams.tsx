@@ -1,6 +1,7 @@
 
 import React from 'react';
 
+// The RFK mark is white-on-transparent, so it's rendered black to show on the light bar.
 const logos = [
     "/TeamLogos/RFK.png",
     "/TeamLogos/Appollon.png",
@@ -59,7 +60,7 @@ const TrustedTeams: React.FC = () => {
                                 loading="lazy"
                                 width="160"
                                 height="64"
-                                className="max-w-full max-h-full object-contain opacity-50 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110"
+                                className={`max-w-full max-h-full object-contain opacity-50 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110 ${src.includes('/RFK.') ? 'brightness-0' : ''}`}
                             />
                         </div>
                     ))}
