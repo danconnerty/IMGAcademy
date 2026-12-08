@@ -193,7 +193,7 @@ export const IntegrationFlow = () => (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
             <Node k="Channel 1 · NCSA" title="A stronger profile" body="A mental performance signal on the card college coaches already search. A reason to stay on a paid package." logo="/NCSA.jpg" />
             <Node k="Channel 2 · IMG Academy+" title="The report's next step" body="Personal Coach (from $799 for 6 sessions), Essentials ($120 a year) or another IMG program, one click from the report." logo="/IMGacademy+.png" />
-            <Node k="Channel 1 · NCSA" title="The $29 add-on" body="New revenue on free profiles. NTangible nets the wholesale rate and NCSA keeps the rest. Below-Great buyers flow into Channel 2 too." logo="/NCSA.jpg" />
+            <Node k="Channel 1 · NCSA" title="The $29 add-on" body="New revenue on free profiles, split on terms set in the agreement. Below-Great buyers flow into Channel 2 too." logo="/NCSA.jpg" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
             <Node k="Channel 3 · IMG Academy campus" title="Every campus program tested" body="Included at no cost while the integration runs. Not a revenue line." logo="/IMG.png" />

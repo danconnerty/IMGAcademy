@@ -135,36 +135,23 @@ const SampleReportModal = ({ onClose, onViewClutch, onViewNterpret }: { onClose:
 // --- ECONOMICS: THE NCSA MODEL ---
 // NTangible's margin comes out of every paid package (NCSA decides whether to change its prices).
 // Three silos, kept separate: NCSA, IMG Academy+ and IMG Academy's campus.
-// NCSA: an optional $29 add-on on free profiles (NTangible nets the wholesale rate, NCSA keeps the rest).
+// NCSA: an optional $29 add-on on free profiles (NCSA and NTangible split it on terms set in the agreement, NCSA keeps the rest).
 // IMG Academy+: athletes scoring below Great are offered mental performance coaching.
 // Campus: tested at no cost while the NCSA integration runs. No revenue line.
-type VolumeTier = { min: number; max: number; price: number; label: string };
-
-// NTangible wholesale per active paid member, per year (one assessment a year included)
-const VOLUME_TIERS: VolumeTier[] = [
-    { min: 0,       max: 100_000,  price: 10,  label: 'Entry' },
-    { min: 100_000, max: 250_000,  price: 8.5, label: 'Scale' },
-    { min: 250_000, max: Infinity, price: 7.5, label: 'Platform' },
-];
-
-const tierForVolume = (v: number): VolumeTier =>
-    VOLUME_TIERS.find(t => v >= t.min && v < t.max) ?? VOLUME_TIERS[VOLUME_TIERS.length - 1];
-
 // NCSA today, per NCSA on our last call: 375,000 active paid members, 4.5M profiles
 const NCSA_PAID = 375_000;
 const NCSA_PROFILES = 4_500_000;
 
 type ModelInputs = {
-    paid: number; profiles: number; addonUptakePct: number; addonRetail: number; addonWholesale: number;
+    paid: number; profiles: number; addonUptakePct: number; addonRetail: number;
     belowGreatPct: number; aplusUptakePct: number; packagePrice: number;
 };
 const DEFAULT_INPUTS: ModelInputs = {
-    paid: NCSA_PAID, profiles: NCSA_PROFILES, addonUptakePct: 2, addonRetail: 29, addonWholesale: 19,
+    paid: NCSA_PAID, profiles: NCSA_PROFILES, addonUptakePct: 2, addonRetail: 29,
     belowGreatPct: 77, aplusUptakePct: 3, packagePrice: 799,
 };
 
 const ncsaModel = (i: ModelInputs) => {
-    const tier = tierForVolume(i.paid);
     const freeProfiles = Math.max(0, i.profiles - i.paid);
     const addonBuyers = freeProfiles * (i.addonUptakePct / 100);
     const tested = i.paid + addonBuyers;
@@ -173,198 +160,19 @@ const ncsaModel = (i: ModelInputs) => {
     // IMG Academy+ Personal Coach: entry package is 6 x 40-minute sessions for $799 (imgacademy.com/personal-coach)
     const perFamily = i.packagePrice;
     const aplusRevenue = aplusFamilies * perFamily;
-    const addonKeep = addonBuyers * Math.max(0, i.addonRetail - i.addonWholesale);
-    const bundledCost = i.paid * tier.price;
-    // NCSA's own line: add-on revenue it keeps, less the assessment included in paid packages
-    const ncsaNet = addonKeep - bundledCost;
-    // Add-on uptake among free profiles at which NCSA's add-on share alone covers the included assessment
-    const keepPer = Math.max(0, i.addonRetail - i.addonWholesale);
-    const addonCoverPct = freeProfiles > 0 && keepPer > 0 ? (bundledCost / (freeProfiles * keepPer)) * 100 : 0;
-    return { tier, freeProfiles, addonBuyers, tested, belowGreat, aplusFamilies, aplusRevenue, addonKeep, bundledCost, ncsaNet, addonCoverPct };
+    return { freeProfiles, addonBuyers, tested, belowGreat, aplusFamilies, aplusRevenue };
 };
 
-const fmtUsd = (n: number) => `${n < 0 ? '-' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
 const fmtShort = (n: number) => {
     const a = Math.abs(n), sign = n < 0 ? '-' : '';
     return a >= 1_000_000 ? `${sign}$${(a / 1_000_000).toFixed(1)}M` : `${sign}$${Math.round(a / 1000).toLocaleString('en-US')}K`;
 };
 const fmtCount = (n: number) => Math.round(n).toLocaleString('en-US');
 
-const NumField = ({ label, value, onChange, step = 1, min = 0, max }: { label: string; value: number; onChange: (n: number) => void; step?: number; min?: number; max?: number }) => (
-    <label className="flex flex-col gap-1">
-        <span className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.16em]">{label}</span>
-        <input
-            type="number" min={min} max={max} step={step} value={value}
-            onChange={(e) => {
-                const v = parseFloat(e.target.value || '0');
-                onChange(Math.max(min, max !== undefined ? Math.min(max, v) : v));
-            }}
-            className="bg-transparent border-0 border-b border-line-strong px-0 py-2 text-right text-sm font-semibold text-ink tabular-nums focus:outline-none focus:border-ink"
-        />
-    </label>
-);
-
-const PricingCalculator = () => {
-    const [inp, setInp] = useState<ModelInputs>(DEFAULT_INPUTS);
-    const [showAdvanced, setShowAdvanced] = useState(false);
-    const set = (k: keyof ModelInputs) => (n: number) => setInp(prev => ({ ...prev, [k]: Number.isFinite(n) ? n : 0 }));
-    const m = ncsaModel(inp);
-    const fmtMoney = (n: number) => Number.isInteger(n) ? `${n}` : n.toFixed(2);
-    const fmtCompact = (n: number) => n >= 1_000_000 ? `${n / 1_000_000}M` : n >= 1000 ? `${(n / 1000).toLocaleString('en-US')}K` : `${n}`;
-    const fmtRange = (t: VolumeTier) => t.max === Infinity ? `${fmtCompact(t.min)}+` : `${fmtCompact(t.min)}–${fmtCompact(t.max)}`;
-
-    return (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32 scroll-mt-20" id="economics">
-            <div className="mb-12 sm:mb-16 max-w-2xl">
-                <p className="nt-kicker mb-3">The economics</p>
-                <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                    Run the numbers yourself. Every input is editable.
-                </h2>
-                <p className="text-lg text-body leading-relaxed">
-                    NCSA carries the integration: our margin comes out of every paid package, at a wholesale rate that
-                    drops with volume, and NCSA keeps its share of the $29 add-on on free profiles. IMG Academy+ gets
-                    the coaching leads at no cost. IMG Academy's campus is tested at no cost while NCSA is live.
-                </p>
-            </div>
-
-            {/* Wholesale tiers */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-10">
-                {VOLUME_TIERS.map((t) => (
-                    <div key={t.label} className={`bg-white p-6 sm:p-7 flex flex-col ${t.label === m.tier.label ? 'ring-1 ring-inset ring-ink' : ''}`}>
-                        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-ink mb-3">{t.label}{t.label === m.tier.label ? ' · NCSA today' : ''}</p>
-                        <p className="text-sm text-gray-brand tabular-nums mb-4">{fmtRange(t)} paid members</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">${fmtMoney(t.price)}</p>
-                        <p className="text-xs text-gray-brand">wholesale per paid member / year, one assessment included</p>
-                    </div>
-                ))}
-            </div>
-
-            {/* The live model */}
-            <div className="bg-white border border-line-strong rounded-card p-6 sm:p-10 mb-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong rounded-card overflow-hidden mb-8 border border-line-strong">
-                    {/* Silo 1: NCSA */}
-                    <div className="bg-white p-6 sm:p-7 flex flex-col">
-                        <img src="/NCSA.jpg" alt="NCSA" className="h-7 w-auto object-contain self-start mb-4" />
-                        <p className="nt-kicker mb-4">Channel 1 &middot; NCSA</p>
-                        <div className="space-y-3 text-sm tabular-nums mb-4">
-                            <div className="flex justify-between gap-3"><span className="text-body">$29 add-on, NCSA's share</span><span className="font-semibold text-ink">+{fmtShort(m.addonKeep)}</span></div>
-                            <div className="flex justify-between gap-3"><span className="text-body">Our margin, from paid packages</span><span className="font-semibold text-ink">{fmtShort(m.bundledCost)}</span></div>
-                            <div className="flex justify-between gap-3 pt-3 border-t border-line"><span className="text-ink font-semibold">Covered at</span><span className="font-semibold text-ink">${(m.tier.price / 12).toFixed(2)} / member / mo</span></div>
-                        </div>
-                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums mt-auto">
-                            {fmtCount(m.addonBuyers)} free profiles buy the add-on; NCSA keeps ${fmtMoney(inp.addonRetail - inp.addonWholesale)} of each ${inp.addonRetail}.
-                            {' '}{fmtCount(inp.paid)} paid members at ${fmtMoney(m.tier.price)} wholesale.
-                        </p>
-                    </div>
-                    {/* Silo 2: IMG Academy+ */}
-                    <div className="bg-white p-6 sm:p-7 flex flex-col">
-                        <img src="/IMGacademy+.png" alt="IMG Academy+" className="h-7 w-auto object-contain self-start mb-4" />
-                        <p className="nt-kicker mb-4">Channel 2 &middot; IMG Academy+</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">{fmtShort(m.aplusRevenue)}</p>
-                        <p className="text-[11px] text-gray-brand mb-4">coaching revenue / year &middot; cost to Academy+: $0</p>
-                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums mt-auto">
-                            {fmtCount(m.belowGreat)} athletes below Great, each offered coaching with their report &middot; {fmtCount(m.aplusFamilies)} families buy IMG's entry Personal Coach package: 6 sessions, ${fmtCount(inp.packagePrice)}.
-                        </p>
-                    </div>
-                    {/* Silo 3: IMG Academy campus */}
-                    <div className="bg-white p-6 sm:p-7 flex flex-col">
-                        <img src="/IMG.png" alt="IMG Academy" className="h-7 w-auto object-contain self-start mb-4" />
-                        <p className="nt-kicker mb-4">Channel 3 &middot; IMG Academy campus</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">$0</p>
-                        <p className="text-[11px] text-gray-brand mb-4">cost to the campus, while NCSA is live</p>
-                        <p className="text-[12px] text-gray-brand leading-relaxed mt-auto">
-                            Every IMG program tested, the coach and mental performance dashboard, and a study co-authored by IMG's staff. Included with the NCSA integration; not a revenue line.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="rounded-card border border-line-strong bg-chip/50 p-5 sm:p-6 mb-8">
-                    <p className="text-sm text-body leading-relaxed">
-                        <span className="font-semibold text-ink">How NCSA covers its line.</span>{' '}
-                        The included assessment costs NCSA ${fmtMoney(m.tier.price)} per paid member a year
-                        (${(m.tier.price / 12).toFixed(2)} a month). NCSA can absorb it, move package prices, or let the add-on
-                        carry it: NCSA's add-on share alone covers the whole cost once <span className="font-semibold text-ink tabular-nums">{m.addonCoverPct.toFixed(1)}%</span> of
-                        free profiles buy it, before any free profile that upgrades to a paid package.
-                    </p>
-                </div>
-
-                <div>
-                    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-3 gap-3 sm:gap-4">
-                        <label className="text-sm font-medium text-body">
-                            Active paid NCSA members
-                            <span className="ml-2 text-ink font-mono font-medium uppercase tracking-[0.16em] text-[11px]">
-                                {m.tier.label} &middot; ${fmtMoney(m.tier.price)} / yr
-                            </span>
-                        </label>
-                        <input
-                            type="number" min={0} max={1_000_000} value={inp.paid}
-                            onChange={(e) => set('paid')(Math.min(1_000_000, parseInt(e.target.value || '0', 10)))}
-                            className="w-full sm:w-44 bg-transparent border-0 border-b border-line-strong px-0 py-2 text-right text-xl sm:text-2xl font-semibold text-ink tracking-tightest tabular-nums focus:outline-none focus:border-ink"
-                        />
-                    </div>
-                    <input
-                        type="range" min={0} max={1_000_000} step={5000} value={inp.paid}
-                        onChange={(e) => set('paid')(parseInt(e.target.value, 10))}
-                        className="nt-range w-full"
-                    />
-                    <div className="flex flex-wrap items-center gap-2 mt-4">
-                        {[100_000, 250_000, NCSA_PAID, 500_000, 1_000_000].map(n => (
-                            <button
-                                key={n}
-                                onClick={() => set('paid')(n)}
-                                className={`px-3.5 py-1.5 rounded-pill border font-mono text-[11px] font-medium tracking-[0.08em] transition-colors duration-150 ease-nt tabular-nums ${
-                                    inp.paid === n ? 'bg-ink text-white border-ink' : 'bg-white text-body border-line-strong hover:border-ink hover:text-ink'
-                                }`}
-                            >
-                                {n === NCSA_PAID ? '375K · today' : fmtCompact(n)}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                <p className="text-[12px] text-gray-brand leading-relaxed mt-6 pt-5 border-t border-line">
-                    Only IMG's entry Personal Coach package is modeled (6 sessions, $799; larger packages run to 24
-                    sessions for $2,599). Essentials ($120 a year), IMG Academy camps, and an optional second assessment
-                    at six months with a second Academy+ offer are upside on top. Elevate academy licenses are on the Elevate tab. Settlement is
-                    monthly on completed assessments.
-                </p>
-            </div>
-
-            {/* ASSUMPTIONS */}
-            <div className="bg-white border border-line-strong rounded-card p-5 sm:p-6">
-                <button
-                    onClick={() => setShowAdvanced(!showAdvanced)}
-                    className="font-mono text-[11px] font-medium text-gray-brand hover:text-ink uppercase tracking-[0.16em] transition-colors flex items-center gap-2"
-                >
-                    <span>{showAdvanced ? '−' : '+'}</span> Assumptions behind the model
-                </button>
-                {!showAdvanced && (
-                    <p className="text-[11px] text-gray-brand mt-2 leading-relaxed">
-                        {fmtCount(inp.profiles)} total profiles &middot; {inp.addonUptakePct}% of free profiles buy the ${inp.addonRetail} add-on
-                        (NTangible nets ${inp.addonWholesale}, NCSA keeps the rest) &middot; {inp.belowGreatPct}% of athletes score below Great &middot; {inp.aplusUptakePct}% of
-                        them buy a ${fmtCount(inp.packagePrice)} Personal Coach package (6 sessions).
-                    </p>
-                )}
-                {showAdvanced && (
-                    <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <NumField label="Total profiles" value={inp.profiles} onChange={set('profiles')} step={100_000} />
-                        <NumField label="Add-on uptake %" value={inp.addonUptakePct} onChange={set('addonUptakePct')} step={0.5} max={100} />
-                        <NumField label="Add-on retail $" value={inp.addonRetail} onChange={set('addonRetail')} />
-                        <NumField label="NTangible net $" value={inp.addonWholesale} onChange={set('addonWholesale')} />
-                        <NumField label="Below Great %" value={inp.belowGreatPct} onChange={set('belowGreatPct')} max={100} />
-                        <NumField label="A+ uptake %" value={inp.aplusUptakePct} onChange={set('aplusUptakePct')} step={0.5} max={100} />
-                        <NumField label="Coach package $" value={inp.packagePrice} onChange={set('packagePrice')} step={50} />
-                    </div>
-                )}
-            </div>
-        </section>
-    );
-};
-
 // --- IMG ACADEMY DIGITAL SURFACES ---
 const SURFACES: { name: string; blurb: string; logo?: string; motion: 'testing' | 'distribution' | 'funnel' }[] = [
     { name: 'NCSA', motion: 'testing', blurb: 'One assessment a year in every paid package, on the profile and in the coach view. A $29 add-on button on every free profile.', logo: '/NCSA.jpg' },
-    { name: 'SportsRecruits', motion: 'testing', blurb: 'The same integration extends across SportsRecruits’ club and high school audience. More volume moves NCSA down the wholesale tiers.', logo: '/Sportsrecruits.png' },
+    { name: 'SportsRecruits', motion: 'testing', blurb: 'The same integration extends across SportsRecruits’ club and high school audience. More athletes, same integration.', logo: '/Sportsrecruits.png' },
     { name: 'Elevate by IMG Academy', motion: 'distribution', blurb: 'Bundled into every Elevate academy license. Every athlete at every partner school gets an NCSA profile and a sport-specific assessment - the B2B distribution play that opens the TAM.', logo: '/IMGElevate.png' },
     { name: 'IMG Academy+', motion: 'funnel', blurb: 'Every athlete below Great gets an offer of Academy+ coaching with their report. Warm, scored leads for IMG\'s mental performance coaches, at no added outreach cost.', logo: '/IMGacademy+.png' },
 ];
@@ -888,7 +696,7 @@ const TodayVsBuild = () => (
                         'Clutch Factor™ and NTerpret™, live in 11 sports, about 15 minutes on any phone',
                         '7,000+ assessments and 1.2M data points, with 40+ collegiate programs',
                         'Athlete reports and the coach dashboard (open IMG Academy\'s version above)',
-                        '10 published white papers, and a manuscript in preparation for peer review',
+                        '10 published white papers, with a peer-review submission coming soon',
                     ].map(t => (
                         <li key={t} className="flex gap-2.5 text-[15px] text-body leading-relaxed"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" />{t}</li>
                     ))}
@@ -913,7 +721,7 @@ const TodayVsBuild = () => (
 );
 
 // --- REVENUE CHANNELS + MOCK PROJECTIONS ---
-const CAMPERS = 5_000; // placeholder until IMG shares camp volume
+const CAMPERS = 5_000; // projected campers a year across IMG Academy's events and sports (Dan)
 type Scenario = { key: string; label: string; addon: number; aplus: number; camp: number };
 const SCENARIOS: Scenario[] = [
     { key: 'x', label: 'Conservative', addon: 1, aplus: 1, camp: 2 },
@@ -939,8 +747,8 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
     const oneIn = (pct: number) => `about 1 in ${Math.round(100 / pct)}`;
     const perWeek = (n: number) => `about ${fmtCount(n / 52)} a week`;
     const bars = [
-        { ch: 'NCSA', line: '$29 add-on, NCSA\'s share', v: x.addonKeep, max: rows[2].addonKeep,
-          ctx: `${fmtCount(x.addonBuyers)} free-profile families buy the add-on, ${oneIn(sc.addon)}. NCSA keeps $${DEFAULT_INPUTS.addonRetail - DEFAULT_INPUTS.addonWholesale} of each.` },
+        { ch: 'NCSA', line: '$29 add-on sales', v: x.addonBuyers * DEFAULT_INPUTS.addonRetail, max: rows[2].addonBuyers * DEFAULT_INPUTS.addonRetail,
+          ctx: `${fmtCount(x.addonBuyers)} free-profile families buy the add-on, ${oneIn(sc.addon)}. NCSA's share of each sale is set in the agreement.` },
         { ch: 'IMG Academy+', line: 'Personal Coach, from paid NCSA members', v: x.paidAplus, max: rows[2].paidAplus,
           ctx: `${fmtCount(x.paidFamilies)} families buy a $799 package, ${oneIn(sc.aplus)} of paid members below Great. That is ${perWeek(x.paidFamilies)}.` },
         { ch: 'IMG Academy+', line: 'Personal Coach, from $29 add-on buyers', v: x.addonAplus, max: rows[2].addonAplus,
@@ -952,7 +760,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
     const channels = [
         {
             n: 'Channel 1', name: 'NCSA', logo: '/NCSA.jpg',
-            how: `One assessment a year in every paid package, for ${fmtCount(NCSA_PAID)} paid members. Our margin comes out of the package at $${base.tier.price.toFixed(2)} wholesale; pricing stays NCSA's call. On the 4.1M free profiles, a $29 "Complete your profile" add-on: NTangible nets the wholesale rate, NCSA keeps the rest.`,
+            how: `One assessment a year in every paid package, for ${fmtCount(NCSA_PAID)} paid members. Our margin comes out of the package at a per-member rate set in the agreement; pricing stays NCSA's call. On the 4.1M free profiles, a $29 "Complete your profile" add-on: NCSA and NTangible split it on terms set in the agreement, NCSA keeps the rest.`,
             earns: 'Add-on revenue, and free profiles one step closer to paid',
         },
         {
@@ -1054,8 +862,8 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                     </div>
                     <div className="bg-white p-4 sm:p-5">
                         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">NCSA's cost, our margin</p>
-                        <p className="text-ink font-semibold tabular-nums">{fmtShort(x.bundledCost)} a year</p>
-                        <p className="text-[13px] text-body mt-1 tabular-nums">${x.tier.price.toFixed(2)} per paid member, or ${(x.tier.price / 12).toFixed(2)} a month. The same in every scenario.</p>
+                        <p className="text-ink font-semibold">Set in the agreement</p>
+                        <p className="text-[13px] text-body mt-1">A per-member rate out of each paid package. The same in every scenario.</p>
                     </div>
                 </div>
             </div>
@@ -1076,7 +884,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                     </thead>
                     <tbody className="divide-y divide-line">
                         {[
-                            { ch: 'NCSA', line: '$29 add-on, NCSA\'s share', v: rows.map(x => fmtShort(x.addonKeep)), sub: SCENARIOS.map(sc => `${sc.addon}% of free profiles`) },
+                            { ch: 'NCSA', line: '$29 add-on sales', v: rows.map(x => fmtShort(x.addonBuyers * DEFAULT_INPUTS.addonRetail)), sub: SCENARIOS.map(sc => `${sc.addon}% of free profiles`) },
                             { ch: 'IMG Academy+', line: 'Personal Coach, from paid NCSA members', v: rows.map(x => fmtShort(x.paidAplus)), sub: SCENARIOS.map((sc, i) => `${sc.aplus}% of below Great · ${fmtCount(rows[i].paidFamilies)} families`) },
                             { ch: 'IMG Academy+', line: 'Personal Coach, from $29 add-on buyers', v: rows.map(x => fmtShort(x.addonAplus)), sub: SCENARIOS.map((sc, i) => `${sc.aplus}% of below Great · ${fmtCount(rows[i].addonFamilies)} families`) },
                             { ch: 'IMG Academy camps', line: 'Personal Coach, from camp reports', v: rows.map(x => fmtShort(x.campRevenue)), sub: SCENARIOS.map((sc, i) => `${sc.camp}% of below Great · ${fmtCount(rows[i].campFamilies)} families`) },
@@ -1095,18 +903,6 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                                 ))}
                             </tr>
                         ))}
-                        <tr className="border-t border-line-strong">
-                            <td className="p-4 sm:p-5 align-top">
-                                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">NCSA's cost</p>
-                                <p className="text-ink font-semibold">Our margin, from paid packages</p>
-                            </td>
-                            {rows.map((x, i) => (
-                                <td key={i} className={`p-4 sm:p-5 text-right align-top ${i === 1 ? 'bg-chip/50' : ''}`}>
-                                    <p className="text-xl sm:text-2xl font-semibold text-ink tracking-tightest">{fmtShort(x.bundledCost)}</p>
-                                    <p className="text-[11px] text-gray-brand mt-1">${x.tier.price.toFixed(2)} per paid member, or ${(x.tier.price / 12).toFixed(2)} a month</p>
-                                </td>
-                            ))}
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -1114,9 +910,8 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
             <p className="text-[12px] text-gray-brand leading-relaxed mt-4 max-w-4xl">
                 Assumptions: {DEFAULT_INPUTS.belowGreatPct}% of athletes score below Great (75 to 80% in our data). Personal Coach
                 is modeled at IMG's entry package only, $799 for 6 sessions; larger packages, Essentials, camp upgrades and an
-                optional six-month retest are not counted. Camps assume {fmtCount(CAMPERS)} campers a year, a placeholder until
-                IMG shares camp volume. NCSA's add-on share is ${DEFAULT_INPUTS.addonRetail - DEFAULT_INPUTS.addonWholesale} of each $29.
-                {' '}<button onClick={() => onOpenTab('economics')} className="nt-btn-link !inline-flex">Change the inputs <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
+                optional six-month retest are not counted. Camps assume {fmtCount(CAMPERS)} campers a year across IMG Academy's
+                events and sports. The add-on split and NCSA's per-member rate are set in the agreement.
             </p>
         </section>
         </>
@@ -1232,7 +1027,7 @@ const WhyNow = () => (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
                 {[
                     { k: 'Faster than a build', t: 'Live in weeks, not years', b: 'Eleven sports, scoring, reports and the coach dashboard already run in production. An internal build spends its first year and a half collecting data we already have.' },
-                    { k: 'Low cost to add', t: 'Carried by NCSA\'s own add-on', b: 'The wholesale rate comes out of package revenue. The $29 add-on is new revenue on profiles that pay nothing today, and NCSA\'s share of it can cover the included assessment on its own.' },
+                    { k: 'Low cost to add', t: 'Carried by NCSA\'s own add-on', b: 'Our margin comes out of package revenue at a per-member rate set in the agreement. The $29 add-on is new revenue on profiles that pay nothing today.' },
                     { k: 'Ahead for years', t: 'A lead competitors have to chase', b: 'Every year of testing on NCSA profiles is data no other platform has. Mental performance becomes part of what an NCSA profile means.' },
                 ].map(c => (
                     <div key={c.k} className="bg-white p-6 sm:p-7">
@@ -1891,7 +1686,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
         );
 
       case 'economics':
-        return <PricingCalculator />;
+        return null;
 
       case 'activation':
         return (
@@ -2034,7 +1829,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <div>
                               <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest tabular-nums mb-1">10</p>
                               <p className="text-sm text-ink font-semibold mb-1">Published white papers</p>
-                              <p className="text-[12px] text-gray-brand leading-relaxed">At ntangible.co/research, each with its sample and limits, and a manuscript in preparation for peer review.</p>
+                              <p className="text-[12px] text-gray-brand leading-relaxed">At ntangible.co/research, each with its sample and limits, with a peer-review submission coming soon.</p>
                           </div>
                           <div>
                               <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest tabular-nums mb-1">60d &middot; 18mo</p>
@@ -2080,7 +1875,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               <div>
                                   <p className="text-ink text-base font-semibold mb-0.5">Sign the Letter of Intent</p>
                                   <p className="text-sm text-body leading-relaxed">
-                                      Non-binding except for the wholesale tier, exclusivity through
+                                      Non-binding except for the per-member rate, exclusivity through
                                       formal-contract negotiation, and confidentiality. Terms sent within 48
                                       hours of the pilot readout, with one IMG engineering point of contact named.
                                   </p>
@@ -2320,11 +2115,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           {/* 04-05 REVENUE: channels and mock projections */}
           <RevenueLines onOpenTab={goTo} />
 
-          {showCalc && (
-              <div id="calculator" className="scroll-mt-20">
-                  <PricingCalculator />
-              </div>
-          )}
 
           <TodayVsBuild />
 
@@ -2334,7 +2124,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               title="Pilot first. Then the full integration."
               steps={[
                   { title: 'Run the pilot', body: 'A group of NCSA athletes in the sports NCSA picks take the assessment. NCSA sees the data on the profile, in the coach view and in Academy+ take-up.' },
-                  { title: 'Sign the Letter of Intent', body: 'Wholesale tier, exclusivity through contract negotiation, and confidentiality. Terms within 48 hours of the pilot readout.' },
+                  { title: 'Sign the Letter of Intent', body: 'Per-member rate, exclusivity through contract negotiation, and confidentiality. Terms within 48 hours of the pilot readout.' },
                   { title: 'Integrate in 60 days', body: 'First sport ships within 7 days of the LOI. $0 to NCSA until launch; billing starts on the first completed assessment.' },
               ]}
               cta="Scope the pilot"
@@ -2361,9 +2151,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <li><a href="#flow" className="text-body hover:text-ink transition-colors">The downstream flow</a></li>
                           <li><a href="#revenue" className="text-body hover:text-ink transition-colors">Revenue channels</a></li>
                           <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
-                          <li><a href="#research" className="text-body hover:text-ink transition-colors">Research</a></li>
+                          <li><a href="#score" className="text-body hover:text-ink transition-colors">Behind the score</a></li>
                           <li><a href="/academy" className="text-body hover:text-ink transition-colors">IMG Academy campus</a></li>
-                          <li><a href="/research" className="text-body hover:text-ink transition-colors">Research &amp; team</a></li>
+                          <li><a href="/research" className="text-body hover:text-ink transition-colors">Team &amp; research</a></li>
                       </ul>
                   </div>
                   <div>
@@ -2376,7 +2166,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div>
                       <p className="font-mono text-[11px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-4">Talk to us</p>
                       <ul className="space-y-2.5 text-sm">
-                          <li><button onClick={() => setShowBooking(true)} className="text-body hover:text-ink transition-colors">Continue the conversation</button></li>
+                          <li><button onClick={() => setShowBooking(true)} className="text-left text-body hover:text-ink transition-colors">Continue the conversation</button></li>
                           <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3LjW05Oh31wfOjM-RObbAZ1bJvyab8zIrcm9zamfhpeK31Z9qIhp7FYDr-oKFLwkJqxrxYbzva" target="_blank" rel="noopener noreferrer" className="text-body hover:text-ink transition-colors">Contact NTangible</a></li>
                       </ul>
                   </div>

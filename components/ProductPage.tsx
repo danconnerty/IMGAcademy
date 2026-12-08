@@ -48,7 +48,7 @@ const QUADRANTS = [
     { name: 'Trust / Anchors', rule: 'Clutch 750+, alignment 62.5%+', body: 'The players the staff can lean on late in games.' },
     { name: 'High Reward / High Maintenance', rule: 'Clutch 750+, alignment under 62.5%', body: 'Strong under pressure, coached differently.' },
     { name: 'Culture Carriers', rule: 'Clutch under 750, alignment 62.5%+', body: 'Aligned with the staff, with room to build under pressure.' },
-    { name: 'Close Eye', rule: 'Clutch under 750, alignment under 62.5%', body: 'Where development and communication time goes first.' },
+    { name: 'At Risk', rule: 'Clutch under 750, alignment under 62.5%', body: 'Where development and communication time goes first.' },
 ];
 const FEATURES: { icon: React.ElementType; title: string; body: string; shot?: string }[] = [
     { icon: LayoutGrid, title: 'Roster', body: 'Every team, with each player\'s Clutch Factor™ and alignment, filtered by position, coach, testing round and class.', shot: '/shots/img-demo/team-football.webp' },
@@ -79,12 +79,14 @@ const Ticks = ({ items }: { items: string[] }) => (
 const Scale = ({ tiers, title }: { tiers: { label: string; span: string }[]; title: string }) => (
     <div>
         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">{title}</p>
-        <div className="grid grid-cols-5 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-5 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
             {tiers.map((t, i) => (
-                <div key={t.label} className="bg-white p-3 sm:p-4">
-                    <div className="flex gap-0.5 mb-2.5">{[0, 1, 2, 3, 4].map(j => <span key={j} className="h-1.5 flex-1 rounded-full bg-chip overflow-hidden">{j <= i && <span className="block h-full bg-ink nt-grow" style={{ transitionDelay: `${300 + i * 120 + j * 60}ms` }} />}</span>)}</div>
-                    <p className="text-ink text-[13px] sm:text-sm font-semibold leading-tight">{t.label}</p>
-                    <p className="font-mono text-[10px] text-gray-brand tabular-nums mt-0.5">{t.span}</p>
+                <div key={t.label} className="bg-white px-4 py-3 sm:p-4 min-w-0 flex sm:block items-center gap-4">
+                    <div className="flex gap-0.5 sm:mb-2.5 w-20 sm:w-auto shrink-0">{[0, 1, 2, 3, 4].map(j => <span key={j} className="h-1.5 flex-1 rounded-full bg-chip overflow-hidden">{j <= i && <span className="block h-full bg-ink nt-grow" style={{ transitionDelay: `${300 + i * 120 + j * 60}ms` }} />}</span>)}</div>
+                    <div className="flex-1 flex sm:block items-baseline justify-between gap-3">
+                        <p className="text-ink text-sm font-semibold leading-tight">{t.label}</p>
+                        <p className="font-mono text-[10px] text-gray-brand tabular-nums sm:mt-0.5">{t.span}</p>
+                    </div>
                 </div>
             ))}
         </div>
@@ -325,7 +327,7 @@ const ProductPage: React.FC = () => {
                         <a href="/product" className="hover:text-ink">Product</a>
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy</a>
-                        <a href="/research" className="hover:text-ink">Research &amp; team</a>
+                        <a href="/research" className="hover:text-ink">Team &amp; research</a>
                     </div>
                 </div>
             </footer>

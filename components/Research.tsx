@@ -158,19 +158,19 @@ export const ResearchNumbers: React.FC = () => (
                     <table className="w-full text-sm">
                         <thead>
                             <tr className="text-left border-b border-line">
-                                <th className="px-5 sm:px-8 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand">750+ against below 750</th>
-                                <th className="px-3 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand text-right">Athletes</th>
+                                <th className="pl-5 pr-2 sm:px-8 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand">750+ vs below 750</th>
+                                <th className="hidden sm:table-cell px-3 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand text-right">Athletes</th>
                                 <th className="px-3 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand text-right">Prodiscore</th>
-                                <th className="px-5 sm:px-8 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand text-right">NIL estimate</th>
+                                <th className="pr-5 pl-2 sm:px-8 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand text-right">NIL</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-line">
                             {BY_GROUP.map(g => (
                                 <tr key={g.group}>
-                                    <td className="px-5 sm:px-8 py-3 text-ink font-semibold">{g.group}</td>
-                                    <td className="px-3 py-3 text-right font-mono text-[12px] text-gray-brand tabular-nums">{g.n}</td>
+                                    <td className="pl-5 pr-2 sm:px-8 py-3 text-ink font-semibold">{g.group}<span className="sm:hidden block font-mono text-[10px] font-normal text-gray-brand mt-0.5">n = {g.n}</span></td>
+                                    <td className="hidden sm:table-cell px-3 py-3 text-right font-mono text-[12px] text-gray-brand tabular-nums">{g.n}</td>
                                     <td className="px-3 py-3 text-right text-ink font-semibold tabular-nums">{g.score}</td>
-                                    <td className="px-5 sm:px-8 py-3 text-right text-ink text-lg font-semibold tracking-tightest tabular-nums">{g.nil}</td>
+                                    <td className="pr-5 pl-2 sm:px-8 py-3 text-right text-ink text-lg font-semibold tracking-tightest tabular-nums">{g.nil}</td>
                                 </tr>
                             ))}
                         </tbody>

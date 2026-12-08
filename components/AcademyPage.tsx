@@ -184,7 +184,7 @@ const AcademyPage: React.FC = () => {
                         <a href="/product" className="hover:text-ink">Product</a>
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy campus</a>
-                        <a href="/research" className="hover:text-ink">Research &amp; team</a>
+                        <a href="/research" className="hover:text-ink">Team &amp; research</a>
                     </div>
                 </div>
             </footer>
