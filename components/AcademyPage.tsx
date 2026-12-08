@@ -5,8 +5,9 @@ import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
 import {
-    Logo, BookingModal, DashboardShots, RecruitingCorrelations, AssessmentShowcase, IMG_DASHBOARD_URL, PageSwitch, AboutNTangible,
+    Logo, BookingModal, RecruitingCorrelations, IMG_DASHBOARD_URL, PageSwitch,
 } from './LandingPage';
+import { CredibilityStrip, VoiceProduct, Walkthroughs, TeamStrip } from './Pitch';
 
 // IMG Academy campus proposal. Audience: IMG's Athletic & Personal Development leadership and the
 // mental performance staff. Campus access is included at no cost, contingent on the NCSA integration.
@@ -18,13 +19,6 @@ const GETS: { icon: React.ElementType; title: string; body: string }[] = [
     { icon: Tent, title: 'Reports for camp families', body: 'Campers get a report their parents can read, with a next step IMG chooses: Personal Coach, Essentials or a Total Athlete week.' },
     { icon: GraduationCap, title: 'A study IMG co-authors', body: 'IMG\'s mental performance staff help design a study on campus and co-author it, with early access to our manuscript before it goes to peer review.' },
     { icon: ShieldCheck, title: 'IMG\'s staff stay in control', body: 'Your mental performance staff decide what athletes and families see, how it is worded, and where each report points next.' },
-];
-
-const WEEK: { when: string; title: string; body: string }[] = [
-    { when: 'Intake', title: 'Start the first session on the work', body: 'The athlete takes the assessment when they arrive. The mental performance coach opens the first conversation already knowing how they handle pressure and how they like to be coached.' },
-    { when: 'Preseason', title: 'Give every coach the Team Read', body: 'A written read of each roster: where the team stands under pressure by class and position, and which athletes need a different kind of support.' },
-    { when: 'In season', title: 'Use it in practice and in games', body: 'Coaches and staff use the read for pressure reps, late-game roles and how to talk to each athlete. Your staff judge what carries onto the field.' },
-    { when: 'Every 6 to 12 months', title: 'Retest and review together', body: 'A fresh read with the family\'s consent, reviewed with the athlete as a development conversation. Never sold as a second try at a better number.' },
 ];
 
 const SAFEGUARDS: string[] = [
@@ -88,6 +82,10 @@ const AcademyPage: React.FC = () => {
 
                 <div className="w-full mb-16 sm:mb-20"><TrustedTeams /></div>
 
+                <CredibilityStrip />
+
+                <VoiceProduct onTry={() => setShowTestDrive(true)} onClutch={() => setShowClutch(true)} onNterpret={() => setShowNterpret(true)} />
+
                 {/* WHAT THE CAMPUS GETS */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
                     <div className="mb-10 sm:mb-12 max-w-2xl">
@@ -106,31 +104,6 @@ const AcademyPage: React.FC = () => {
                                 <g.icon size={22} strokeWidth={1.8} className="text-ink mb-4" />
                                 <p className="text-ink text-base font-semibold mb-2">{g.title}</p>
                                 <p className="text-gray-brand text-sm leading-relaxed">{g.body}</p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* THE PRODUCT */}
-                <AssessmentShowcase kicker="The product" onViewNterpret={() => setShowNterpret(true)} onViewClutch={() => setShowClutch(true)} />
-
-                {/* DASHBOARD */}
-                <DashboardShots />
-
-                {/* HOW THE STAFF USE IT */}
-                <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
-                    <div className="mb-10 sm:mb-12 max-w-2xl">
-                        <p className="nt-kicker mb-3">How the staff use it</p>
-                        <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                            From intake to the retest.
-                        </h2>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
-                        {WEEK.map(w => (
-                            <div key={w.when} className="bg-white p-6">
-                                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">{w.when}</p>
-                                <p className="text-ink text-base font-semibold mb-2 leading-snug">{w.title}</p>
-                                <p className="text-gray-brand text-sm leading-relaxed">{w.body}</p>
                             </div>
                         ))}
                     </div>
@@ -160,7 +133,9 @@ const AcademyPage: React.FC = () => {
                 {/* RESEARCH */}
                 <RecruitingCorrelations />
 
-                <AboutNTangible />
+                <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
+
+                <TeamStrip />
 
                 {/* PILOT */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">

@@ -9,6 +9,7 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
+import { CredibilityStrip, VoiceProduct, Walkthroughs, TeamStrip, NextSteps } from './Pitch';
 
 interface LandingPageProps {
   onEnter: (orgName: string, initialView?: ViewType) => void;
@@ -435,7 +436,7 @@ export const AssessmentShowcase: React.FC<{ onViewNterpret: () => void; onViewCl
                 situations and pressure scenarios, usually by talking through what they would do and why, with typing
                 available instead. A scoring model developed with NTangible's psychologists reads those answers and
                 returns two outputs: the Clutch Factor™ score from 1 to 1000, and the NTerpret™ profile of how the
-                athlete learns, communicates and approaches competition. There is no hardware, wearable or scan.
+                athlete learns, communicates and approaches competition. There is no hardware, wearable or scan, and results come from what the athlete says, not from the sound of their voice.
             </p>
         </div>
 
@@ -1124,7 +1125,7 @@ const LeadGenReport = () => {
         { name: 'IMG Academy Total Athlete camp', note: 'A week on campus with a daily mental performance specialization', price: 'Dates & pricing from IMG', cta: 'See camps', primary: false },
     ];
     return (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="leadgen">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 <div className="lg:col-span-5">
                     <p className="nt-kicker mb-3">Lead generation, built into the report</p>
@@ -1260,6 +1261,12 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
   const [showBooking, setShowBooking] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
   const [activeTab, setActiveTab] = useState<TabId>('coaches');
+  const [showCalc, setShowCalc] = useState(false);
+  const goTo = (id: TabId) => {
+    if (id === 'economics') setShowCalc(true);
+    const target = id === 'economics' ? 'calculator' : id === 'academy-plus' ? 'leadgen' : 'revenue';
+    window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
 
   useEffect(() => {
     setIsLoaded(true);
@@ -2211,13 +2218,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                       className="h-20 sm:h-24 w-auto object-contain"
                   />
               </div>
-              <div className={`flex justify-center mb-8 ${isLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500`}>
-                  <div className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-pill border border-line-strong bg-white">
-                      <img src="/ysbr.png" alt="Youth Sports Business Report" className="h-5 w-5 object-contain rounded-full" />
-                      <span className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">Youth Sports Business Report &middot; 2026 Rising Star Award</span>
-                  </div>
-              </div>
-
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tightest mb-6 leading-[1.02] text-ink">
                   A mental performance assessment in <span className="text-ink">every paid NCSA package.</span>
               </h1>
@@ -2259,7 +2259,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                       Open IMG Academy's dashboard
                   </a>
                   <button
-                    onClick={() => handleTabChange('economics')}
+                    onClick={() => document.getElementById('projections')?.scrollIntoView({ behavior: 'smooth' })}
                     className="nt-btn-link"
                   >
                       Run the numbers
@@ -2272,108 +2272,52 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               <TrustedTeams />
           </div>
 
-          {/* 01 THE PRODUCT */}
-          <AssessmentShowcase
-              onViewNterpret={() => setShowNterpretReport(true)}
-              onViewClutch={() => setShowClutchReport(true)}
+          {/* CREDIBILITY + TRUSTED BY */}
+          <CredibilityStrip />
+
+          {/* THE PRODUCT: verbal, 20 languages, any phone */}
+          <VoiceProduct
+              onTry={() => setShowTestDrive(true)}
+              onClutch={() => setShowClutchReport(true)}
+              onNterpret={() => setShowNterpretReport(true)}
           />
 
-          {/* 02 HOW IT INTEGRATES */}
+          {/* HOW IT PLUGS INTO NCSA */}
           <PartnerProperties />
           <TodayVsBuild />
 
-          {/* 03 REVENUE CHANNELS + 04 MOCK PROJECTIONS */}
-          <RevenueLines onOpenTab={handleTabChange} />
+          {/* REVENUE: channels and mock projections */}
+          <RevenueLines onOpenTab={goTo} />
+
+          {showCalc && (
+              <div id="calculator" className="scroll-mt-20">
+                  <PricingCalculator />
+              </div>
+          )}
+
+          {/* THE ACADEMY+ LEAD ENGINE */}
+          <LeadGenReport />
+
+          {/* RESEARCH */}
+          <RecruitingCorrelations />
+
+          {/* SEE IT WORKING */}
+          <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
 
           <WhyNow />
 
-          {/* RECRUITING CORRELATIONS (proof-of-value) */}
-          <DashboardShots />
+          <TeamStrip />
 
-          <RecruitingCorrelations />
-
-          <AboutNTangible />
-
-          {/* INSET TABBED SECTION */}
-          <div className="mb-24 sm:mb-32">
-              {/* Section intro - signposts the shift from product/proof into deal arguments */}
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10 sm:mb-12">
-                  <p className="nt-kicker mb-3">Where the value lives</p>
-                  <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                      The five arguments for NCSA and IMG to integrate.
-                  </h2>
-                  <p className="text-lg text-body leading-relaxed max-w-3xl">
-                      Coach moat. Distribution play. Academy+ lead engine. Economics. Rollout.
-                  </p>
-              </div>
-
-              {/* Sticky inset tab bar */}
-              <div
-                  ref={tabSectionRef}
-                  className="sticky top-16 z-40 scroll-mt-16 bg-paper/90 backdrop-blur-xl border-y border-line"
-              >
-                  <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-                      <div className="overflow-x-auto lp-no-scrollbar">
-                          <div className="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-pill border border-line-strong bg-white">
-                              {TABS.map((t, i) => (
-                                  <button
-                                      key={t.id}
-                                      onClick={() => handleTabChange(t.id)}
-                                      className={`group shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-pill text-[13px] sm:text-sm font-semibold transition-colors duration-150 ease-nt whitespace-nowrap ${
-                                          activeTab === t.id
-                                              ? 'bg-ink text-white'
-                                              : 'text-body hover:text-ink hover:bg-chip'
-                                      }`}
-                                  >
-                                      <span className={`font-mono text-[11px] font-medium tabular-nums ${activeTab === t.id ? 'text-white/60' : 'text-gray-brand group-hover:text-ink'}`}>
-                                          {String(i + 1).padStart(2, '0')}
-                                      </span>
-                                      {t.label}
-                                  </button>
-                              ))}
-                          </div>
-                      </div>
-                  </div>
-              </div>
-
-              {/* Active tab panel */}
-              <div key={activeTab} className="lp-tab-panel pt-12 sm:pt-16">
-                  <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-gray-brand font-medium">
-                          {TABS.find(t => t.id === activeTab)?.label}
-                      </span>
-                  </div>
-                  {renderTabPanel()}
-                  {renderTabPager()}
-              </div>
-          </div>
-
-          {/* FINAL CTA - the page's one ink chapter break */}
-          <section className="nt-ink-section py-20 md:py-28">
-              <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-                  <h2 className="text-4xl sm:text-5xl font-semibold text-paper tracking-tightest leading-[1.05] mb-5">
-                      Ready when you are.
-                  </h2>
-                  <p className="text-lg text-paper/80 max-w-2xl mx-auto leading-relaxed mb-10">
-                      Questions, comments, or ready to move to the Letter of Intent? Drop us a line and we'll
-                      send the next step within 24 hours.
-                  </p>
-                  <div className="flex flex-col sm:flex-row justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-                      <button
-                          onClick={() => setShowBooking(true)}
-                          className="nt-btn-primary-inverse nt-btn-hero"
-                      >
-                          Continue the conversation <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" />
-                      </button>
-                      <button
-                          onClick={() => setShowReportModal(true)}
-                          className="nt-btn-ghost-inverse nt-btn-hero"
-                      >
-                          See a sample profile
-                      </button>
-                  </div>
-              </div>
-          </section>
+          <NextSteps
+              title="Pilot first. Then the full integration."
+              steps={[
+                  { title: 'Run the pilot', body: 'A group of NCSA athletes in the sports NCSA picks take the assessment. NCSA sees the data on the profile, in the coach view and in Academy+ take-up.' },
+                  { title: 'Sign the Letter of Intent', body: 'Wholesale tier, exclusivity through contract negotiation, and confidentiality. Terms within 48 hours of the pilot readout.' },
+                  { title: 'Integrate in 60 days', body: 'First sport ships within 7 days of the LOI. $0 to NCSA until launch; billing starts on the first completed assessment.' },
+              ]}
+              cta="Scope the pilot"
+              onCta={() => setShowBooking(true)}
+          />
 
       </div>
 
@@ -2390,11 +2334,11 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div>
                       <p className="font-mono text-[11px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-4">Proposal</p>
                       <ul className="space-y-2.5 text-sm">
-                          <li><button onClick={() => handleTabChange('coaches')} className="text-body hover:text-ink transition-colors">For college coaches</button></li>
-                          <li><button onClick={() => handleTabChange('elevate')} className="text-body hover:text-ink transition-colors">The Elevate Play</button></li>
-                          <li><button onClick={() => handleTabChange('academy-plus')} className="text-body hover:text-ink transition-colors">The Academy+ Funnel</button></li>
-                          <li><button onClick={() => handleTabChange('economics')} className="text-body hover:text-ink transition-colors">Economics</button></li>
-                          <li><button onClick={() => handleTabChange('activation')} className="text-body hover:text-ink transition-colors">Activation &amp; rollout</button></li>
+                          <li><a href="#product" className="text-body hover:text-ink transition-colors">The product</a></li>
+                          <li><a href="#revenue" className="text-body hover:text-ink transition-colors">Revenue channels</a></li>
+                          <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
+                          <li><a href="#research" className="text-body hover:text-ink transition-colors">Research</a></li>
+                          <li><a href="/academy" className="text-body hover:text-ink transition-colors">IMG Academy campus</a></li>
                       </ul>
                   </div>
                   <div>
