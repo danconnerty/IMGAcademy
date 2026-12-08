@@ -127,6 +127,15 @@ const MAX_PROFILES = 1_000_000;
 const tierForVolume = (v: number): VolumeTier =>
     VOLUME_TIERS.find(t => v >= t.min && v < t.max) ?? VOLUME_TIERS[VOLUME_TIERS.length - 1];
 
+// Same model and default assumptions as the calculator below, so the headline figures never drift from it
+const DEFAULT_ASSUMPTIONS = { lowScorePct: 20, conversionPct: 5, sessionPrice: 90 };
+const revenueAt = (profiles: number) => {
+    const tier = tierForVolume(profiles);
+    const subscriptions = profiles * tier.imgShare;
+    const academyPlus = profiles * (DEFAULT_ASSUMPTIONS.lowScorePct / 100) * (DEFAULT_ASSUMPTIONS.conversionPct / 100) * DEFAULT_ASSUMPTIONS.sessionPrice;
+    return { subscriptions, academyPlus, total: subscriptions + academyPlus };
+};
+
 const PricingCalculator = () => {
     const [profiles, setProfiles] = useState(50_000);
     const [elevateAcademies, setElevateAcademies] = useState(5);
@@ -680,6 +689,93 @@ const DashboardShots = () => {
     );
 };
 
+// --- TWO DEALS, ONE PARTNERSHIP (campus approval and NCSA approval, each making the other easier) ---
+const usd = (n: number) => n >= 1_000_000 ? `$${(n / 1_000_000).toFixed(1)}M` : `$${Math.round(n / 1000).toLocaleString('en-US')}K`;
+const SCENARIOS = [50_000, 250_000, 1_000_000];
+
+const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) => (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="two-deals">
+        <div className="mb-10 sm:mb-12 max-w-3xl">
+            <p className="nt-kicker mb-3">Two deals, one partnership</p>
+            <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
+                Campus proves it. NCSA scales it.
+            </h2>
+            <p className="text-lg text-body leading-relaxed">
+                Each deal has its own owner and its own approval. Either can go first, and each one makes the
+                other easier to say yes to: the campus program gives NCSA IMG-owned evidence and the sign-off of
+                IMG's own mental performance staff, and the NCSA integration keeps the campus program free for good.
+            </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
+            {/* DEAL 1: CAMPUS */}
+            <div className="bg-white p-6 sm:p-9 flex flex-col">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Deal 1 &middot; IMG Academy campus</span>
+                    <img src="/IMG.png" alt="IMG Academy" className="h-7 w-auto object-contain" />
+                </div>
+                <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-1">$0 to IMG</p>
+                <p className="text-sm text-gray-brand mb-6">Approved by Athletic &amp; Personal Development</p>
+                <ul className="space-y-3 mb-6">
+                    {[
+                        'Every IMG program that wants testing gets it, at no cost',
+                        'The dashboard for coaches and the mental performance staff, set up as IMG Academy',
+                        'A study at IMG designed by IMG\'s staff, co-authored and published',
+                        'Early access to the peer-review manuscript, before submission',
+                        'Academy+ coaching demand from campus families who want support',
+                    ].map(t => (
+                        <li key={t} className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> {t}</li>
+                    ))}
+                </ul>
+                <div className="mt-auto border-t border-line pt-5">
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives the NCSA deal</p>
+                    <p className="text-sm text-body leading-relaxed">IMG-owned data, a study IMG's staff stand behind, and family-facing wording they have approved. The internal case for NCSA, already made.</p>
+                    <button onClick={() => onOpenTab('academy-plus')} className="nt-btn-link mt-4">See the Academy+ pathway <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
+                </div>
+            </div>
+
+            {/* DEAL 2: NCSA */}
+            <div className="bg-white p-6 sm:p-9 flex flex-col">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Deal 2 &middot; NCSA + SportsRecruits</span>
+                    <img src="/NCSA.jpg" alt="NCSA" className="h-7 w-auto object-contain" />
+                </div>
+                <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-1 tabular-nums">{usd(revenueAt(SCENARIOS[0]).total)} to {usd(revenueAt(SCENARIOS[SCENARIOS.length - 1]).total)} a year</p>
+                <p className="text-sm text-gray-brand mb-6">To IMG &middot; approved by Strategic Partnerships and NCSA</p>
+                <div className="rounded-card border border-line overflow-hidden mb-6">
+                    <div className="grid grid-cols-4 bg-chip/60 border-b border-line font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-gray-brand">
+                        <span className="px-3 py-2">Subscribers</span>
+                        <span className="px-3 py-2 text-right">Profiles</span>
+                        <span className="px-3 py-2 text-right">Academy+</span>
+                        <span className="px-3 py-2 text-right text-ink">To IMG / yr</span>
+                    </div>
+                    {SCENARIOS.map(n => {
+                        const r = revenueAt(n);
+                        return (
+                            <div key={n} className="grid grid-cols-4 border-b border-line last:border-b-0 text-sm tabular-nums">
+                                <span className="px-3 py-2.5 text-body">{n >= 1_000_000 ? '1M' : `${n / 1000}K`}</span>
+                                <span className="px-3 py-2.5 text-right text-body">{usd(r.subscriptions)}</span>
+                                <span className="px-3 py-2.5 text-right text-body">{usd(r.academyPlus)}</span>
+                                <span className="px-3 py-2.5 text-right text-ink font-semibold">{usd(r.total)}</span>
+                            </div>
+                        );
+                    })}
+                </div>
+                <p className="text-[12px] text-gray-brand leading-relaxed mb-6">
+                    $3 per active subscriber per year to IMG, flat at every volume tier, plus Academy+ coaching from families
+                    who take up an offer of support (20% of athletes in the Below Average range, 5% of them taking it up,
+                    $90 a session). Before the family conversion lift on $1,300 to $6,000 packages, which is the bigger number.
+                </p>
+                <div className="mt-auto border-t border-line pt-5">
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives the campus deal</p>
+                    <p className="text-sm text-body leading-relaxed">Campus testing stays free permanently, and the research program at IMG is funded for as long as the integration runs.</p>
+                    <button onClick={() => onOpenTab('economics')} className="nt-btn-link mt-4">Run your own numbers <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
+                </div>
+            </div>
+        </div>
+    </section>
+);
+
 // --- INSET TAB NAVIGATION ---
 type TabId = 'coaches' | 'elevate' | 'academy-plus' | 'economics' | 'activation';
 
@@ -1108,7 +1204,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           The report shows a family where the athlete is today and what to work on next.
                           For the families who want help with it, IMG Academy+ mental performance coaching
                           is one click away, and the coach starts with the full report. IMG's staff decide
-                          what is offered and how. More testing, more families asking for coaching.
+                          what is offered and how. Testing volume becomes coaching revenue.
                       </p>
                   </div>
               </section>
@@ -1168,15 +1264,15 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               {/* THE RETEST CYCLE */}
               <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
                   <div className="mb-10 sm:mb-12 max-w-2xl">
-                      <p className="nt-kicker mb-3">The retest cycle</p>
+                      <p className="nt-kicker mb-3">Recurring revenue, three ways</p>
                       <h3 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08] mb-4">
-                          A fresh read every 6 to 12 months.
+                          The retest is the revenue.
                       </h3>
                       <p className="text-lg text-body leading-relaxed">
-                          Athletes change between sophomore and senior year. The standard cycle keeps the profile
-                          current; a family-requested check-in and a post-coaching check-in sit inside the same
-                          window. Every retest is consented by the family, and none of it is sold as a way to
-                          raise a number.
+                          Three retest modes, each a billable event: the standard cycle every 6 to 12 months keeps
+                          the profile current, a family-requested check-in is a paid add-on owned by IMG, and a
+                          post-coaching check-in bundles with the Academy+ session fee. Every retest is consented
+                          by the family, and none is sold as a way to raise a number.
                       </p>
                   </div>
 
@@ -1299,7 +1395,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <div className="flex-1 sm:border-l sm:border-line-strong sm:pl-9">
                               <p className="nt-kicker mb-3">The strategic frame</p>
                               <p className="text-xl sm:text-2xl text-ink leading-snug font-medium mb-3">
-                                  The assessment starts the conversation. NCSA is the channel. Academy+ is the support.
+                                  The assessment starts the conversation. NCSA is the channel. Academy+ is the revenue.
                               </p>
                               <p className="text-base text-body leading-relaxed">
                                   Families who want help arrive with context and intent, at no added outreach
@@ -1708,6 +1804,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           </div>
 
           {/* IMG ACADEMY DIGITAL SURFACES */}
+          <TwoDeals onOpenTab={handleTabChange} />
+
           <PartnerProperties />
 
           {/* TWO ASSESSMENTS - compact showcase */}
