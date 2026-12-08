@@ -111,8 +111,7 @@ const ClientsPage: React.FC = () => {
                     </p>
                     <div className="mt-8 rounded-card border border-line-strong bg-white overflow-hidden grid grid-cols-1 md:grid-cols-12">
                         <div className="md:col-span-4 flex flex-col items-center justify-center gap-3 p-8 border-b md:border-b-0 md:border-r border-line">
-                            <img src="/logos/uf.svg" alt="University of Florida" className="h-10 w-auto brightness-0" />
-                            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-body text-center">Sports Analytics Laboratory</p>
+                            <img src="/logos/uf-sal.png" alt="UF Sports Analytics Lab" className="h-32 w-auto mix-blend-multiply" />
                         </div>
                         <div className="md:col-span-8 p-7 sm:p-8">
                             <div className="flex flex-wrap items-center gap-3 mb-3">
