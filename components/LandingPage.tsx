@@ -137,11 +137,11 @@ const NCSA_PROFILES = 4_500_000;
 
 type ModelInputs = {
     paid: number; profiles: number; addonUptakePct: number; addonRetail: number; addonWholesale: number;
-    belowGreatPct: number; aplusUptakePct: number; sessions: number; sessionPrice: number;
+    belowGreatPct: number; aplusUptakePct: number; packagePrice: number;
 };
 const DEFAULT_INPUTS: ModelInputs = {
     paid: NCSA_PAID, profiles: NCSA_PROFILES, addonUptakePct: 2, addonRetail: 29, addonWholesale: 19,
-    belowGreatPct: 77, aplusUptakePct: 5, sessions: 3, sessionPrice: 100,
+    belowGreatPct: 77, aplusUptakePct: 5, packagePrice: 799,
 };
 
 const ncsaModel = (i: ModelInputs) => {
@@ -151,7 +151,8 @@ const ncsaModel = (i: ModelInputs) => {
     const tested = i.paid + addonBuyers;
     const belowGreat = tested * (i.belowGreatPct / 100);
     const aplusFamilies = belowGreat * (i.aplusUptakePct / 100);
-    const perFamily = i.sessions * i.sessionPrice;
+    // IMG Academy+ Personal Coach: entry package is 6 x 40-minute sessions for $799 (imgacademy.com/personal-coach)
+    const perFamily = i.packagePrice;
     const aplusRevenue = aplusFamilies * perFamily;
     const addonKeep = addonBuyers * Math.max(0, i.addonRetail - i.addonWholesale);
     const bundledCost = i.paid * tier.price;
@@ -243,7 +244,7 @@ const PricingCalculator = () => {
                         <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">{fmtShort(m.aplusRevenue)}</p>
                         <p className="text-[11px] text-gray-brand mb-4">coaching revenue / year &middot; cost to Academy+: $0</p>
                         <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums mt-auto">
-                            {fmtCount(m.belowGreat)} athletes below Great, each offered coaching with their report &middot; {fmtCount(m.aplusFamilies)} families take up {inp.sessions} sessions at ${inp.sessionPrice}.
+                            {fmtCount(m.belowGreat)} athletes below Great, each offered coaching with their report &middot; {fmtCount(m.aplusFamilies)} families buy IMG's entry Personal Coach package: 6 sessions, ${fmtCount(inp.packagePrice)}.
                         </p>
                     </div>
                     {/* Silo 3: IMG Academy campus */}
@@ -303,8 +304,9 @@ const PricingCalculator = () => {
                 </div>
 
                 <p className="text-[12px] text-gray-brand leading-relaxed mt-6 pt-5 border-t border-line">
-                    Only 1-on-1 Academy+ sessions are modeled. The other IMG services the report points to, and an
-                    optional second assessment at six months with a second Academy+ offer, are upside on top. Elevate academy licenses are on the Elevate tab. Settlement is
+                    Only IMG's entry Personal Coach package is modeled (6 sessions, $799; larger packages run to 24
+                    sessions for $2,599). Essentials ($120 a year), IMG Academy camps, and an optional second assessment
+                    at six months with a second Academy+ offer are upside on top. Elevate academy licenses are on the Elevate tab. Settlement is
                     monthly on completed assessments.
                 </p>
             </div>
@@ -321,7 +323,7 @@ const PricingCalculator = () => {
                     <p className="text-[11px] text-gray-brand mt-2 leading-relaxed">
                         {fmtCount(inp.profiles)} total profiles &middot; {inp.addonUptakePct}% of free profiles buy the ${inp.addonRetail} add-on
                         (NTangible nets ${inp.addonWholesale}, NCSA keeps the rest) &middot; {inp.belowGreatPct}% of athletes score below Great &middot; {inp.aplusUptakePct}% of
-                        them take up Academy+ &middot; {inp.sessions} sessions at ${inp.sessionPrice}.
+                        them buy a ${fmtCount(inp.packagePrice)} Personal Coach package (6 sessions).
                     </p>
                 )}
                 {showAdvanced && (
@@ -332,8 +334,7 @@ const PricingCalculator = () => {
                         <NumField label="NTangible net $" value={inp.addonWholesale} onChange={set('addonWholesale')} />
                         <NumField label="Below Great %" value={inp.belowGreatPct} onChange={set('belowGreatPct')} max={100} />
                         <NumField label="A+ uptake %" value={inp.aplusUptakePct} onChange={set('aplusUptakePct')} step={0.5} max={100} />
-                        <NumField label="Sessions / family" value={inp.sessions} onChange={set('sessions')} />
-                        <NumField label="Session price $" value={inp.sessionPrice} onChange={set('sessionPrice')} step={5} />
+                        <NumField label="Coach package $" value={inp.packagePrice} onChange={set('packagePrice')} step={50} />
                     </div>
                 )}
             </div>
@@ -346,7 +347,7 @@ const SURFACES: { name: string; blurb: string; logo?: string; motion: 'testing' 
     { name: 'NCSA', motion: 'testing', blurb: 'One assessment a year in every paid package, on the profile and in the coach view. A $29 add-on button on every free profile.', logo: '/NCSA.jpg' },
     { name: 'SportsRecruits', motion: 'testing', blurb: 'The same integration extends across SportsRecruits’ club and high school audience. More volume moves NCSA down the wholesale tiers.', logo: '/Sportsrecruits.png' },
     { name: 'Elevate by IMG Academy', motion: 'distribution', blurb: 'Bundled into every Elevate academy license. Every athlete at every partner school gets an NCSA profile and a sport-specific assessment - the B2B distribution play that opens the TAM.', logo: '/IMGElevate.png' },
-    { name: 'IMG Academy+', motion: 'funnel', blurb: 'Every athlete below Great gets an offer of Academy+ coaching with their report. Warm, scored leads for IMG\'s sports psychologists, at no added outreach cost.', logo: '/IMGacademy+.png' },
+    { name: 'IMG Academy+', motion: 'funnel', blurb: 'Every athlete below Great gets an offer of Academy+ coaching with their report. Warm, scored leads for IMG\'s mental performance coaches, at no added outreach cost.', logo: '/IMGacademy+.png' },
 ];
 
 const PartnerProperties = () => (
@@ -695,7 +696,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
         {
             kicker: 'Silo 2 · IMG Academy+', logo: '/IMGacademy+.png',
             figure: fmtShort(m.aplusRevenue), unit: 'coaching revenue to Academy+ / year',
-            title: 'A lead engine for IMG\'s sports psychologists',
+            title: 'A lead engine for IMG\'s mental performance coaches',
             body: `About three in four athletes score below Great. Every one of them gets an offer of Academy+ coaching with their report: ${fmtCount(m.belowGreat)} warm leads a year from NCSA, already scored, already engaged, for the staff Academy+ already has.`,
             cost: 'Cost to Academy+: $0',
             tab: 'academy-plus' as TabId, cta: 'The Academy+ pathway',
@@ -746,9 +747,9 @@ const LeadGenReport = () => {
     const lo = 500, hi = 850, score = 684, target = 750;
     const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
     const services = [
-        { name: 'Academy+ 1-on-1 mental performance coaching', note: 'With an IMG sports psychologist, starting from this report', price: '$100 / session', cta: 'Book a session', primary: true },
-        { name: 'Academy+ group workshop', note: 'Pressure and focus, with athletes at the same level', price: 'Group rate', cta: 'See workshops', primary: false },
-        { name: 'More IMG Academy programs', note: 'Training, camps and other Academy+ services, chosen by IMG', price: 'Set by IMG', cta: 'Explore', primary: false },
+        { name: 'IMG Academy+ Personal Coach: Mental Performance', note: 'Live 1-on-1 with an IMG mental performance coach, 40-minute sessions, starting from this report', price: 'from $799 for 6 sessions', cta: 'Book a coach', primary: true },
+        { name: 'IMG Academy+ Essentials', note: 'On-demand workshops like Conquering Pre-Competition Anxiety and Mastering Focus for Performance', price: '$120 / year', cta: 'Start Essentials', primary: false },
+        { name: 'IMG Academy Total Athlete camp', note: 'A week on campus with a daily mental performance specialization', price: 'Dates & pricing from IMG', cta: 'See camps', primary: false },
     ];
     return (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
@@ -767,7 +768,7 @@ const LeadGenReport = () => {
                         {[
                             ['Where you are', 'The score and range, in plain language, with what is going well.'],
                             ['Where you need to be', 'The next range up and the two or three things to work on first.'],
-                            ['How to get there', 'Academy+ 1-on-1 coaching at $100 a session, workshops, and any other IMG service IMG wants in front of the family.'],
+                            ['How to get there', 'IMG Academy+ Personal Coach (from $799 for 6 sessions), Essentials ($120 a year), a Total Athlete camp, or any other IMG service IMG wants in front of the family.'],
                         ].map(([k, v]) => (
                             <li key={k} className="flex gap-3 text-[15px] text-body leading-relaxed">
                                 <Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-1" />
@@ -1292,7 +1293,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           The report shows a family where the athlete is today and what to work on next,
                           and IMG Academy+ mental performance coaching is one click away, with the coach
                           starting from the full report. About 75 to 80% of athletes score below Great, so
-                          nearly every assessment is a warm lead for IMG's sports psychologists. Testing
+                          nearly every assessment is a warm lead for IMG's mental performance coaches. Testing
                           volume becomes coaching revenue.
                       </p>
                   </div>
@@ -1436,12 +1437,12 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           {
                               range: 'Clutch 651-749',
                               reportTier: 'Average + Above Average',
-                              label: 'Workshop nudge',
+                              label: 'Essentials nudge',
                               barClass: 'bg-ink/60',
                               ringClass: 'border-line-strong bg-white',
                               tagClass: 'text-body border-line-strong bg-chip',
-                              headline: 'Route into Academy+ group workshops.',
-                              detail: "Automated in-app and email nudge surfaces a group workshop or self-guided module - low-ticket entry into the Academy+ catalog.",
+                              headline: 'Route into IMG Academy+ Essentials.',
+                              detail: "An in-app and email nudge surfaces the Essentials workshops that match the report, like Conquering Pre-Competition Anxiety: $120 a year, the low-ticket entry into the Academy+ catalog.",
                           },
                           {
                               range: 'Clutch < 651',
@@ -1450,8 +1451,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               barClass: 'bg-line-strong',
                               ringClass: 'border-line-strong bg-white',
                               tagClass: 'text-body border-line-strong bg-chip',
-                              headline: 'Offer Academy+ 1-on-1 mental performance coaching.',
-                              detail: "The family sees a development plan, not a verdict. If they want support, Academy+ offers a 1-on-1 session ($100) with IMG's mental performance staff, who decide what is offered and how it is worded.",
+                              headline: 'Offer IMG Academy+ Personal Coach for mental performance.',
+                              detail: "The family sees a development plan, not a verdict. If they want support, IMG Academy+ Personal Coach offers live 1-on-1 sessions with an IMG mental performance coach (packages from $799 for 6 sessions), who decide what is offered and how it is worded.",
                           },
                       ].map((tier) => (
                           <div key={tier.range} className={`rounded-card border ${tier.ringClass} p-5 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-5`}>
@@ -1851,7 +1852,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               <p className="text-lg sm:text-xl md:text-2xl text-body max-w-3xl mx-auto mb-10 leading-relaxed">
                   One assessment a year for NCSA's 375,000 paid members, a $29 add-on for 4.5M free profiles,
                   and a lead engine for IMG Academy+: every athlete who scores below Great gets an offer of
-                  coaching from IMG's sports psychologists.
+                  coaching from IMG's mental performance coaches.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10 max-w-md sm:max-w-none mx-auto">
