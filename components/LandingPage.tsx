@@ -495,147 +495,215 @@ export const AssessmentShowcase: React.FC<{ onViewNterpret: () => void; onViewCl
     </section>
 );
 
-// --- RECRUITING CORRELATIONS (proof-of-value block, lives on landing page) ---
+// --- THE RESEARCH (shared by both proposals) ---
+// Every number below is published, with its sample. Sources: ntangible.co/research and the claims guardrail.
+// Unpublished work (the NIL white paper, the peer-review manuscript) is described by stage only, with no findings.
+const LINK = { color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' } as const;
+
+const BASEBALL_FINDINGS: { big: string; label: string; body: string; n: string; href: string }[] = [
+    {
+        big: '761 vs 710', label: 'The Draft Signal · August 2026',
+        body: 'At least 28 assessed athletes signed professional contracts out of the 2025 and 2026 MLB Drafts. The 12 measured in their draft year averaged 761, against 710 for every baseball player in NTangible\'s directory. Twelve is a small group, and the paper says so. It is not a draft-prediction model.',
+        n: 'n = 12 in draft year · 1,299 comparison', href: 'https://ntangible.co/whitepapers/NTangible-The-Draft-Signal-August-2026.pdf',
+    },
+    {
+        big: '19 of 25', label: 'Stability on retest · The Draft Signal',
+        body: 'Of the athletes who scored Great and were retested, 19 of 25 (76%) held the Great band on the retest.',
+        n: 'n = 25 retested', href: 'https://ntangible.co/whitepapers/NTangible-The-Draft-Signal-August-2026.pdf',
+    },
+    {
+        big: 'About 1/6', label: 'Grit Isn\'t Clutch · October 2026',
+        body: '164 baseball players took the Grit Scale and the Clutch Factor™ in the same sitting. The two are related, and not by much: grit explains about a sixth of the differences in scores. Of the 26 grittiest athletes, 15 scored under 750.',
+        n: 'n = 164', href: 'https://ntangible.co/whitepapers/NTangible-Grit-Isnt-Clutch-October-2026.pdf',
+    },
+    {
+        big: 'Top 5%', label: 'Where 800+ sits in baseball',
+        body: '800+ is the top 5% of every baseball player we have assessed: 4.8% of 1,299 baseball athletes. Baseball only.',
+        n: 'n = 1,299', href: 'https://ntangible.co/research',
+    },
+];
+
+const PIPELINE: { sport: string; stage: string; body: string }[] = [
+    { sport: 'Eight sports at once', stage: 'Launching soon', body: 'The NIL white paper below covers baseball, softball, women\'s volleyball, football, men\'s and women\'s soccer, and men\'s and women\'s basketball.' },
+    { sport: 'Softball', stage: 'Sample growing', body: 'Softball athletes are assessed today. A softball paper follows as the sample grows.' },
+    { sport: 'Golf', stage: 'Trial, Jan to Mar 2027', body: 'A small pressure trial with golfers, with a readout in spring 2027.' },
+    { sport: 'Football', stage: 'Pilot, early 2027', body: 'A college football pilot is planned for early 2027.' },
+    { sport: 'IMG Academy', stage: 'With the integration', body: 'A multi-sport study at IMG Academy, designed and co-authored by IMG\'s staff. See below.' },
+];
+
+const LIBRARY: { title: string; date: string; href?: string }[] = [
+    { title: 'Grit Isn\'t Clutch', date: 'October 2026', href: 'https://ntangible.co/whitepapers/NTangible-Grit-Isnt-Clutch-October-2026.pdf' },
+    { title: 'The D1 Signal', date: 'October 2026', href: 'https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/' },
+    { title: 'The Pressure Test', date: 'September 2026', href: 'https://ntangible.co/blog/mental-performance-gap-college-athletics/' },
+    { title: 'The Draft Signal', date: 'August 2026', href: 'https://ntangible.co/whitepapers/NTangible-The-Draft-Signal-August-2026.pdf' },
+    { title: 'From Clutch Outcomes to Pressure Behavior', date: 'April 2026', href: 'https://drive.google.com/file/d/1Co3EUQOxadIwDkTSastxkQ4IJouXBAdB/view?usp=sharing' },
+    { title: 'From Pressure Performance to Program Economics', date: 'April 2026', href: 'https://drive.google.com/file/d/1Qn8SMEzoStulq9UzsGF1aHGmjqRuiFBj/view' },
+    { title: 'Dyadic Congruence', date: 'February 2026' },
+    { title: 'Individualized Pressure Profiling', date: 'December 2025' },
+    { title: 'Inter-Rater Reliability', date: 'September 2025' },
+    { title: 'Predictive Findings of Clutch Performance in Collegiate Baseball', date: 'September 2025' },
+];
+
 export const RecruitingCorrelations: React.FC = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="research">
-        <div className="mb-8 sm:mb-10 max-w-2xl">
+        <div className="mb-10 sm:mb-12 max-w-3xl">
             <p className="nt-kicker mb-3">The research behind the score</p>
             <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                Published studies. A manuscript going to peer review.
+                What we are seeing, with the sample behind every number.
             </h2>
             <p className="text-lg text-body leading-relaxed">
-                Every paper states its sample, its comparison and its limits. The scoring model was developed
-                with NTangible's psychologists, and the next step is outside review: a manuscript on the
-                assessment goes to a peer-reviewed journal before the end of 2026.
+                Ten white papers published so far. Each states its sample, its comparison and its limits. The score
+                is built to measure how decision-making holds up as the leverage rises; staff use it alongside
+                scouting, film and what they see in competition.
             </p>
         </div>
 
+        {/* 1. COMMITMENT RATE */}
         <div className="rounded-card border border-line-strong bg-white overflow-hidden mb-6">
-            {/* Header strip */}
-            <div className="px-5 sm:px-7 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                    <FileText size={14} strokeWidth={1.8} className="text-gray-soft" />
-                    <p className="font-mono text-[11px] font-medium text-gray-brand uppercase tracking-[0.16em]">Findings, with their samples</p>
-                </div>
-                <a
-                    href="https://ntangible.co/research"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nt-btn-link self-start sm:self-auto"
-                >
-                    See all papers <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" />
-                </a>
+            <div className="px-5 sm:px-8 py-4 border-b border-line flex items-center justify-between gap-3">
+                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">1 &middot; Commitment rate &middot; The D1 Signal &middot; October 2026</p>
+                <a href="https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/" target="_blank" rel="noopener noreferrer" className="nt-btn-link shrink-0">Read the paper <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
             </div>
-
-            {/* Stat grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-line">
-                <div className="p-6 sm:p-7">
-                    <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">49% vs 23%</p>
-                    <p className="text-ink text-sm sm:text-base font-semibold mb-1">The D1 Signal &middot; October 2026</p>
-                    <p className="text-gray-brand text-sm leading-relaxed">
-                        In <a href="https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/" target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>The D1 Signal</a>, a study of 309 high school baseball showcase players, 49% of those scoring 750+ reached a D1 roster or commitment, compared with 23% of those below 750. The study is observational, and outcomes ran in both directions: it does not predict any one player's future.
-                    </p>
-                </div>
-                <div className="p-6 sm:p-7">
-                    <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">761 vs 710</p>
-                    <p className="text-ink text-sm sm:text-base font-semibold mb-1">The Draft Signal &middot; August 2026</p>
-                    <p className="text-gray-brand text-sm leading-relaxed">
-                        At least 28 assessed athletes signed professional contracts out of the 2025 and 2026 MLB Drafts. The 12
-                        measured in their draft year averaged 761, against 710 for every baseball player in NTangible's directory.
-                        Twelve is a small group, and the paper says so.
-                    </p>
-                </div>
-            </div>
-
-            {/* Whitepaper sub-section */}
-            <div className="border-t border-line">
-                <div className="px-5 sm:px-7 py-3 bg-chip/40 border-b border-line">
-                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">The supporting research</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-5 sm:p-8">
+                <div className="lg:col-span-6 space-y-6">
                     {[
-                        {
-                            eyebrow: 'Whitepaper · October 2026',
-                            title: 'The D1 Signal',
-                            subtitle: 'A baseball showcase study of 309 high school players: Clutch Factor™ score and D1 rosters or commitments. Observational, with its limits stated.',
-                            meta: 'n = 309',
-                            href: 'https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/',
-                        },
-                        {
-                            eyebrow: 'Whitepaper · August 2026',
-                            title: 'The Draft Signal',
-                            subtitle: 'What two MLB Draft classes say about a current score.',
-                            meta: 'n = 12 in draft year',
-                            href: 'https://ntangible.co/whitepapers/NTangible-The-Draft-Signal-August-2026.pdf',
-                        },
-                        {
-                            eyebrow: 'Whitepaper · October 2026',
-                            title: 'Grit Isn\'t Clutch',
-                            subtitle: '164 baseball players took the Grit Scale and the Clutch Factor™ in the same sitting. Grit explains about a sixth of the differences in scores.',
-                            meta: 'n = 164',
-                            href: 'https://ntangible.co/whitepapers/NTangible-Grit-Isnt-Clutch-October-2026.pdf',
-                        },
-                        {
-                            eyebrow: 'Whitepaper · April 2026',
-                            title: 'From Clutch Outcomes to Pressure Behavior',
-                            subtitle: 'A plate-appearance framework for collegiate hitters. Directional and exploratory; the paper calls for confirmatory replication.',
-                            meta: 'Collegiate baseball',
-                            href: 'https://drive.google.com/file/d/1Co3EUQOxadIwDkTSastxkQ4IJouXBAdB/view?usp=sharing',
-                        },
-                    ].map((paper) => (
-                        <a
-                            key={paper.title}
-                            href={paper.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group p-5 sm:p-7 flex items-start gap-4 hover:bg-chip/40 transition-colors"
-                        >
-                            <div className="flex-1 min-w-0">
-                                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">{paper.eyebrow}</p>
-                                <p className="text-[15px] sm:text-base font-semibold text-ink tracking-tightest leading-snug mb-1 group-hover:opacity-70 transition-opacity">
-                                    {paper.title}
-                                </p>
-                                <p className="text-[13px] text-gray-brand leading-snug mb-2.5">{paper.subtitle}</p>
-                                <p className="font-mono text-[11px] text-gray-brand uppercase tracking-[0.16em] font-medium tabular-nums">{paper.meta}</p>
+                        { label: 'Scored 750+', pct: 49, of: '34 of 69 players' },
+                        { label: 'Scored below 750', pct: 23, of: '55 of 240 players' },
+                    ].map(b => (
+                        <div key={b.label}>
+                            <div className="flex items-baseline justify-between mb-2">
+                                <p className="text-ink text-[15px] font-semibold">{b.label}</p>
+                                <p className="font-mono text-[11px] text-gray-brand tabular-nums">{b.of}</p>
                             </div>
-                            <span className="shrink-0 mt-1 w-8 h-8 rounded-full border border-line-strong group-hover:border-ink text-gray-brand group-hover:text-ink flex items-center justify-center transition-all">
-                                <ArrowRight size={14} strokeWidth={1.8} className="group-hover:translate-x-0.5 transition-transform" />
-                            </span>
-                        </a>
+                            <div className="flex items-center gap-4">
+                                <div className="flex-1 h-4 rounded-full bg-chip border border-line overflow-hidden">
+                                    <div className={`h-full rounded-full ${b.pct > 30 ? 'bg-ink' : 'bg-ink/40'}`} style={{ width: `${b.pct * 1.6}%` }} />
+                                </div>
+                                <p className="w-16 text-right text-3xl font-semibold text-ink tracking-tightest tabular-nums">{b.pct}%</p>
+                            </div>
+                        </div>
                     ))}
+                    <p className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.14em]">Reached a D1 roster or commitment</p>
+                </div>
+                <div className="lg:col-span-6">
+                    <p className="text-base text-body leading-relaxed mb-4">
+                        In <a href="https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/" target="_blank" rel="noreferrer" style={LINK}>The D1 Signal</a>, a study of 309 high school baseball showcase players, 49% of those scoring 750+ reached a D1 roster or commitment, compared with 23% of those below 750. The study is observational, and outcomes ran in both directions: it does not predict any one player's future.
+                    </p>
+                    <p className="text-sm text-gray-brand leading-relaxed">
+                        Why it matters for NCSA: this is the outcome NCSA families are paying for. The paper covers one sport and one
+                        population, and the integration is how the same question gets answered for every sport on the platform.
+                    </p>
                 </div>
             </div>
         </div>
 
-        {/* The research program: peer review, manuscript access, research hub, co-led study */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
-            <div className="bg-white p-6 sm:p-7 flex flex-col">
-                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">Peer review &middot; before end of 2026</p>
-                <p className="text-ink text-base font-semibold mb-2">Early manuscript access for IMG's mental performance staff</p>
-                <p className="text-gray-brand text-sm leading-relaxed">
-                    The manuscript covers how the assessment is built: what it measures and how consistently it
-                    measures it. It is being prepared for submission to a peer-reviewed journal before the end of
-                    the year. IMG's mental performance team can read it before submission, under NDA, and tell
-                    us what they would want tested next.
+        {/* 2. WHAT IT TRACKS IN BASEBALL */}
+        <div className="rounded-card border border-line-strong bg-white overflow-hidden mb-6">
+            <div className="px-5 sm:px-8 py-4 border-b border-line">
+                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">2 &middot; Sport-specific findings &middot; Baseball, our largest sample</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line">
+                {BASEBALL_FINDINGS.map(f => (
+                    <a key={f.label} href={f.href} target="_blank" rel="noopener noreferrer" className="group p-5 sm:p-6 flex flex-col hover:bg-chip/40 transition-colors">
+                        <p className="text-3xl font-semibold text-ink tracking-tightest tabular-nums mb-2">{f.big}</p>
+                        <p className="text-ink text-sm font-semibold mb-2">{f.label}</p>
+                        <p className="text-gray-brand text-[13px] leading-relaxed mb-4">{f.body}</p>
+                        <p className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.14em] mt-auto tabular-nums">{f.n}</p>
+                    </a>
+                ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-line border-t border-line">
+                <img src="/landing/charts/draft-signal.svg" alt="The Draft Signal: headline findings" loading="lazy" className="w-full h-auto bg-white" />
+                <img src="/landing/charts/grit-isnt-clutch.svg" alt="Grit Isn't Clutch: headline findings" loading="lazy" className="w-full h-auto bg-white" />
+            </div>
+            <p className="px-5 sm:px-8 py-4 border-t border-line text-[12px] text-gray-brand leading-relaxed">
+                A plate-appearance study of collegiate hitters (April 2026) points the same way. Its findings are directional
+                and exploratory, and the paper calls for confirmatory replication.
+            </p>
+        </div>
+
+        {/* 3. BEYOND BASEBALL */}
+        <div className="rounded-card border border-line-strong bg-white overflow-hidden mb-6">
+            <div className="px-5 sm:px-8 py-4 border-b border-line">
+                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">3 &middot; Beyond baseball &middot; Assessed in 11 sports, published sport by sport as samples grow</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-line">
+                {PIPELINE.map(p => (
+                    <div key={p.sport} className="p-5 sm:p-6">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-pill border border-line-strong bg-chip font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-gray-brand mb-3">{p.stage}</span>
+                        <p className="text-ink text-sm font-semibold mb-1.5">{p.sport}</p>
+                        <p className="text-gray-brand text-[13px] leading-relaxed">{p.body}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        {/* 4. NIL + 5. PEER REVIEW */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <div className="rounded-card border border-ink bg-white p-6 sm:p-8 flex flex-col">
+                <div className="flex items-center gap-2 mb-4">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-pill bg-ink text-white font-mono text-[9px] font-medium uppercase tracking-[0.14em]">Launching soon</span>
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">4 &middot; NIL evaluation</p>
+                </div>
+                <p className="text-2xl font-semibold text-ink tracking-tightest leading-snug mb-3">Clutch and NIL potential</p>
+                <p className="text-sm text-body leading-relaxed mb-4">
+                    A joint white paper with Prodisphere: Clutch Factor™ scores set against Prodisphere's season ratings and
+                    estimated NIL potential, for 467 D1 and D2 athletes from 17 programs across eight sports, all tested before
+                    their season. The findings are published with the paper.
+                </p>
+                <p className="text-[13px] text-gray-brand leading-relaxed mt-auto pt-4 border-t border-line">
+                    For NCSA, the first look at how a pressure score sits next to on-field ratings and NIL estimates across
+                    multiple sports, inside the population NCSA serves.
                 </p>
             </div>
-            <div className="bg-white p-6 sm:p-7 flex flex-col">
-                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">University research hub</p>
-                <p className="text-ink text-base font-semibold mb-2">University of Florida Sports Analytics Laboratory</p>
-                <p className="text-gray-brand text-sm leading-relaxed">
-                    We are setting up Florida as our research hub: testing across varsity programs that opt in,
-                    with the lab's analysts writing white papers on the data. Independent analysts, published
-                    under their names.
+            <div className="rounded-card border border-line-strong bg-white p-6 sm:p-8 flex flex-col">
+                <div className="flex items-center gap-2 mb-4">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-pill border border-line-strong bg-chip font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-gray-brand">In preparation</span>
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">5 &middot; Peer review</p>
+                </div>
+                <p className="text-2xl font-semibold text-ink tracking-tightest leading-snug mb-3">A manuscript for a peer-reviewed journal</p>
+                <p className="text-sm text-body leading-relaxed mb-4">
+                    The manuscript covers how the assessment is built and how consistently it measures, and how scores relate
+                    to coach ratings and on-field outcomes in baseball and softball. It is written by an outside organizational
+                    psychologist and is being prepared for submission to a peer-reviewed journal.
+                </p>
+                <p className="text-[13px] text-gray-brand leading-relaxed mt-auto pt-4 border-t border-line">
+                    <span className="text-ink font-semibold">Early manuscript access.</span> IMG's mental performance staff can
+                    read it before submission, under NDA, and tell us what they would want tested next.
                 </p>
             </div>
-            <div className="bg-white p-6 sm:p-7 flex flex-col">
-                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">With the integration &middot; led by IMG</p>
-                <p className="text-ink text-base font-semibold mb-2">A study at IMG Academy, designed by IMG's staff</p>
-                <p className="text-gray-brand text-sm leading-relaxed">
-                    IMG athletes take the assessment alongside the tools IMG already uses. IMG's mental performance
-                    staff set the questions, own the study design and co-author what gets published. The question
-                    worth answering: what does a sport-specific pressure read add on top of what you measure today?
+        </div>
+
+        {/* 6. IMG STUDY + LIBRARY */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-5 rounded-card border border-line-strong bg-white p-6 sm:p-8">
+                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">6 &middot; With the integration &middot; led by IMG</p>
+                <p className="text-xl font-semibold text-ink tracking-tightest leading-snug mb-3">A study at IMG Academy, designed by IMG's staff</p>
+                <p className="text-sm text-body leading-relaxed mb-4">
+                    IMG athletes take the assessment alongside the tools IMG already uses. IMG's mental performance staff set
+                    the questions, own the study design and co-author what gets published. The question worth answering:
+                    what does a sport-specific pressure read add on top of what you measure today, across every sport on campus?
                 </p>
+                <p className="text-[13px] text-gray-brand leading-relaxed">
+                    We are also in discussion with the University of Florida Sports Analytics Laboratory about a research hub,
+                    with the lab's analysts writing papers on the data under their own names.
+                </p>
+            </div>
+            <div className="lg:col-span-7 rounded-card border border-line-strong bg-white overflow-hidden">
+                <div className="px-5 sm:px-6 py-4 border-b border-line flex items-center justify-between gap-3">
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">The library &middot; 10 white papers</p>
+                    <a href="https://ntangible.co/research" target="_blank" rel="noopener noreferrer" className="nt-btn-link">ntangible.co/research <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
+                </div>
+                <ul className="divide-y divide-line">
+                    {LIBRARY.map(l => (
+                        <li key={l.title}>
+                            <a href={l.href ?? 'https://ntangible.co/research'} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 px-5 sm:px-6 py-2.5 hover:bg-chip/40 transition-colors">
+                                <span className="text-sm text-ink group-hover:opacity-70">{l.title}</span>
+                                <span className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.14em] shrink-0">{l.date}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </div>
         <p className="text-[12px] text-gray-brand leading-relaxed mt-4">
@@ -811,7 +879,7 @@ const TodayVsBuild = () => (
                         'Clutch Factor™ and NTerpret™, live in 11 sports, about 15 minutes on any phone',
                         '7,000+ assessments and 1.2M data points, with 40+ collegiate programs',
                         'Athlete reports and the coach dashboard (open IMG Academy\'s version above)',
-                        'Published research, with a peer-review submission going in before the end of 2026',
+                        '10 published white papers, and a manuscript in preparation for peer review',
                     ].map(t => (
                         <li key={t} className="flex gap-2.5 text-[15px] text-body leading-relaxed"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" />{t}</li>
                     ))}
@@ -1948,9 +2016,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               <p className="text-[12px] text-gray-brand leading-relaxed">Scoring engine, retest pipeline, position-specific library - all live. Not a build plan.</p>
                           </div>
                           <div>
-                              <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest tabular-nums mb-1">2026</p>
-                              <p className="text-sm text-ink font-semibold mb-1">Into peer review</p>
-                              <p className="text-[12px] text-gray-brand leading-relaxed">A manuscript on the assessment goes to a peer-reviewed journal before year end, with published white papers already at ntangible.co/research.</p>
+                              <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest tabular-nums mb-1">10</p>
+                              <p className="text-sm text-ink font-semibold mb-1">Published white papers</p>
+                              <p className="text-[12px] text-gray-brand leading-relaxed">At ntangible.co/research, each with its sample and limits, and a manuscript in preparation for peer review.</p>
                           </div>
                           <div>
                               <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest tabular-nums mb-1">60d &middot; 18mo</p>
