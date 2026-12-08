@@ -2,7 +2,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [
+    { "source": "/dashboard", "destination": "/dashboard/", "permanent": false }
+  ],
   "rewrites": [
+    { "source": "/dashboard/", "destination": "https://n-tangible-team-demo.vercel.app/" },
+    { "source": "/dashboard/:path*", "destination": "https://n-tangible-team-demo.vercel.app/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
