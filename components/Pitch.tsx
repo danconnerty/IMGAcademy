@@ -62,7 +62,7 @@ export const ResearchTeaser = () => (
                 <div className="max-w-2xl">
                     <p className="nt-kicker mb-3">The research</p>
                     <h2 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08]">
-                        What the research shows so far, with the sample on every number.
+                        Athletes at 750 and above commit, perform and earn at higher rates.
                     </h2>
                 </div>
                 <a href="/research" className="nt-btn-primary self-start md:self-auto shrink-0">Research and team <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" /></a>
@@ -74,14 +74,14 @@ export const ResearchTeaser = () => (
                     <p className="text-gray-brand text-sm leading-relaxed">Baseball showcase study: 49% of 750+ scorers reached D1, vs 23% below 750 (309 players, observational).</p>
                 </div>
                 <div className="bg-white p-6">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">NIL evaluation · launching soon</p>
-                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">8 sports</p>
-                    <p className="text-gray-brand text-sm leading-relaxed">Clutch and NIL potential across D1 and D2 athletes. Findings publish with the paper.</p>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Clutch and NIL Potential · pre-publication</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">+86%</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Higher estimated NIL potential for 750+ scorers than peers in the same sport and division (467 D1 and D2 athletes, p = .005).</p>
                 </div>
                 <div className="bg-white p-6">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Peer review · in preparation</p>
-                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">10 papers</p>
-                    <p className="text-gray-brand text-sm leading-relaxed">Published white papers, with a manuscript in preparation. Early access for IMG under NDA.</p>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Peer review · submission coming</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">2,000+</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Athletes in the baseball and softball sample behind our peer-review manuscript. Early manuscript on request.</p>
                 </div>
             </div>
         </div>

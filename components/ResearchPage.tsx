@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import TrustedTeams from './TrustedTeams';
-import { Logo, BookingModal, PageSwitch, RecruitingCorrelations, AboutNTangible } from './LandingPage';
+import { Logo, BookingModal, PageSwitch } from './LandingPage';
 import { usePageReveal, CountUp } from './Motion';
-import { CredibilityStrip } from './Pitch';
+import { CredibilityStrip, TeamStrip } from './Pitch';
+import { ResearchNumbers, OnStage } from './Research';
 import { SuccessStories } from './Stories';
 
 // Third page: the full background behind both proposals. Research, who uses NTangible, credibility, team, films.
@@ -39,18 +40,18 @@ const ResearchPage: React.FC = () => {
                         The work behind the score.
                     </h1>
                     <p className="text-lg sm:text-xl text-body max-w-3xl mx-auto mb-10 leading-relaxed">
-                        What the research shows so far, who uses NTangible today, and the people who built it. Each study
-                        states its sample, comparison and limits.
+                        College commitment, on-field performance, NIL potential and the MLB Draft: what scoring 750 and above
+                        goes with, and who is using it.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                        {[['#research', 'Research'], ['#who', 'Who uses it'], ['#stories', 'Success stories'], ['#press', 'Press and awards'], ['#about', 'Team and films']].map(([h, l]) => (
+                        {[['#research', 'Research'], ['#who', 'Who uses it'], ['#stories', 'Success stories'], ['#press', 'Press and awards'], ['#stage', 'On stage'], ['#about', 'Team']].map(([h, l]) => (
                             <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
                         ))}
                     </div>
                 </section>
 
                 {/* RESEARCH */}
-                <RecruitingCorrelations />
+                <ResearchNumbers />
 
                 {/* WHO USES IT */}
                 <section className="mb-20 sm:mb-24 scroll-mt-20" id="who">
@@ -77,8 +78,11 @@ const ResearchPage: React.FC = () => {
                 {/* CREDIBILITY */}
                 <CredibilityStrip />
 
-                {/* TEAM, PLATFORM, FILMS */}
-                <AboutNTangible press={false} />
+                {/* EVENTS AND FILMS */}
+                <OnStage />
+
+                {/* TEAM */}
+                <div id="about" className="scroll-mt-20"><TeamStrip /></div>
 
                 {/* BACK TO THE PROPOSALS */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
