@@ -16,20 +16,24 @@ interface LandingPageProps {
 }
 
 // --- CO-BRANDED LOGO ---
-export const Logo = ({ className = "", size = "normal" }: { className?: string, size?: "small" | "normal" }) => {
+// Each page carries its own partner lockup so the two proposals never blur:
+// ncsa = NTangible x NCSA + IMG Academy+, academy = NTangible x IMG Academy, none = NTangible alone.
+export type Brand = 'ncsa' | 'academy' | 'none';
+export const Logo = ({ className = "", size = "normal", brand = 'academy' }: { className?: string, size?: "small" | "normal", brand?: Brand }) => {
     const imgHeight = size === "small" ? "h-7" : "h-9";
     const ntHeight = size === "small" ? "h-3.5" : "h-4";
+    const x = <span className="text-gray-soft text-lg font-light leading-none">&times;</span>;
 
     return (
-        <div className={`flex items-center gap-2.5 select-none ${className}`}>
+        <a href={brand === 'academy' ? '/academy' : brand === 'ncsa' ? '/' : '/research'} className={`flex items-center gap-2.5 select-none ${className}`}>
             <img src="/NTangiblelogowhite.PNG" alt="NTangible" className={`${ntHeight} w-auto object-contain [filter:invert(1)]`} />
-            <span className="text-gray-soft text-lg font-light leading-none">&times;</span>
-            <img
-                src="/IMG.png"
-                alt="IMG Academy"
-                className={`${imgHeight} w-auto object-contain`}
-            />
-        </div>
+            {brand === 'academy' && <span className="hidden sm:flex items-center gap-2.5">{x}<img src="/IMG.png" alt="IMG Academy" className={`${imgHeight} w-auto object-contain`} /></span>}
+            {brand === 'ncsa' && <span className="hidden sm:flex items-center gap-2.5">
+                {x}
+                <img src="/NCSA.jpg" alt="NCSA" className={`${imgHeight} w-auto object-contain rounded-[3px]`} />
+                <img src="/IMGacademy+.png" alt="IMG Academy+" className={`${size === "small" ? "h-3.5" : "h-4"} w-auto object-contain`} />
+            </span>}
+        </a>
     );
 };
 
@@ -42,10 +46,10 @@ export const IMG_DASHBOARD_URL = dashboardUrl();
 // --- SWITCH BETWEEN THE TWO PROPOSALS ---
 export const PageSwitch = ({ current }: { current: 'ncsa' | 'academy' | 'research' }) => (
     <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
-        {([['ncsa', '/', 'NCSA + Academy+'], ['academy', '/academy', 'Academy campus'], ['research', '/research', 'Research & team']] as const).map(([k, href, label]) => (
+        {([['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['research', '/research', 'Research & team', 'Research']] as const).map(([k, href, label, short]) => (
             <a key={k} href={href}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
-                {label}
+                <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{short}</span>
             </a>
         ))}
     </div>
@@ -366,10 +370,7 @@ const SURFACES: { name: string; blurb: string; logo?: string; motion: 'testing' 
 const PartnerProperties = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
         <div className="mb-10 sm:mb-12 max-w-2xl">
-            <div className="flex items-center gap-3 mb-4">
-                <img src="/IMG.png" alt="IMG Academy" className="h-7 w-auto object-contain" />
-                <p className="nt-kicker">02 &middot; How it integrates</p>
-            </div>
+            <p className="nt-kicker mb-4">02 &middot; How it integrates</p>
             <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
                 Four surfaces. One integration.
             </h2>
@@ -390,11 +391,13 @@ const PartnerProperties = () => (
                     <div key={s.name} className="bg-white p-5 sm:p-7 flex flex-col">
                         {s.logo && (
                             <div className="h-9 mb-4 flex items-center">
-                                <img
-                                    src={s.logo}
-                                    alt={`${s.name} logo`}
-                                    className="max-h-9 w-auto object-contain"
-                                />
+                                <span className={s.logo === '/IMGElevate.png' ? 'bg-ink rounded-md px-2.5 py-1.5 inline-flex' : 'inline-flex'}>
+                                    <img
+                                        src={s.logo}
+                                        alt={`${s.name} logo`}
+                                        className={`${s.logo === '/IMGElevate.png' ? 'max-h-6' : 'max-h-9'} w-auto object-contain rounded-[3px]`}
+                                    />
+                                </span>
                             </div>
                         )}
                         <span className="self-start inline-flex items-center px-2 py-0.5 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">
@@ -2196,13 +2199,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
       {/* Header / Nav */}
       <nav className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 h-16 flex items-center justify-between backdrop-blur-md border-b border-line bg-paper/85">
           <div className="flex items-center gap-3">
-              <Logo size="small" />
+              <Logo size="small" brand="ncsa" />
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
               <PageSwitch current="ncsa" />
               <button
                   onClick={() => setShowBooking(true)}
-                  className="nt-btn-primary !py-2 !px-4 !text-sm hidden sm:inline-flex"
+                  className="nt-btn-primary !py-2 !px-4 !text-sm max-sm:!hidden sm:inline-flex"
               >
                   Send questions
               </button>
@@ -2215,12 +2218,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           {/* HERO SECTION */}
           <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 text-center relative">
               <div className={`flex justify-center mb-7 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'} transition-all duration-700`}>
-                  <img
-                      src="/IMG.png"
-                      alt="IMG Academy"
-                      className="h-20 sm:h-24 w-auto object-contain"
-                  />
+                  <div className="flex items-center gap-4 sm:gap-6">
+                      <img src="/NCSA.jpg" alt="NCSA College Recruiting" className="h-16 sm:h-20 w-auto object-contain rounded-md" />
+                      <span className="text-gray-soft text-3xl font-light leading-none">+</span>
+                      <img src="/IMGacademy+.png" alt="IMG Academy+" className="h-7 sm:h-9 w-auto object-contain" />
+                  </div>
               </div>
+              <p className="nt-kicker mb-5">For NCSA and IMG Academy+ &middot; Integration proposal</p>
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tightest mb-6 leading-[1.02] text-ink">
                   A mental performance assessment in <span className="text-ink">every paid NCSA package.</span>
               </h1>
@@ -2328,7 +2332,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 mb-10">
                   <div className="col-span-2 sm:col-span-1">
-                      <Logo className="opacity-90 mb-4" size="small" />
+                      <Logo className="opacity-90 mb-4" size="small" brand="ncsa" />
                       <p className="text-sm text-gray-brand leading-relaxed">
                           An integration proposal for NCSA and IMG Academy+. The campus proposal is at <a href="/academy" className="underline hover:text-ink">/academy</a>.
                       </p>

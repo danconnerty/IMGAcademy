@@ -48,10 +48,10 @@ const AcademyPage: React.FC = () => {
             <div className="fixed inset-0 z-0 pointer-events-none nt-stat-grid"></div>
 
             <nav className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3 backdrop-blur-md border-b border-line bg-paper/85">
-                <Logo size="small" />
+                <Logo size="small" brand="academy" />
                 <div className="flex items-center gap-2 sm:gap-4">
                     <PageSwitch current="academy" />
-                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm hidden sm:inline-flex">Send questions</button>
+                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm max-sm:!hidden sm:inline-flex">Send questions</button>
                 </div>
             </nav>
 
