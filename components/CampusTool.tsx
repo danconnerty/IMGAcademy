@@ -49,6 +49,37 @@ export const RostersUse = () => (
     </section>
 );
 
+// Sample NTerpret coaching read, shared with the product page
+export const CoachingCard = () => (
+        <div className="rounded-card border border-line-strong bg-white overflow-hidden">
+            <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-line bg-chip/60">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Coaching read &middot; NTerpret&trade;</p>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gray-brand">Sample</span>
+            </div>
+            <div className="p-5 sm:p-7">
+                <p className="text-ink text-xl font-semibold tracking-tightest mb-1">Wide receiver, Class of 2028</p>
+                <p className="text-sm text-body leading-relaxed mb-5">Performs best when the role is clear and the coach shows they believe in him.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-5">
+                    {[
+                        ['How he learns', 'Show it first, then let him do it while you watch.'],
+                        ['Feedback', 'Often and specific. Private for corrections.'],
+                        ['Under pressure', 'Give a defined role; an unclear one is where he starts to spiral.'],
+                        ['Building trust', 'Opens up slowly. Early one-on-one time pays off.'],
+                    ].map(([k, v]) => (
+                        <div key={k} className="bg-white p-4">
+                            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1.5">{k}</p>
+                            <p className="text-sm text-ink leading-snug">{v}</p>
+                        </div>
+                    ))}
+                </div>
+                <div className="rounded-card border border-line bg-chip/40 p-4">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1.5">Say this</p>
+                    <p className="text-sm text-body leading-relaxed">&ldquo;Here is your job on this drive, and I trust you to do it.&rdquo; Not &ldquo;just relax and play.&rdquo;</p>
+                </div>
+            </div>
+        </div>
+);
+
 // --- 02 COACHING ---
 export const CoachingUse = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-28 scroll-mt-20" id="coaching">
@@ -63,45 +94,40 @@ export const CoachingUse = () => (
                 ]} />
             </div>
             <div className="lg:col-span-6 lg:order-1">
-                <div className="rounded-card border border-line-strong bg-white overflow-hidden">
-                    <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-line bg-chip/60">
-                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Coaching read &middot; NTerpret&trade;</p>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gray-brand">Sample</span>
-                    </div>
-                    <div className="p-5 sm:p-7">
-                        <p className="text-ink text-xl font-semibold tracking-tightest mb-1">Wide receiver, Class of 2028</p>
-                        <p className="text-sm text-body leading-relaxed mb-5">Performs best when the role is clear and the coach shows they believe in him.</p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-5">
-                            {[
-                                ['How he learns', 'Show it first, then let him do it while you watch.'],
-                                ['Feedback', 'Often and specific. Private for corrections.'],
-                                ['Under pressure', 'Give a defined role; an unclear one is where he starts to spiral.'],
-                                ['Building trust', 'Opens up slowly. Early one-on-one time pays off.'],
-                            ].map(([k, v]) => (
-                                <div key={k} className="bg-white p-4">
-                                    <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1.5">{k}</p>
-                                    <p className="text-sm text-ink leading-snug">{v}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="rounded-card border border-line bg-chip/40 p-4">
-                            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1.5">Say this</p>
-                            <p className="text-sm text-body leading-relaxed">&ldquo;Here is your job on this drive, and I trust you to do it.&rdquo; Not &ldquo;just relax and play.&rdquo;</p>
-                        </div>
-                    </div>
-                </div>
+                <CoachingCard />
             </div>
         </div>
     </section>
 );
 
 // --- 03 ONE ASSISTANT ACROSS THE ORGANIZATION ---
-const CHAT: { who: 'coach' | 'nt'; name?: string; text: string }[] = [
+export const CHAT: { who: 'coach' | 'nt'; name?: string; text: string }[] = [
     { who: 'coach', name: 'Position coach, Football', text: 'Who in the receiver room is pressing late in games right now?' },
     { who: 'nt', text: 'Two receivers dropped a range since the preseason test, both on late, high-leverage scenarios. Give each a defined role in the two-minute package.' },
     { who: 'coach', name: 'Mental performance staff', text: 'How should we approach the first one?' },
     { who: 'nt', text: 'Direct and one-on-one, after practice rather than on the field. He responds to a clear plan more than encouragement.' },
 ];
+export const ChatCard = () => (
+        <div className="rounded-card border border-line-strong bg-white overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-line bg-chip/60">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">NTangible assistant &middot; IMG Academy</p>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-brand"><Sparkles size={12} strokeWidth={1.8} /> Sample</span>
+            </div>
+            <div className="p-5 sm:p-6 space-y-4">
+                {CHAT.map((m, i) => m.who === 'coach' ? (
+                    <div key={i} className="flex flex-col items-end">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">{m.name}</p>
+                        <div className="max-w-[82%] bg-ink text-white text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-br-sm">{m.text}</div>
+                    </div>
+                ) : (
+                    <div key={i} className="flex flex-col items-start">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">Assistant</p>
+                        <div className="max-w-[82%] bg-chip border border-line text-body text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-bl-sm">{m.text}</div>
+                    </div>
+                ))}
+            </div>
+        </div>
+);
 export const AssistantUse = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-28 scroll-mt-20" id="assistant">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -115,25 +141,7 @@ export const AssistantUse = () => (
                 ]} />
             </div>
             <div className="lg:col-span-7">
-                <div className="rounded-card border border-line-strong bg-white overflow-hidden">
-                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-line bg-chip/60">
-                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">NTangible assistant &middot; IMG Academy</p>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-brand"><Sparkles size={12} strokeWidth={1.8} /> Sample</span>
-                    </div>
-                    <div className="p-5 sm:p-6 space-y-4">
-                        {CHAT.map((m, i) => m.who === 'coach' ? (
-                            <div key={i} className="flex flex-col items-end">
-                                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">{m.name}</p>
-                                <div className="max-w-[82%] bg-ink text-white text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-br-sm">{m.text}</div>
-                            </div>
-                        ) : (
-                            <div key={i} className="flex flex-col items-start">
-                                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">Assistant</p>
-                                <div className="max-w-[82%] bg-chip border border-line text-body text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-bl-sm">{m.text}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                <ChatCard />
             </div>
         </div>
     </section>

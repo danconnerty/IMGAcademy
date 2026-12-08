@@ -235,3 +235,17 @@ export const NextSteps = ({ steps, title, onCta, cta }: { steps: { title: string
         </div>
     </section>
 );
+
+// --- LINK TO THE PRODUCT PAGE: the proposals explain use; /product explains the product ---
+export const ProductLink = () => (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
+        <a href="/product" className="group rounded-card border border-line-strong bg-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center gap-5 md:gap-8 hover:border-ink transition-colors">
+            <div className="flex-1">
+                <p className="nt-kicker mb-2">The product</p>
+                <p className="text-ink text-xl sm:text-2xl font-semibold tracking-tightest mb-1.5">The assessment, Clutch Factor&trade;, NTerpret&trade;, the Alignment Index and the dashboard.</p>
+                <p className="text-body text-[15px] leading-relaxed">Spoken in 20 languages, about 15 minutes on any phone, 11 sports live. Everything it does, on one page.</p>
+            </div>
+            <span className="nt-btn-primary self-start md:self-auto shrink-0">See the product <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" /></span>
+        </a>
+    </section>
+);

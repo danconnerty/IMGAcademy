@@ -9,7 +9,7 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
-import { CredibilityStrip, VoiceProduct, ResearchTeaser, NextSteps } from './Pitch';
+import { CredibilityStrip, ResearchTeaser, NextSteps, ProductLink } from './Pitch';
 import { ProfileIntegration, BelowGreat, IntegrationFlow } from './NcsaFlow';
 
 interface LandingPageProps {
@@ -45,9 +45,9 @@ const dashboardUrl = (hash = '') =>
 export const IMG_DASHBOARD_URL = dashboardUrl();
 
 // --- SWITCH BETWEEN THE TWO PROPOSALS ---
-export const PageSwitch = ({ current }: { current: 'ncsa' | 'academy' | 'research' }) => (
+export const PageSwitch = ({ current }: { current: 'product' | 'ncsa' | 'academy' | 'research' }) => (
     <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
-        {([['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['research', '/research', 'Research & team', 'Research']] as const).map(([k, href, label, short]) => (
+        {([['product', '/product', 'Product', 'Product'], ['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['research', '/research', 'Research & team', 'Research']] as const).map(([k, href, label, short]) => (
             <a key={k} href={href}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
                 <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{short}</span>
@@ -2310,12 +2310,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
 
           <TodayVsBuild />
 
-          {/* THE ASSESSMENT: verbal, 20 languages, any phone */}
-          <VoiceProduct
-              onTry={() => setShowTestDrive(true)}
-              onClutch={() => setShowClutchReport(true)}
-              onNterpret={() => setShowNterpretReport(true)}
-          />
+          <ProductLink />
 
           {/* RESEARCH */}
           <ResearchTeaser />
@@ -2346,6 +2341,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div>
                       <p className="font-mono text-[11px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-4">Proposal</p>
                       <ul className="space-y-2.5 text-sm">
+                          <li><a href="/product" className="text-body hover:text-ink transition-colors">The product</a></li>
                           <li><a href="#product" className="text-body hover:text-ink transition-colors">The NCSA profile</a></li>
                           <li><a href="#flow" className="text-body hover:text-ink transition-colors">The downstream flow</a></li>
                           <li><a href="#revenue" className="text-body hover:text-ink transition-colors">Revenue channels</a></li>

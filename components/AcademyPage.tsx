@@ -7,7 +7,7 @@ import TrustedTeams from './TrustedTeams';
 import {
     Logo, BookingModal, IMG_DASHBOARD_URL, PageSwitch,
 } from './LandingPage';
-import { CredibilityStrip, VoiceProduct, Walkthroughs, ResearchTeaser } from './Pitch';
+import { CredibilityStrip, ResearchTeaser, ProductLink } from './Pitch';
 import { RostersUse, CoachingUse, AssistantUse, ProgressUse } from './CampusTool';
 
 // IMG Academy campus proposal. Audience: IMG's Athletic & Personal Development leadership and the
@@ -86,9 +86,7 @@ const AcademyPage: React.FC = () => {
                 <AssistantUse />
                 <ProgressUse />
 
-                <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
-
-                <VoiceProduct onTry={() => setShowTestDrive(true)} onClutch={() => setShowClutch(true)} onNterpret={() => setShowNterpret(true)} />
+                <ProductLink />
 
                 {/* SAFEGUARDS */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
@@ -169,6 +167,7 @@ const AcademyPage: React.FC = () => {
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-[11px] text-gray-brand uppercase tracking-[0.16em]">
                     <span>&copy; 2026 NTangible, Inc. - Proposal for IMG Academy</span>
                     <div className="flex gap-5">
+                        <a href="/product" className="hover:text-ink">Product</a>
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy campus</a>
                         <a href="/research" className="hover:text-ink">Research &amp; team</a>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import AcademyPage from './components/AcademyPage';
 import ResearchPage from './components/ResearchPage';
+import ProductPage from './components/ProductPage';
 import './index.css';
 
 const rootElement = document.getElementById('root');
@@ -17,6 +18,7 @@ root.render(
       const path = window.location.pathname.replace(/\/+$/, '');
       if (path === '/academy') return <AcademyPage />;
       if (path === '/research') return <ResearchPage />;
+      if (path === '/product') return <ProductPage />;
       return <App />;
     })()}
   </React.StrictMode>
