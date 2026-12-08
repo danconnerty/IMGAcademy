@@ -109,6 +109,24 @@ const ClientsPage: React.FC = () => {
                         A selection of the programs, clubs and events that have tested with NTangible. NTangible is part of the RFK TeK Alliance,
                         RFK's technology group, where the work is cognitive screening for the pit crews.
                     </p>
+                    <div className="mt-8 rounded-card border border-line-strong bg-white overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                        <div className="md:col-span-4 flex flex-col items-center justify-center gap-3 p-8 border-b md:border-b-0 md:border-r border-line">
+                            <img src="/logos/uf.svg" alt="University of Florida" className="h-10 w-auto brightness-0" />
+                            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-body text-center">Sports Analytics Laboratory</p>
+                        </div>
+                        <div className="md:col-span-8 p-7 sm:p-8">
+                            <div className="flex flex-wrap items-center gap-3 mb-3">
+                                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Next in college sport</p><Stage>In discussion</Stage>
+                            </div>
+                            <p className="text-ink text-xl sm:text-2xl font-semibold tracking-tightest leading-snug mb-2">
+                                Testing across every varsity program at the University of Florida.
+                            </p>
+                            <p className="text-body text-[15px] leading-relaxed">
+                                We are in discussion with the UF Sports Analytics Laboratory about full-scale testing across Florida's varsity
+                                department, with the lab studying the results. Nothing is signed yet.
+                            </p>
+                        </div>
+                    </div>
                 </section>
 
                 {/* PRIVATE SECTOR */}
