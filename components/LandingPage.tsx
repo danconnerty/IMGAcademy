@@ -737,6 +737,22 @@ const scenarioModel = (sc: Scenario) => {
 const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) => {
     const base = scenarioModel(SCENARIOS[1]);
     const rows = SCENARIOS.map(scenarioModel);
+    const [sel, setSel] = useState(1);
+    const [showTable, setShowTable] = useState(false);
+    const sc = SCENARIOS[sel], x = rows[sel];
+    const oneIn = (pct: number) => `about 1 in ${Math.round(100 / pct)}`;
+    const perWeek = (n: number) => `about ${fmtCount(n / 52)} a week`;
+    const bars = [
+        { ch: 'NCSA', line: '$29 add-on, NCSA\'s share', v: x.addonKeep, max: rows[2].addonKeep,
+          ctx: `${fmtCount(x.addonBuyers)} free-profile families buy the add-on, ${oneIn(sc.addon)}. NCSA keeps $${DEFAULT_INPUTS.addonRetail - DEFAULT_INPUTS.addonWholesale} of each.` },
+        { ch: 'IMG Academy+', line: 'Personal Coach, from paid NCSA members', v: x.paidAplus, max: rows[2].paidAplus,
+          ctx: `${fmtCount(x.paidFamilies)} families buy a $799 package, ${oneIn(sc.aplus)} of paid members below Great. That is ${perWeek(x.paidFamilies)}.` },
+        { ch: 'IMG Academy+', line: 'Personal Coach, from $29 add-on buyers', v: x.addonAplus, max: rows[2].addonAplus,
+          ctx: `${fmtCount(x.addonFamilies)} add-on families go on to buy a $799 package, ${oneIn(sc.aplus)} of those below Great.` },
+        { ch: 'IMG Academy camps', line: 'Personal Coach, from camp reports', v: x.campRevenue, max: rows[2].campRevenue,
+          ctx: `${fmtCount(x.campFamilies)} of ${fmtCount(CAMPERS)} camp families buy a $799 package, ${oneIn(sc.camp)} of campers below Great.` },
+    ];
+    const scaleMax = Math.max(...bars.map(b => b.max));
     const channels = [
         {
             n: 'Channel 1', name: 'NCSA', logo: '/NCSA.jpg',
@@ -800,6 +816,56 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                 </p>
             </div>
 
+            {/* At a glance */}
+            <div className="bg-white border border-line-strong rounded-card p-5 sm:p-8 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
+                    <div className="inline-flex p-1 rounded-pill border border-line-strong bg-chip self-start">
+                        {SCENARIOS.map((o, i) => (
+                            <button key={o.key} onClick={() => setSel(i)}
+                                className={`px-4 py-1.5 rounded-pill text-[13px] font-semibold transition-colors duration-150 ease-nt ${sel === i ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
+                                {o.label}
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-[12px] text-gray-brand">Per year. Bars share one scale, so you can compare channels and scenarios.</p>
+                </div>
+                <div className="space-y-6">
+                    {bars.map(b => (
+                        <div key={b.line} className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 md:items-center">
+                            <div className="md:col-span-4">
+                                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">{b.ch}</p>
+                                <p className="text-ink text-[15px] font-semibold leading-snug">{b.line}</p>
+                            </div>
+                            <div className="md:col-span-8">
+                                <div className="flex items-center gap-4">
+                                    <div className="flex-1 h-3 rounded-full bg-chip border border-line overflow-hidden">
+                                        <div className="h-full bg-ink rounded-full transition-[width] duration-500 ease-nt" style={{ width: `${Math.max(1, (b.v / scaleMax) * 100)}%` }} />
+                                    </div>
+                                    <p className="w-20 text-right text-xl sm:text-2xl font-semibold text-ink tracking-tightest tabular-nums">{fmtShort(b.v)}</p>
+                                </div>
+                                <p className="text-[13px] text-body leading-relaxed mt-1.5 tabular-nums">{b.ctx}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mt-8">
+                    <div className="bg-white p-4 sm:p-5">
+                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">IMG Academy campus</p>
+                        <p className="text-ink font-semibold">Included, $0 cost</p>
+                        <p className="text-[13px] text-body mt-1">Testing, dashboard and a co-authored study, while NCSA is live.</p>
+                    </div>
+                    <div className="bg-white p-4 sm:p-5">
+                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">NCSA's cost, our margin</p>
+                        <p className="text-ink font-semibold tabular-nums">{fmtShort(x.bundledCost)} a year</p>
+                        <p className="text-[13px] text-body mt-1 tabular-nums">${x.tier.price.toFixed(2)} per paid member, or ${(x.tier.price / 12).toFixed(2)} a month. The same in every scenario.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onClick={() => setShowTable(v => !v)} className="font-mono text-[11px] font-medium text-gray-brand hover:text-ink uppercase tracking-[0.16em] transition-colors flex items-center gap-2 mb-4">
+                <span>{showTable ? '−' : '+'}</span> {showTable ? 'Hide' : 'Show'} all three scenarios side by side
+            </button>
+            {showTable && (
             <div className="bg-white border border-line-strong rounded-card overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm tabular-nums">
                     <thead>
@@ -846,6 +912,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                     </tbody>
                 </table>
             </div>
+            )}
             <p className="text-[12px] text-gray-brand leading-relaxed mt-4 max-w-4xl">
                 Assumptions: {DEFAULT_INPUTS.belowGreatPct}% of athletes score below Great (75 to 80% in our data). Personal Coach
                 is modeled at IMG's entry package only, $799 for 6 sessions; larger packages, Essentials, camp upgrades and an
