@@ -115,8 +115,10 @@ const SampleReportModal = ({ onClose, onViewClutch, onViewNterpret }: { onClose:
 
 // --- ECONOMICS: THE NCSA MODEL ---
 // NTangible's margin comes out of every paid package (NCSA decides whether to change its prices).
-// Free profiles get an optional $29 add-on: NTangible nets the wholesale rate, IMG keeps the rest.
-// Athletes scoring below Great are routed to IMG Academy+ mental performance coaching.
+// Three silos, kept separate: NCSA, IMG Academy+ and IMG Academy's campus.
+// NCSA: an optional $29 add-on on free profiles (NTangible nets the wholesale rate, NCSA keeps the rest).
+// IMG Academy+: athletes scoring below Great are offered mental performance coaching.
+// Campus: tested at no cost while the NCSA integration runs. No revenue line.
 type VolumeTier = { min: number; max: number; price: number; label: string };
 
 // NTangible wholesale per active paid member, per year (one assessment a year included)
@@ -153,10 +155,12 @@ const ncsaModel = (i: ModelInputs) => {
     const aplusRevenue = aplusFamilies * perFamily;
     const addonKeep = addonBuyers * Math.max(0, i.addonRetail - i.addonWholesale);
     const bundledCost = i.paid * tier.price;
-    const toImg = aplusRevenue + addonKeep;
-    // Academy+ take-up among below-Great paid members at which coaching alone covers the bundled cost
-    const breakEvenPct = i.paid > 0 && perFamily > 0 ? (tier.price / ((i.belowGreatPct / 100) * perFamily)) * 100 : 0;
-    return { tier, freeProfiles, addonBuyers, tested, belowGreat, aplusFamilies, aplusRevenue, addonKeep, bundledCost, toImg, net: toImg - bundledCost, breakEvenPct };
+    // NCSA's own line: add-on revenue it keeps, less the assessment included in paid packages
+    const ncsaNet = addonKeep - bundledCost;
+    // Add-on uptake among free profiles at which NCSA's add-on share alone covers the included assessment
+    const keepPer = Math.max(0, i.addonRetail - i.addonWholesale);
+    const addonCoverPct = freeProfiles > 0 && keepPer > 0 ? (bundledCost / (freeProfiles * keepPer)) * 100 : 0;
+    return { tier, freeProfiles, addonBuyers, tested, belowGreat, aplusFamilies, aplusRevenue, addonKeep, bundledCost, ncsaNet, addonCoverPct };
 };
 
 const fmtUsd = (n: number) => `${n < 0 ? '-' : ''}$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
@@ -194,12 +198,12 @@ const PricingCalculator = () => {
             <div className="mb-12 sm:mb-16 max-w-2xl">
                 <p className="nt-kicker mb-3">The economics</p>
                 <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                    Our margin out of every paid package. The coaching revenue is IMG's.
+                    Three silos, three separate lines. Nothing nets across them.
                 </h2>
                 <p className="text-lg text-body leading-relaxed">
-                    One assessment a year is included in every paid NCSA package, at a wholesale rate that drops with
-                    volume. Whether that changes package prices is NCSA's call. Free profiles get a $29 add-on, and
-                    every athlete below Great gets an offer of IMG Academy+ coaching.
+                    NCSA carries the integration: our margin comes out of every paid package, at a wholesale rate that
+                    drops with volume, and NCSA keeps its share of the $29 add-on on free profiles. IMG Academy+ gets
+                    the coaching leads at no cost. IMG Academy's campus is tested at no cost while NCSA is live.
                 </p>
             </div>
 
@@ -218,38 +222,49 @@ const PricingCalculator = () => {
             {/* The live model */}
             <div className="bg-white border border-line-strong rounded-card p-6 sm:p-10 mb-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong rounded-card overflow-hidden mb-8 border border-line-strong">
-                    <div className="bg-white p-6 sm:p-7">
-                        <p className="nt-kicker mb-4">IMG Academy+ coaching</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-2">{fmtShort(m.aplusRevenue)}</p>
-                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums">
-                            {fmtCount(m.belowGreat)} athletes below Great &middot; {fmtCount(m.aplusFamilies)} families take up {inp.sessions} sessions at ${inp.sessionPrice}
+                    {/* Silo 1: NCSA */}
+                    <div className="bg-white p-6 sm:p-7 flex flex-col">
+                        <img src="/NCSA.jpg" alt="NCSA" className="h-7 w-auto object-contain self-start mb-4" />
+                        <p className="nt-kicker mb-4">Silo 1 &middot; NCSA</p>
+                        <div className="space-y-3 text-sm tabular-nums mb-4">
+                            <div className="flex justify-between gap-3"><span className="text-body">$29 add-on, NCSA's share</span><span className="font-semibold text-ink">+{fmtShort(m.addonKeep)}</span></div>
+                            <div className="flex justify-between gap-3"><span className="text-body">Our margin, from paid packages</span><span className="font-semibold text-ink">{fmtShort(m.bundledCost)}</span></div>
+                            <div className="flex justify-between gap-3 pt-3 border-t border-line"><span className="text-ink font-semibold">Covered at</span><span className="font-semibold text-ink">${(m.tier.price / 12).toFixed(2)} / member / mo</span></div>
+                        </div>
+                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums mt-auto">
+                            {fmtCount(m.addonBuyers)} free profiles buy the add-on; NCSA keeps ${fmtMoney(inp.addonRetail - inp.addonWholesale)} of each ${inp.addonRetail}.
+                            {' '}{fmtCount(inp.paid)} paid members at ${fmtMoney(m.tier.price)} wholesale.
                         </p>
                     </div>
-                    <div className="bg-white p-6 sm:p-7">
-                        <p className="nt-kicker mb-4">$29 add-on, IMG's share</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-2">{fmtShort(m.addonKeep)}</p>
-                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums">
-                            {fmtCount(m.addonBuyers)} free profiles complete it &middot; IMG keeps ${fmtMoney(inp.addonRetail - inp.addonWholesale)} of each ${inp.addonRetail}
+                    {/* Silo 2: IMG Academy+ */}
+                    <div className="bg-white p-6 sm:p-7 flex flex-col">
+                        <img src="/IMGacademy+.png" alt="IMG Academy+" className="h-7 w-auto object-contain self-start mb-4" />
+                        <p className="nt-kicker mb-4">Silo 2 &middot; IMG Academy+</p>
+                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">{fmtShort(m.aplusRevenue)}</p>
+                        <p className="text-[11px] text-gray-brand mb-4">coaching revenue / year &middot; cost to Academy+: $0</p>
+                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums mt-auto">
+                            {fmtCount(m.belowGreat)} athletes below Great, each offered coaching with their report &middot; {fmtCount(m.aplusFamilies)} families take up {inp.sessions} sessions at ${inp.sessionPrice}.
                         </p>
                     </div>
-                    <div className="bg-white p-6 sm:p-7">
-                        <p className="nt-kicker mb-4">Included in paid packages</p>
-                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-2">{fmtShort(m.bundledCost)}</p>
-                        <p className="text-[12px] text-gray-brand leading-relaxed tabular-nums">
-                            {fmtCount(inp.paid)} paid members at ${fmtMoney(m.tier.price)} wholesale &middot; NCSA's cost
+                    {/* Silo 3: IMG Academy campus */}
+                    <div className="bg-white p-6 sm:p-7 flex flex-col">
+                        <img src="/IMG.png" alt="IMG Academy" className="h-7 w-auto object-contain self-start mb-4" />
+                        <p className="nt-kicker mb-4">Silo 3 &middot; IMG Academy campus</p>
+                        <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">$0</p>
+                        <p className="text-[11px] text-gray-brand mb-4">cost to the campus, while NCSA is live</p>
+                        <p className="text-[12px] text-gray-brand leading-relaxed mt-auto">
+                            Every IMG program tested, the coach and mental performance dashboard, and a study co-authored by IMG's staff. Included with the NCSA integration; not a revenue line.
                         </p>
                     </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8">
-                    <div>
-                        <p className="nt-kicker mb-2">Net to IMG, per year</p>
-                        <p className="text-5xl sm:text-6xl font-semibold text-ink tracking-tightest tabular-nums">{fmtUsd(m.net)}</p>
-                    </div>
-                    <p className="text-sm text-body leading-relaxed max-w-md">
-                        Academy+ coaching pays for the whole integration once <span className="font-semibold text-ink tabular-nums">{m.breakEvenPct.toFixed(1)}%</span> of
-                        below-Great paid members take up a session block. Before any change to package prices, and before
-                        free profiles that upgrade to paid after the add-on.
+                <div className="rounded-card border border-line-strong bg-chip/50 p-5 sm:p-6 mb-8">
+                    <p className="text-sm text-body leading-relaxed">
+                        <span className="font-semibold text-ink">How NCSA covers its line.</span>{' '}
+                        The included assessment costs NCSA ${fmtMoney(m.tier.price)} per paid member a year
+                        (${(m.tier.price / 12).toFixed(2)} a month). NCSA can absorb it, move package prices, or let the add-on
+                        carry it: NCSA's add-on share alone covers the whole cost once <span className="font-semibold text-ink tabular-nums">{m.addonCoverPct.toFixed(1)}%</span> of
+                        free profiles buy it, before any free profile that upgrades to a paid package.
                     </p>
                 </div>
 
@@ -305,7 +320,7 @@ const PricingCalculator = () => {
                 {!showAdvanced && (
                     <p className="text-[11px] text-gray-brand mt-2 leading-relaxed">
                         {fmtCount(inp.profiles)} total profiles &middot; {inp.addonUptakePct}% of free profiles buy the ${inp.addonRetail} add-on
-                        (NTangible nets ${inp.addonWholesale}) &middot; {inp.belowGreatPct}% of athletes score below Great &middot; {inp.aplusUptakePct}% of
+                        (NTangible nets ${inp.addonWholesale}, NCSA keeps the rest) &middot; {inp.belowGreatPct}% of athletes score below Great &middot; {inp.aplusUptakePct}% of
                         them take up Academy+ &middot; {inp.sessions} sessions at ${inp.sessionPrice}.
                     </p>
                 )}
@@ -665,66 +680,62 @@ const DashboardShots = () => {
     );
 };
 
-// --- THREE REVENUE LINES (headline figures from the same model as the calculator) ---
+// --- THREE SILOS (headline figures from the same model as the calculator) ---
 const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) => {
     const m = ncsaModel(DEFAULT_INPUTS);
-    const lines = [
+    const silos = [
         {
-            kicker: 'Line 1 · IMG Academy+',
-            figure: fmtShort(m.aplusRevenue),
+            kicker: 'Silo 1 · NCSA', logo: '/NCSA.jpg',
+            figure: fmtShort(m.addonKeep), unit: 'add-on revenue to NCSA / year',
+            title: 'The integration, and a new SKU on 4.1M free profiles',
+            body: `One assessment a year in every paid package, for ${fmtCount(NCSA_PAID)} paid members, at $${m.tier.price.toFixed(2)} wholesale. Our margin comes out of the package; whether prices change is NCSA's call. On free profiles, a $29 "Complete your profile" add-on: NTangible nets the wholesale rate, NCSA keeps the rest, and every add-on is a family one step closer to a paid package.`,
+            cost: `Cost: ${fmtShort(m.bundledCost)} a year at $${m.tier.price.toFixed(2)} per paid member`,
+            tab: 'economics' as TabId, cta: 'Run NCSA\'s numbers',
+        },
+        {
+            kicker: 'Silo 2 · IMG Academy+', logo: '/IMGacademy+.png',
+            figure: fmtShort(m.aplusRevenue), unit: 'coaching revenue to Academy+ / year',
             title: 'A lead engine for IMG\'s sports psychologists',
-            body: `About three in four athletes score below Great. Every one of them gets an offer of Academy+ mental performance coaching with their report: ${fmtCount(m.belowGreat)} warm leads a year from NCSA alone, already scored, already engaged.`,
+            body: `About three in four athletes score below Great. Every one of them gets an offer of Academy+ coaching with their report: ${fmtCount(m.belowGreat)} warm leads a year from NCSA, already scored, already engaged, for the staff Academy+ already has.`,
+            cost: 'Cost to Academy+: $0',
             tab: 'academy-plus' as TabId, cta: 'The Academy+ pathway',
         },
         {
-            kicker: 'Line 2 · Free profiles',
-            figure: fmtShort(m.addonKeep),
-            title: 'A $29 add-on for 4.1M free profiles',
-            body: 'A "Complete your profile" button on every free profile. The family clicks through, the athlete takes the assessment, the report lands on their profile. NTangible nets the wholesale rate and IMG keeps the rest, and every add-on is a family one step closer to a paid package.',
-            tab: 'economics' as TabId, cta: 'See the add-on math',
-        },
-        {
-            kicker: 'Line 3 · Paid packages',
-            figure: `$${m.tier.price.toFixed(2)}`,
-            title: 'Included in every paid package, priced at wholesale',
-            body: `One assessment a year for each of NCSA's ${fmtCount(NCSA_PAID)} paid members, on their profile and in the coach view. Our margin comes out of the package; whether prices change is NCSA's decision. A second assessment at six months is optional.`,
-            tab: 'economics' as TabId, cta: 'Run your own numbers',
+            kicker: 'Silo 3 · IMG Academy campus', logo: '/IMG.png',
+            figure: '$0', unit: 'cost to the campus, while NCSA is live',
+            title: 'Every IMG program tested, included with the integration',
+            body: 'The same assessments for IMG\'s boarding programs, the dashboard for coaches and the mental performance staff, and a study designed and co-authored by IMG\'s staff. Included for as long as the NCSA integration runs. Not a revenue line.',
+            cost: 'Contingent on the NCSA integration',
+            tab: 'coaches' as TabId, cta: 'What the campus gets',
         },
     ];
     return (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="revenue">
             <div className="mb-10 sm:mb-12 max-w-3xl">
-                <p className="nt-kicker mb-3">The revenue, at NCSA's scale today</p>
+                <p className="nt-kicker mb-3">Three silos, at NCSA's scale today</p>
                 <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                    {fmtShort(m.net)} a year to IMG, net of our margin.
+                    One integration. Three separate lines.
                 </h2>
                 <p className="text-lg text-body leading-relaxed">
-                    At {fmtCount(NCSA_PAID)} paid members and {(NCSA_PROFILES / 1_000_000).toFixed(1)}M profiles: {fmtShort(m.toImg)} in
-                    Academy+ coaching and add-on revenue, less {fmtShort(m.bundledCost)} for the assessment in every paid package.
-                    Every assumption is on the page and adjustable.
+                    NCSA, IMG Academy+ and IMG Academy's campus each get something different, and each line stands on
+                    its own: nothing here nets one silo against another. At {fmtCount(NCSA_PAID)} paid members
+                    and {(NCSA_PROFILES / 1_000_000).toFixed(1)}M profiles, with every assumption on the page and adjustable.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-5">
-                {lines.map(l => (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
+                {silos.map(l => (
                     <div key={l.kicker} className="bg-white p-6 sm:p-8 flex flex-col">
+                        <img src={l.logo} alt="" className="h-8 w-auto object-contain self-start mb-5" />
                         <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-4">{l.kicker}</p>
                         <p className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest tabular-nums mb-1">{l.figure}</p>
-                        <p className="text-[11px] text-gray-brand mb-4">{l.kicker.endsWith('packages') ? 'wholesale per paid member / year' : 'to IMG / year'}</p>
+                        <p className="text-[11px] text-gray-brand mb-4">{l.unit}</p>
                         <p className="text-ink text-base font-semibold mb-2">{l.title}</p>
-                        <p className="text-gray-brand text-sm leading-relaxed mb-5">{l.body}</p>
+                        <p className="text-gray-brand text-sm leading-relaxed mb-4">{l.body}</p>
+                        <p className="font-mono text-[10px] font-medium text-ink uppercase tracking-[0.12em] mb-5 pt-3 border-t border-line">{l.cost}</p>
                         <button onClick={() => onOpenTab(l.tab)} className="nt-btn-link mt-auto self-start">{l.cta} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
                     </div>
                 ))}
-            </div>
-
-            <div className="rounded-card border border-line-strong bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                <img src="/IMG.png" alt="IMG Academy" className="h-8 w-auto object-contain shrink-0 self-start sm:self-auto" />
-                <p className="text-sm sm:text-base text-body leading-relaxed flex-1">
-                    <span className="font-semibold text-ink">Included with the integration: IMG Academy's campus.</span>{' '}
-                    Every IMG program tested at no cost, the dashboard for coaches and the mental performance staff, and a
-                    study designed and co-authored by IMG's staff, for as long as the NCSA integration runs.
-                </p>
             </div>
         </section>
     );
@@ -746,7 +757,7 @@ const WhyNow = () => (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
                 {[
                     { k: 'Faster than a build', t: 'Live in weeks, not years', b: 'Eleven sports, scoring, reports and the coach dashboard already run in production. An internal build spends its first year and a half collecting data we already have.' },
-                    { k: 'Low cost to add', t: 'Pays for itself on Academy+', b: 'The wholesale rate comes out of package revenue, and Academy+ coaching covers it at a low single-digit take-up. The add-on is new revenue on profiles that pay nothing today.' },
+                    { k: 'Low cost to add', t: 'Carried by NCSA\'s own add-on', b: 'The wholesale rate comes out of package revenue. The $29 add-on is new revenue on profiles that pay nothing today, and NCSA\'s share of it can cover the included assessment on its own.' },
                     { k: 'Ahead for years', t: 'A lead competitors have to chase', b: 'Every year of testing on NCSA profiles is data no other platform has. Mental performance becomes part of what an NCSA profile means.' },
                 ].map(c => (
                     <div key={c.k} className="bg-white p-6 sm:p-7">
@@ -1255,7 +1266,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                       </h3>
                       <p className="text-lg text-body leading-relaxed">
                           Three retest modes, each a billable event: the standard cycle every 6 to 12 months keeps
-                          the profile current, a family-requested check-in is a paid add-on owned by IMG, and a
+                          the profile current, a family-requested check-in is a paid add-on sold on the NCSA profile, and a
                           post-coaching check-in bundles with the Academy+ session fee. Every retest is consented
                           by the family, and none is sold as a way to raise a number.
                       </p>
@@ -1275,7 +1286,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               cadence: 'Family-requested',
                               label: 'Check-in',
                               title: 'A read before a big decision',
-                              body: "Before a showcase, a transfer or a commitment, a family can request a fresh read inside the cycle. Paid, owned by IMG, and positioned as information for the family, never as a second try at a better number.",
+                              body: "Before a showcase, a transfer or a commitment, a family can request a fresh read inside the cycle. Paid, sold on the NCSA profile, and positioned as information for the family, never as a second try at a better number.",
                               chip: 'text-body border-line-strong bg-chip',
                               bar: 'bg-ink/60',
                           },
@@ -1463,7 +1474,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               </div>
                               <div className="bg-chip border border-line-strong rounded-card p-3 text-center">
                                   <p className="text-2xl font-semibold text-ink tracking-tightest tabular-nums">0</p>
-                                  <p className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.16em] mt-1">cost to IMG</p>
+                                  <p className="font-mono text-[10px] text-gray-brand uppercase tracking-[0.16em] mt-1">build cost to NCSA</p>
                               </div>
                           </div>
                       </div>
@@ -1614,7 +1625,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
 
                       <div className="rounded-card border border-line-strong bg-chip/50 p-5 sm:p-6 mb-7">
                           <p className="text-sm text-body leading-relaxed">
-                              <span className="text-ink font-semibold">NTangible cost to IMG until the integration goes live: $0.</span>
+                              <span className="text-ink font-semibold">NTangible cost to NCSA until the integration goes live: $0.</span>
                               {' '}Billing only starts on the first completed assessment after launch.
                           </p>
                       </div>
@@ -1816,7 +1827,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10 sm:mb-12">
                   <p className="nt-kicker mb-3">Where the value lives</p>
                   <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                      The five arguments for IMG to integrate.
+                      The five arguments for NCSA and IMG to integrate.
                   </h2>
                   <p className="text-lg text-body leading-relaxed max-w-3xl">
                       Coach moat. Distribution play. Academy+ lead engine. Economics. Rollout.
