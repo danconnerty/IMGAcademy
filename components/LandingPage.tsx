@@ -727,7 +727,11 @@ const SCENARIOS: Scenario[] = [
 const scenarioModel = (sc: Scenario) => {
     const m = ncsaModel({ ...DEFAULT_INPUTS, addonUptakePct: sc.addon, aplusUptakePct: sc.aplus });
     const campFamilies = CAMPERS * (DEFAULT_INPUTS.belowGreatPct / 100) * (sc.camp / 100);
-    return { ...m, campFamilies, campRevenue: campFamilies * DEFAULT_INPUTS.packagePrice };
+    const conv = (n: number) => n * (DEFAULT_INPUTS.belowGreatPct / 100) * (sc.aplus / 100);
+    const paidFamilies = conv(DEFAULT_INPUTS.paid), addonFamilies = conv(m.addonBuyers);
+    return { ...m, campFamilies, campRevenue: campFamilies * DEFAULT_INPUTS.packagePrice,
+        paidFamilies, paidAplus: paidFamilies * DEFAULT_INPUTS.packagePrice,
+        addonFamilies, addonAplus: addonFamilies * DEFAULT_INPUTS.packagePrice };
 };
 
 const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) => {
@@ -809,11 +813,12 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                     <tbody className="divide-y divide-line">
                         {[
                             { ch: 'NCSA', line: '$29 add-on, NCSA\'s share', v: rows.map(x => fmtShort(x.addonKeep)), sub: SCENARIOS.map(sc => `${sc.addon}% of free profiles`) },
-                            { ch: 'IMG Academy+', line: 'Personal Coach, from NCSA reports', v: rows.map(x => fmtShort(x.aplusRevenue)), sub: SCENARIOS.map((sc, i) => `${sc.aplus}% of below Great · ${fmtCount(rows[i].aplusFamilies)} families`) },
+                            { ch: 'IMG Academy+', line: 'Personal Coach, from paid NCSA members', v: rows.map(x => fmtShort(x.paidAplus)), sub: SCENARIOS.map((sc, i) => `${sc.aplus}% of below Great · ${fmtCount(rows[i].paidFamilies)} families`) },
+                            { ch: 'IMG Academy+', line: 'Personal Coach, from $29 add-on buyers', v: rows.map(x => fmtShort(x.addonAplus)), sub: SCENARIOS.map((sc, i) => `${sc.aplus}% of below Great · ${fmtCount(rows[i].addonFamilies)} families`) },
                             { ch: 'IMG Academy camps', line: 'Personal Coach, from camp reports', v: rows.map(x => fmtShort(x.campRevenue)), sub: SCENARIOS.map((sc, i) => `${sc.camp}% of below Great · ${fmtCount(rows[i].campFamilies)} families`) },
                             { ch: 'IMG Academy campus', line: 'Testing, dashboard and study', v: rows.map(() => 'Included'), sub: rows.map(() => '$0 cost while NCSA is live') },
                         ].map(row => (
-                            <tr key={row.ch}>
+                            <tr key={row.line}>
                                 <td className="p-4 sm:p-5 align-top">
                                     <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">{row.ch}</p>
                                     <p className="text-ink font-semibold">{row.line}</p>
