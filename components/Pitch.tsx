@@ -91,7 +91,7 @@ export const ResearchTeaser = () => (
 // --- THE PRODUCT: a verbal assessment, any language, any phone ---
 export const LANGUAGES = 20;
 export const VoiceProduct = ({ onTry, onClutch, onNterpret }: { onTry: () => void; onClutch: () => void; onNterpret: () => void }) => (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="product">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="assessment">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-8">
             <div className="lg:col-span-6">
                 <p className="nt-kicker mb-3">The product</p>

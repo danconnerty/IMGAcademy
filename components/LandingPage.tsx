@@ -9,7 +9,8 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
-import { CredibilityStrip, VoiceProduct, Walkthroughs, ResearchTeaser, NextSteps } from './Pitch';
+import { CredibilityStrip, VoiceProduct, ResearchTeaser, NextSteps } from './Pitch';
+import { ProfileIntegration, BelowGreat, IntegrationFlow } from './NcsaFlow';
 
 interface LandingPageProps {
   onEnter: (orgName: string, initialView?: ViewType) => void;
@@ -975,7 +976,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
         <>
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="revenue">
             <div className="mb-10 sm:mb-12 max-w-3xl">
-                <p className="nt-kicker mb-3">03 &middot; Revenue channels</p>
+                <p className="nt-kicker mb-3">04 &middot; Revenue channels</p>
                 <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
                     One product. Four channels.
                 </h2>
@@ -1001,7 +1002,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="projections">
             <div className="mb-10 sm:mb-12 max-w-3xl">
-                <p className="nt-kicker mb-3">04 &middot; Mock projections</p>
+                <p className="nt-kicker mb-3">05 &middot; Mock projections</p>
                 <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
                     What each channel could earn in a year.
                 </h2>
@@ -1134,7 +1135,7 @@ const LeadGenReport = () => {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="leadgen">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 <div className="lg:col-span-5">
-                    <p className="nt-kicker mb-3">Lead generation, built into the report</p>
+                    <p className="nt-kicker mb-3">The report the athlete gets</p>
                     <h3 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08] mb-4">
                         Where you are. Where you need to be. Who at IMG gets you there.
                     </h3>
@@ -2260,10 +2261,16 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                       See a sample profile
                   </button>
                   <a
-                    href={IMG_DASHBOARD_URL}
+                    href="#product"
                     className="nt-btn-link"
                   >
-                      Open IMG Academy's dashboard
+                      See the profile
+                  </a>
+                  <a
+                    href="#flow"
+                    className="nt-btn-link"
+                  >
+                      See the flow
                   </a>
                   <button
                     onClick={() => document.getElementById('projections')?.scrollIntoView({ behavior: 'smooth' })}
@@ -2282,18 +2289,17 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           {/* CREDIBILITY + TRUSTED BY */}
           <CredibilityStrip compact />
 
-          {/* THE PRODUCT: verbal, 20 languages, any phone */}
-          <VoiceProduct
-              onTry={() => setShowTestDrive(true)}
-              onClutch={() => setShowClutchReport(true)}
-              onNterpret={() => setShowNterpretReport(true)}
-          />
+          {/* 01 THE PROFILE: API native, what it looks like */}
+          <ProfileIntegration />
 
-          {/* HOW IT PLUGS INTO NCSA */}
-          <PartnerProperties />
-          <TodayVsBuild />
+          {/* 02 EVERY ATHLETE GETS A REPORT: the below-Great share, then the report itself */}
+          <BelowGreat />
+          <LeadGenReport />
 
-          {/* REVENUE: channels and mock projections */}
+          {/* 03 THE FLOWCHART: downstream impact across the integration */}
+          <IntegrationFlow />
+
+          {/* 04-05 REVENUE: channels and mock projections */}
           <RevenueLines onOpenTab={goTo} />
 
           {showCalc && (
@@ -2302,17 +2308,17 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               </div>
           )}
 
-          {/* THE ACADEMY+ LEAD ENGINE */}
-          <LeadGenReport />
+          <TodayVsBuild />
+
+          {/* THE ASSESSMENT: verbal, 20 languages, any phone */}
+          <VoiceProduct
+              onTry={() => setShowTestDrive(true)}
+              onClutch={() => setShowClutchReport(true)}
+              onNterpret={() => setShowNterpretReport(true)}
+          />
 
           {/* RESEARCH */}
           <ResearchTeaser />
-
-          {/* SEE IT WORKING */}
-          <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
-
-          <WhyNow />
-
 
           <NextSteps
               title="Pilot first. Then the full integration."
@@ -2340,7 +2346,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div>
                       <p className="font-mono text-[11px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-4">Proposal</p>
                       <ul className="space-y-2.5 text-sm">
-                          <li><a href="#product" className="text-body hover:text-ink transition-colors">The product</a></li>
+                          <li><a href="#product" className="text-body hover:text-ink transition-colors">The NCSA profile</a></li>
+                          <li><a href="#flow" className="text-body hover:text-ink transition-colors">The downstream flow</a></li>
                           <li><a href="#revenue" className="text-body hover:text-ink transition-colors">Revenue channels</a></li>
                           <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
                           <li><a href="#research" className="text-body hover:text-ink transition-colors">Research</a></li>

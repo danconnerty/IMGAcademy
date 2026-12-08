@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, ShieldCheck, Users, Brain, FileText, GraduationCap, Tent } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
@@ -8,18 +8,10 @@ import {
     Logo, BookingModal, IMG_DASHBOARD_URL, PageSwitch,
 } from './LandingPage';
 import { CredibilityStrip, VoiceProduct, Walkthroughs, ResearchTeaser } from './Pitch';
+import { RostersUse, CoachingUse, AssistantUse, ProgressUse } from './CampusTool';
 
 // IMG Academy campus proposal. Audience: IMG's Athletic & Personal Development leadership and the
 // mental performance staff. Campus access is included at no cost, contingent on the NCSA integration.
-
-const GETS: { icon: React.ElementType; title: string; body: string }[] = [
-    { icon: Users, title: 'Every program tested', body: 'Boarding and day students across IMG\'s sports, with the same assessment NCSA families take. 11 sports are live today; a new sport takes about two days to build.' },
-    { icon: Brain, title: 'The read before the first conversation', body: 'Clutch Factor™ for how an athlete responds under pressure, NTerpret™ for how they learn, lead and like to be coached. About 15 minutes on any phone.' },
-    { icon: FileText, title: 'A dashboard for coaches and staff', body: 'Every IMG roster, the Team Read after each testing round, and the alignment matrix, set up as IMG Academy. Open it below.' },
-    { icon: Tent, title: 'Reports for camp families', body: 'Campers get a report their parents can read, with a next step IMG chooses: Personal Coach, Essentials or a Total Athlete week.' },
-    { icon: GraduationCap, title: 'A study IMG co-authors', body: 'IMG\'s mental performance staff help design a study on campus and co-author it, with early access to our manuscript before it goes to peer review.' },
-    { icon: ShieldCheck, title: 'IMG\'s staff stay in control', body: 'Your mental performance staff decide what athletes and families see, how it is worded, and where each report points next.' },
-];
 
 const SAFEGUARDS: string[] = [
     'Family consent before any athlete under 18 is assessed.',
@@ -61,13 +53,14 @@ const AcademyPage: React.FC = () => {
                     <div className="flex justify-center mb-7">
                         <img src="/IMG.png" alt="IMG Academy" className="h-20 sm:h-24 w-auto object-contain" />
                     </div>
-                    <p className="nt-kicker mb-5">For IMG Academy's campus &middot; Athletic &amp; Personal Development</p>
+                    <p className="nt-kicker mb-5">For IMG Academy &middot; Coaches, staff and families</p>
                     <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tightest mb-6 leading-[1.02] text-ink">
-                        Every IMG program, tested. At no cost to the campus.
+                        One read on every athlete. One message from every coach.
                     </h1>
                     <p className="text-lg sm:text-xl md:text-2xl text-body max-w-3xl mx-auto mb-10 leading-relaxed">
-                        A read on how each athlete handles pressure and how they like to be coached, for IMG's coaches and
-                        mental performance staff. Included with the NCSA integration, for as long as it runs.
+                        How each athlete handles pressure and how they like to be coached, an assistant that answers from that
+                        read across every IMG program, and progress families can follow from retest to retest. Included at no
+                        cost with the NCSA integration.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
                         <a href={IMG_DASHBOARD_URL} className="nt-btn-primary nt-btn-hero w-full sm:w-auto">
@@ -77,37 +70,25 @@ const AcademyPage: React.FC = () => {
                             Try the assessment
                         </button>
                     </div>
-                    <a href="/" className="nt-btn-link">See the NCSA and IMG Academy+ proposal <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                        {[['#rosters', 'Rosters'], ['#coaching', 'Coaching'], ['#assistant', 'The assistant'], ['#progress', 'Progress for parents']].map(([h, l]) => (
+                            <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
+                        ))}
+                    </div>
                 </section>
 
                 <div className="w-full mb-16 sm:mb-20"><TrustedTeams /></div>
 
                 <CredibilityStrip compact />
 
-                <VoiceProduct onTry={() => setShowTestDrive(true)} onClutch={() => setShowClutch(true)} onNterpret={() => setShowNterpret(true)} />
+                <RostersUse />
+                <CoachingUse />
+                <AssistantUse />
+                <ProgressUse />
 
-                {/* WHAT THE CAMPUS GETS */}
-                <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
-                    <div className="mb-10 sm:mb-12 max-w-2xl">
-                        <p className="nt-kicker mb-3">What the campus gets</p>
-                        <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                            Built for the staff you already have.
-                        </h2>
-                        <p className="text-lg text-body leading-relaxed">
-                            No separate contract, no invoice, no new headcount. Your mental performance staff get a read on
-                            every athlete before the first conversation, and your coaches get a read on every roster.
-                        </p>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
-                        {GETS.map(g => (
-                            <div key={g.title} className="bg-white p-6 sm:p-7">
-                                <g.icon size={22} strokeWidth={1.8} className="text-ink mb-4" />
-                                <p className="text-ink text-base font-semibold mb-2">{g.title}</p>
-                                <p className="text-gray-brand text-sm leading-relaxed">{g.body}</p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
+                <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
+
+                <VoiceProduct onTry={() => setShowTestDrive(true)} onClutch={() => setShowClutch(true)} onNterpret={() => setShowNterpret(true)} />
 
                 {/* SAFEGUARDS */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
@@ -133,7 +114,6 @@ const AcademyPage: React.FC = () => {
                 {/* RESEARCH */}
                 <ResearchTeaser />
 
-                <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
 
 
                 {/* PILOT */}
