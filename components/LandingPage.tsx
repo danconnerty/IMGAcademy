@@ -15,7 +15,7 @@ interface LandingPageProps {
 }
 
 // --- CO-BRANDED LOGO ---
-const Logo = ({ className = "", size = "normal" }: { className?: string, size?: "small" | "normal" }) => {
+export const Logo = ({ className = "", size = "normal" }: { className?: string, size?: "small" | "normal" }) => {
     const imgHeight = size === "small" ? "h-7" : "h-9";
     const ntHeight = size === "small" ? "h-3.5" : "h-4";
 
@@ -36,10 +36,22 @@ const Logo = ({ className = "", size = "normal" }: { className?: string, size?: 
 // ?org=IMG Academy switches the Team Demo to IMG Academy's teams; ?back=/ adds "Exit demo".
 const dashboardUrl = (hash = '') =>
     `/dashboard/?${new URLSearchParams({ org: 'IMG Academy', sport: 'football', gender: 'men', back: '/' }).toString()}${hash}`;
-const IMG_DASHBOARD_URL = dashboardUrl();
+export const IMG_DASHBOARD_URL = dashboardUrl();
+
+// --- SWITCH BETWEEN THE TWO PROPOSALS ---
+export const PageSwitch = ({ current }: { current: 'ncsa' | 'academy' }) => (
+    <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
+        {([['ncsa', '/', 'NCSA + Academy+'], ['academy', '/academy', 'IMG Academy campus']] as const).map(([k, href, label]) => (
+            <a key={k} href={href}
+                className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
+                {label}
+            </a>
+        ))}
+    </div>
+);
 
 // --- BOOKING MODAL ---
-const BookingModal = ({ onClose }: { onClose: () => void }) => (
+export const BookingModal = ({ onClose }: { onClose: () => void }) => (
     <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-ink/40 backdrop-blur-sm animate-in fade-in duration-200">
         <div className="w-full max-w-5xl h-[85vh] bg-white border border-line-strong rounded-card relative shadow-lift overflow-hidden flex flex-col">
             <div className="px-6 py-5 border-b border-line flex justify-between items-center bg-white">
@@ -82,7 +94,7 @@ const SampleReportModal = ({ onClose, onViewClutch, onViewNterpret }: { onClose:
                             <div className="p-2 rounded-card text-ink">
                                 <Activity size={20} strokeWidth={1.8} />
                             </div>
-                            <h3 className="text-lg font-semibold tracking-tightest text-ink">Clutch Factor assessment</h3>
+                            <h3 className="text-lg font-semibold tracking-tightest text-ink">Clutch Factor™ assessment</h3>
                         </div>
                         <ArrowRight size={18} strokeWidth={1.8} className="text-gray-soft group-hover:text-ink group-hover:translate-x-1 transition-all" />
                     </div>
@@ -100,7 +112,7 @@ const SampleReportModal = ({ onClose, onViewClutch, onViewNterpret }: { onClose:
                             <div className="p-2 rounded-card text-ink">
                                 <Brain size={20} strokeWidth={1.8} />
                             </div>
-                            <h3 className="text-lg font-semibold tracking-tightest text-ink">NTerpret Mental Scouting Report</h3>
+                            <h3 className="text-lg font-semibold tracking-tightest text-ink">NTerpret™ Mental Scouting Report</h3>
                         </div>
                         <ArrowRight size={18} strokeWidth={1.8} className="text-gray-soft group-hover:text-ink group-hover:translate-x-1 transition-all" />
                     </div>
@@ -405,21 +417,25 @@ const PartnerProperties = () => (
                 <span className="font-semibold text-ink">On-campus assessment access, included with the integration</span>{' '}
                 <span className="text-body">for IMG's boarding students and other people on campus. Same instruments, same dashboard - no extra cost, no separate SOW, once NCSA is live.</span>
             </p>
+            <a href="/academy" className="nt-btn-link shrink-0">The campus proposal <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
         </div>
     </section>
 );
 
 // --- ASSESSMENT SHOWCASE (compact two-up: NTerpret + Clutch Factor) ---
-const AssessmentShowcase: React.FC<{ onViewNterpret: () => void; onViewClutch: () => void }> = ({ onViewNterpret, onViewClutch }) => (
+export const AssessmentShowcase: React.FC<{ onViewNterpret: () => void; onViewClutch: () => void; kicker?: string }> = ({ onViewNterpret, onViewClutch, kicker = '01 · The product' }) => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
         <div className="mb-8 sm:mb-10 max-w-2xl">
-            <p className="nt-kicker mb-3">01 &middot; The product</p>
+            <p className="nt-kicker mb-3">{kicker}</p>
             <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
                 Two reports. One complete profile.
             </h2>
             <p className="text-lg text-body leading-relaxed">
-                Every athlete completes both assessments in about 15 minutes in total, from any phone. The reports
-                land on the athlete's profile and in the coach dashboard, and share to college coaches in one tap.
+                Athletes take the NTangible assessment on their own phone in about 15 minutes. They respond to game
+                situations and pressure scenarios, usually by talking through what they would do and why, with typing
+                available instead. A scoring model developed with NTangible's psychologists reads those answers and
+                returns two outputs: the Clutch Factor™ score from 1 to 1000, and the NTerpret™ profile of how the
+                athlete learns, communicates and approaches competition. There is no hardware, wearable or scan.
             </p>
         </div>
 
@@ -480,7 +496,7 @@ const AssessmentShowcase: React.FC<{ onViewNterpret: () => void; onViewClutch: (
 );
 
 // --- RECRUITING CORRELATIONS (proof-of-value block, lives on landing page) ---
-const RecruitingCorrelations: React.FC = () => (
+export const RecruitingCorrelations: React.FC = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="research">
         <div className="mb-8 sm:mb-10 max-w-2xl">
             <p className="nt-kicker mb-3">The research behind the score</p>
@@ -521,12 +537,12 @@ const RecruitingCorrelations: React.FC = () => (
                     </p>
                 </div>
                 <div className="p-6 sm:p-7">
-                    <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">7,000+</p>
-                    <p className="text-ink text-sm sm:text-base font-semibold mb-1">Assessments behind the model</p>
+                    <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">761 vs 710</p>
+                    <p className="text-ink text-sm sm:text-base font-semibold mb-1">The Draft Signal &middot; August 2026</p>
                     <p className="text-gray-brand text-sm leading-relaxed">
-                        7,000+ assessments and 1.2M data points across 11 sports and 40+ collegiate programs.
-                        Staff use the score alongside scouting, film and what they see in competition: it informs
-                        the decision, it does not make it.
+                        At least 28 assessed athletes signed professional contracts out of the 2025 and 2026 MLB Drafts. The 12
+                        measured in their draft year averaged 761, against 710 for every baseball player in NTangible's directory.
+                        Twelve is a small group, and the paper says so.
                     </p>
                 </div>
             </div>
@@ -536,28 +552,35 @@ const RecruitingCorrelations: React.FC = () => (
                 <div className="px-5 sm:px-7 py-3 bg-chip/40 border-b border-line">
                     <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em]">The supporting research</p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line">
                     {[
                         {
                             eyebrow: 'Whitepaper · October 2026',
                             title: 'The D1 Signal',
-                            subtitle: 'A study of 309 high school baseball showcase players: Clutch Factor™ score and D1 rosters or commitments. Observational, with its limits stated.',
+                            subtitle: 'A baseball showcase study of 309 high school players: Clutch Factor™ score and D1 rosters or commitments. Observational, with its limits stated.',
                             meta: 'n = 309',
                             href: 'https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/',
                         },
                         {
-                            eyebrow: 'Whitepaper · The research',
-                            title: 'From Clutch Outcomes to Pressure Behavior',
-                            subtitle: 'A plate-appearance framework for evaluating NTangible in collegiate hitters. Extends Predictive Findings of Clutch Performance in Collegiate Baseball (Sept 2025).',
-                            meta: 'April 15, 2026',
-                            href: 'https://drive.google.com/file/u/1/d/1Co3EUQOxadIwDkTSastxkQ4IJouXBAdB/view?usp=sharing',
+                            eyebrow: 'Whitepaper · August 2026',
+                            title: 'The Draft Signal',
+                            subtitle: 'What two MLB Draft classes say about a current score.',
+                            meta: 'n = 12 in draft year',
+                            href: 'https://ntangible.co/whitepapers/NTangible-The-Draft-Signal-August-2026.pdf',
                         },
                         {
-                            eyebrow: "Whitepaper · Decision-maker's companion",
-                            title: 'From Pressure Performance to Program Economics',
-                            subtitle: 'A decision-maker’s companion to the April 2026 NTangible whitepaper',
-                            meta: 'Executive summary',
-                            href: 'https://drive.google.com/file/d/1Qn8SMEzoStulq9UzsGF1aHGmjqRuiFBj/view',
+                            eyebrow: 'Whitepaper · October 2026',
+                            title: 'Grit Isn\'t Clutch',
+                            subtitle: '164 baseball players took the Grit Scale and the Clutch Factor™ in the same sitting. Grit explains about a sixth of the differences in scores.',
+                            meta: 'n = 164',
+                            href: 'https://ntangible.co/whitepapers/NTangible-Grit-Isnt-Clutch-October-2026.pdf',
+                        },
+                        {
+                            eyebrow: 'Whitepaper · April 2026',
+                            title: 'From Clutch Outcomes to Pressure Behavior',
+                            subtitle: 'A plate-appearance framework for collegiate hitters. Directional and exploratory; the paper calls for confirmatory replication.',
+                            meta: 'Collegiate baseball',
+                            href: 'https://drive.google.com/file/d/1Co3EUQOxadIwDkTSastxkQ4IJouXBAdB/view?usp=sharing',
                         },
                     ].map((paper) => (
                         <a
@@ -630,7 +653,7 @@ const DASHBOARD_SHOTS: { src: string; title: string; caption: string; hash: stri
     { src: '/shots/img-demo/recruit-board.webp', title: 'Prospective student-athletes', caption: 'Assess athletes before they arrive on campus and compare them with the current roster at their position.', hash: '#/recruiting/football' },
 ];
 
-const DashboardShots = () => {
+export const DashboardShots = () => {
     const [active, setActive] = useState(0);
     const shot = DASHBOARD_SHOTS[active];
     return (
@@ -681,6 +704,102 @@ const DashboardShots = () => {
     );
 };
 
+// --- ABOUT NTANGIBLE (shared by both proposals) ---
+const PLATFORM_MEDIA = [
+    { video: 'voice-assessment', kicker: 'What the athlete does', caption: 'About 15 minutes on any phone, answered out loud or typed. Clutch Factor™ and NTerpret™ come back together.' },
+    { video: 'ncontrol-tour', kicker: 'What the coach sees', caption: 'NControl: the roster, recruiting, side-by-side comparison, alignment and Howie, in one place.' },
+];
+const TEAM = [
+    { name: 'Dan Connerty', role: 'Founder and CEO', photo: '/landing/team/dan.webp', text: 'A former professional baseball player. Founded and ran Baseball Development Group, Canada\'s first data-driven baseball training center, before building NTangible.' },
+    { name: 'Dr. Ed Levine', role: 'Chief Science Advisor', photo: '/landing/team/ed-levine.webp', text: 'The godfather of U.S. I/O psychology. Professor Emeritus at the University of South Florida, who helped develop the assessment.' },
+    { name: 'Dr. Jon Levine', role: 'Director of Science', photo: '/landing/team/jon-levine.webp', text: 'A PhD-trained industrial-organizational psychologist with over 25 years building assessment programs.' },
+    { name: 'Howie Schwartz', role: 'Executive Advisor, Sports Psychology', photo: '/landing/team/howie-schwartz.webp', text: 'A clinical psychologist with four decades in sport. Worked with Montreal Expos players, then consulted with athletes and teams across Major League Baseball.' },
+];
+const PRESS = [
+    { logo: '/SBJ.png', outlet: 'Sports Business Journal', type: 'Feature · June 24, 2026', title: 'NTangible\'s pursuit to make clutch a measurable attribute.', href: 'https://www.sportsbusinessjournal.com/Articles/2026/06/24/ntangibles-pursuit-to-make-clutch-a-measurable-attribute/?issueId=AKO7YHR2AFDJJJ5NXWKUVL5NJE' },
+    { logo: '/ysbr.png', dark: true, outlet: 'Youth Sports Business Report', type: 'Award · 2026', title: 'Dan Connerty named a 2026 Rising Star.', href: 'https://youthsportsbusinessreport.com/dan-connerty-wins-youth-sports-award-for-rising-star/' },
+    { logo: '/landing/smt-winners.webp', outlet: 'SMT Data Challenge', type: 'Award · 2026', title: 'NTangible\'s team won the 2026 SMT Data Challenge with Shift Happens.', href: 'https://ntangible.co/blog/smt-data-challenge-2026-shift-happens/' },
+];
+const FILMS = [
+    { id: 'dyoVse-bKx4', title: 'NTangible in 90 seconds', label: 'Overview', poster: '/landing/films/ntangible-90.jpg' },
+    { id: 'mhY7L_WyEEw', title: 'Measuring the invisible', label: 'TEDx talk · TEDxUW', poster: 'https://i.ytimg.com/vi/mhY7L_WyEEw/hqdefault.jpg' },
+    { id: '45MNCzxmOz4', title: 'Six Months to Daytona', label: 'RFK Racing · Part of the RFK TeK Alliance', poster: '/landing/films/rfk-poster.webp' },
+    { id: 'DIwamWeF0MA', title: 'A Different Voice', label: 'Hofstra Baseball', poster: '/landing/films/hofstra-poster.webp' },
+];
+
+export const AboutNTangible = () => (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="about">
+        <div className="mb-10 sm:mb-12 max-w-2xl">
+            <p className="nt-kicker mb-3">About NTangible</p>
+            <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
+                The platform, the people and the proof.
+            </h2>
+            <p className="text-lg text-body leading-relaxed">
+                Delivered through NControl, extended by Howie and the Coach-Player Alignment Index. The methodology
+                draws on decades of research in industrial-organizational psychology, led by Chief Science Advisor Dr. Ed Levine.
+            </p>
+        </div>
+
+        {/* Platform */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-14">
+            {PLATFORM_MEDIA.map(m => (
+                <figure key={m.video} className="rounded-card border border-line-strong bg-white overflow-hidden">
+                    <video src={`/media/${m.video}.mp4`} poster={`/media/${m.video}.jpg`} autoPlay muted loop playsInline preload="none" className="w-full h-auto block bg-chip" />
+                    <figcaption className="p-5">
+                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-1">{m.kicker}</p>
+                        <p className="text-sm text-body leading-relaxed">{m.caption}</p>
+                    </figcaption>
+                </figure>
+            ))}
+        </div>
+
+        {/* Team */}
+        <p className="nt-kicker mb-5">The team</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-14">
+            {TEAM.map(t => (
+                <div key={t.name} className="bg-white p-6">
+                    <img src={t.photo} alt={t.name} loading="lazy" className="w-16 h-16 rounded-full object-cover mb-4 grayscale" />
+                    <p className="text-ink text-base font-semibold">{t.name}</p>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand mb-3">{t.role}</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">{t.text}</p>
+                </div>
+            ))}
+        </div>
+
+        {/* Press and awards */}
+        <p className="nt-kicker mb-5">Press and awards</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-14">
+            {PRESS.map(pr => (
+                <a key={pr.outlet} href={pr.href} target="_blank" rel="noopener noreferrer" className="group bg-white p-6 flex flex-col hover:bg-chip/40 transition-colors">
+                    <span className={`self-start mb-4 inline-flex items-center ${'dark' in pr && pr.dark ? 'bg-ink rounded-md px-2 py-1' : ''}`}>
+                        <img src={pr.logo} alt={pr.outlet} loading="lazy" className="h-8 w-auto object-contain" />
+                    </span>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-2">{pr.outlet} &middot; {pr.type}</p>
+                    <p className="text-ink text-base font-semibold leading-snug mb-4">{pr.title}</p>
+                    <span className="nt-btn-link mt-auto self-start">Read <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></span>
+                </a>
+            ))}
+        </div>
+
+        {/* Films */}
+        <p className="nt-kicker mb-5">Films</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FILMS.map(f => (
+                <a key={f.id} href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener noreferrer" className="group block">
+                    <div className="relative rounded-card overflow-hidden border border-line-strong bg-chip aspect-video mb-3">
+                        <img src={f.poster} alt={f.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                        <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="w-11 h-11 rounded-full bg-white/90 border border-line-strong flex items-center justify-center text-ink text-sm">&#9654;</span>
+                        </span>
+                    </div>
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand mb-1">{f.label}</p>
+                    <p className="text-ink text-sm font-semibold">{f.title}</p>
+                </a>
+            ))}
+        </div>
+    </section>
+);
+
 // --- WHAT EXISTS TODAY vs WHAT THE INTEGRATION BUILDS ---
 const TodayVsBuild = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
@@ -690,7 +809,7 @@ const TodayVsBuild = () => (
                 <ul className="space-y-2.5">
                     {[
                         'Clutch Factor™ and NTerpret™, live in 11 sports, about 15 minutes on any phone',
-                        '7,000+ assessments and 1.2M data points, with 40+ programs using it',
+                        '7,000+ assessments and 1.2M data points, with 40+ collegiate programs',
                         'Athlete reports and the coach dashboard (open IMG Academy\'s version above)',
                         'Published research, with a peer-review submission going in before the end of 2026',
                     ].map(t => (
@@ -769,6 +888,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
             n: 'Channel 3', name: 'IMG Academy campus', logo: '/IMG.png',
             how: 'Every campus program tested, the dashboard for coaches and the mental performance staff, and a study co-authored by IMG\'s staff. Included at no cost while the NCSA integration runs.',
             earns: 'In kind: no cost to the campus, not a revenue line',
+            href: '/academy',
         },
         {
             n: 'Channel 4', name: 'IMG Academy camps', logo: '/IMG.png',
@@ -798,6 +918,7 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                         <p className="text-gray-brand text-sm leading-relaxed mb-4">{c.how}</p>
                         <p className="text-[13px] text-ink font-semibold leading-snug pt-3 border-t border-line mt-auto">{c.earns}</p>
                         {c.tab && <button onClick={() => onOpenTab(c.tab!)} className="nt-btn-link mt-4 self-start">See the report <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>}
+                        {c.href && <a href={c.href} className="nt-btn-link mt-4 self-start">The campus proposal <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>}
                     </div>
                 ))}
             </div>
@@ -973,7 +1094,7 @@ const LeadGenReport = () => {
                                 <div>
                                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-1">Where you are</p>
                                     <p className="text-4xl font-semibold text-ink tracking-tightest tabular-nums">{score}</p>
-                                    <p className="text-sm text-body">Above Average</p>
+                                    <p className="text-sm text-body">Average</p>
                                 </div>
                                 <div>
                                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-1">Where you need to be</p>
@@ -1188,15 +1309,15 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               step: '01',
                               eyebrow: 'Discover',
                               title: 'Clutch Factor Leaderboard',
-                              blurb: "The public ranking every coach lands on first. Filterable by sport, position, state, grad year, GPA, and height/weight - thousands narrowed to a short list in seconds.",
+                              blurb: "The ranking every coach lands on first, of athletes who opt in. Filterable by sport, position, state, grad year, GPA, and height/weight - thousands narrowed to a short list in seconds.",
                               src: '/collegeleaderboard.png',
-                              alt: 'Clutch Factor Leaderboard - public ranking of every assessed athlete',
+                              alt: 'Clutch Factor Leaderboard - ranking of athletes who opt in',
                           },
                           {
                               step: '02',
                               eyebrow: 'Shortlist',
                               title: 'My Top Targets',
-                              blurb: "The Trust Anchor view (Alignment ≥ 62.5%, Clutch ≥ 750) - the coach's personal board, ranked by alignment with their program.",
+                              blurb: "The Trust / Anchors view (Clutch 750+, alignment 62.5%+) - the coach's personal board, ranked by alignment with their program.",
                               src: '/collegetoptargets.png',
                               alt: "My Top Targets - athletes ranked by Alignment for the coach's program",
                           },
@@ -1204,7 +1325,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               step: '03',
                               eyebrow: 'Decide',
                               title: 'My Watchlist',
-                              blurb: "Clutch Factor, NTerpret, highlight tape, and the staff's in-person observations on the same card. Shareable with assistants in one link.",
+                              blurb: "Clutch Factor™, NTerpret™, highlight tape, and the staff's in-person observations on the same card. Shareable with assistants in one link.",
                               src: '/collegenotes.png',
                               alt: 'My Watchlist - private scouting log tied to each athlete profile',
                           },
@@ -1251,7 +1372,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <p className="text-sm text-gray-brand italic leading-relaxed border-l-2 border-line-strong pl-4">
                               Heads-up on the visuals: the dashboards and athlete cards shown on this tab are
                               NTangible's current production product. At integration, the Alignment Index,
-                              Clutch Factor, and workflow surfaces would adopt IMG's design system and ship
+                              Clutch Factor™, and workflow surfaces would adopt IMG's design system and ship
                               native to NCSA + SportsRecruits, not as a separate tool.
                           </p>
                       </div>
@@ -1270,8 +1391,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               The Alignment Index.
                           </h3>
                           <p className="text-lg sm:text-xl text-body leading-relaxed">
-                              One 0-100 score that tells a coach - before the first call - whether an athlete
-                              will execute the system, mesh with the room, and stay.
+                              One 0-100 score that shows how closely an athlete sees the game the way your
+                              staff does, before the first call.
                           </p>
                       </div>
 
@@ -1295,7 +1416,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                                   { range: '62.5 - 74.9', tier: 'Strong',        bar: 'bg-ink/70',       line: "Agrees with the goal, may take a different path." },
                                   { range: '50 - 62.4',   tier: 'Conditional',   bar: 'bg-ink/50',       line: 'Transactional alignment. Cracks under losing.' },
                                   { range: '37.5 - 49.9', tier: 'Developmental', bar: 'bg-ink/30',       line: 'Processes decisions differently. Needs structure.' },
-                                  { range: '0 - 37.4',    tier: 'Low alignment', bar: 'bg-line-strong',  line: 'High friction risk. Talk before committing.' },
+                                  { range: '0 - 37.4',    tier: 'Poor', bar: 'bg-line-strong',  line: 'High friction risk. Talk before committing.' },
                               ].map((row) => (
                                   <div key={row.tier} className="bg-white p-4 sm:p-5 flex flex-col">
                                       <span className={`block h-0.5 w-8 ${row.bar} rounded-full mb-3`} />
@@ -1383,9 +1504,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <p className="text-gray-brand text-sm leading-relaxed">Rides Elevate's existing B2B-to-schools pipeline. No separate NCSA outbound, no per-family conversion funnel.</p>
                       </div>
                       <div className="bg-white p-6 sm:p-7">
-                          <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">20</p>
-                          <p className="text-ink text-sm sm:text-base font-semibold mb-1">Languages live</p>
-                          <p className="text-gray-brand text-sm leading-relaxed">Testing, reports and dashboard in 20 languages. Madrid, Frankfurt, Stockholm and Shanghai addressable on day one.</p>
+                          <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-2 tabular-nums">5</p>
+                          <p className="text-ink text-sm sm:text-base font-semibold mb-1">Report languages</p>
+                          <p className="text-gray-brand text-sm leading-relaxed">Athletes take it in their own language, with reports in English, Spanish, Korean, Traditional Chinese and Japanese.</p>
                       </div>
                   </div>
               </section>
@@ -1418,7 +1539,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           {
                               step: '03',
                               title: 'Profiles become searchable to coaches',
-                              body: "Clutch Factor, Coach-Player Alignment Index, full NCSA chrome - on every athlete card. The academy gets a recruiting outcome it can market to the next parent.",
+                              body: "Clutch Factor™, Coach-Player Alignment Index, full NCSA chrome - on every athlete card. The academy gets a recruiting outcome it can market to the next parent.",
                           },
                       ].map((s) => (
                           <div key={s.step} className="bg-white p-6 sm:p-8 flex flex-col">
@@ -1615,7 +1736,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               ringClass: 'border-line-strong bg-white',
                               tagClass: 'text-body border-line-strong bg-chip',
                               headline: 'Surface to college coaches.',
-                              detail: "Promoted in the Coach Dashboard and Clutch Factor Leaderboard - the proof points Academy+ marketing leans on.",
+                              detail: "Promoted in the Coach Dashboard and Clutch Factor™ Leaderboard - the proof points Academy+ marketing leans on.",
                           },
                           {
                               range: 'Clutch 651-749',
@@ -1628,7 +1749,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               detail: "An in-app and email nudge surfaces the Essentials workshops that match the report, like Conquering Pre-Competition Anxiety: $120 a year, the low-ticket entry into the Academy+ catalog.",
                           },
                           {
-                              range: 'Clutch < 651',
+                              range: 'Clutch 650 and under',
                               reportTier: 'Below Average',
                               label: '1-on-1 session offer',
                               barClass: 'bg-line-strong',
@@ -1762,7 +1883,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <p className="nt-kicker mb-4">What ships in 60 days</p>
                           <ul className="space-y-2.5">
                               <li className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> Every NCSA and SportsRecruits sport, live with a sport-specific assessment</li>
-                              <li className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> Native NCSA integration: Clutch Factor on every athlete card, Alignment Index inside match analysis</li>
+                              <li className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> Native NCSA integration: Clutch Factor™ on every athlete card, Alignment Index inside match analysis</li>
                               <li className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> Free Coach Dashboard launched: alignment-scored prospect pool across every profile</li>
                               <li className="text-[15px] text-body leading-relaxed flex gap-2.5"><Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-0.5" /> Academy+ pathway live: an opt-in offer of support, with wording set by IMG's mental performance staff</li>
                           </ul>
@@ -1779,7 +1900,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           On-campus assessment access for IMG's programs. Included with the integration.
                       </h2>
                       <p className="text-base sm:text-lg text-body leading-relaxed max-w-3xl">
-                          Once the integration is live, the same Clutch Factor and NTerpret assessments are
+                          Once the integration is live, the same Clutch Factor™ and NTerpret™ assessments are
                           available across IMG's campus - boarding students and other people on campus - at
                           zero additional cost. Same instruments, same dashboard, same scoring engine,
                           deployed alongside IMG's existing mental performance staff. No separate SOW,
@@ -1798,7 +1919,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                       <p className="text-lg text-body leading-relaxed">
                           REST API + Single Sign-On + responsive embed. Roster sync via webhook. NTangible
                           handles all assessment delivery, scoring, retest scheduling, and routing logic. The
-                          NCSA backend integration - Clutch Factor on athlete cards, Coach Dashboard wiring,
+                          NCSA backend integration - Clutch Factor™ on athlete cards, Coach Dashboard wiring,
                           Alignment Index inside match analysis - is built out and finalized during the 60-day
                           window above.
                           <span className="text-ink font-medium"> IMG defines the schema, owns the records,
@@ -2000,9 +2121,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               <Logo size="small" />
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
+              <PageSwitch current="ncsa" />
               <button
                   onClick={() => setShowBooking(true)}
-                  className="nt-btn-primary !py-2 !px-4 !text-sm"
+                  className="nt-btn-primary !py-2 !px-4 !text-sm hidden sm:inline-flex"
               >
                   Send questions
               </button>
@@ -2102,6 +2224,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
 
           <RecruitingCorrelations />
 
+          <AboutNTangible />
+
           {/* INSET TABBED SECTION */}
           <div className="mb-24 sm:mb-32">
               {/* Section intro - signposts the shift from product/proof into deal arguments */}
@@ -2192,7 +2316,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div className="col-span-2 sm:col-span-1">
                       <Logo className="opacity-90 mb-4" size="small" />
                       <p className="text-sm text-gray-brand leading-relaxed">
-                          An integration proposal for IMG Academy.
+                          An integration proposal for NCSA and IMG Academy+. The campus proposal is at <a href="/academy" className="underline hover:text-ink">/academy</a>.
                       </p>
                   </div>
                   <div>
