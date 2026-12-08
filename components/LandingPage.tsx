@@ -141,7 +141,7 @@ type ModelInputs = {
 };
 const DEFAULT_INPUTS: ModelInputs = {
     paid: NCSA_PAID, profiles: NCSA_PROFILES, addonUptakePct: 2, addonRetail: 29, addonWholesale: 19,
-    belowGreatPct: 77, aplusUptakePct: 5, sessions: 3, sessionPrice: 90,
+    belowGreatPct: 77, aplusUptakePct: 5, sessions: 3, sessionPrice: 100,
 };
 
 const ncsaModel = (i: ModelInputs) => {
@@ -303,8 +303,8 @@ const PricingCalculator = () => {
                 </div>
 
                 <p className="text-[12px] text-gray-brand leading-relaxed mt-6 pt-5 border-t border-line">
-                    An optional second assessment at six months is priced per test and adds a second Academy+ offer in
-                    the same year; it is not modeled here. Elevate academy licenses are on the Elevate tab. Settlement is
+                    Only 1-on-1 Academy+ sessions are modeled. The other IMG services the report points to, and an
+                    optional second assessment at six months with a second Academy+ offer, are upside on top. Elevate academy licenses are on the Elevate tab. Settlement is
                     monthly on completed assessments.
                 </p>
             </div>
@@ -736,6 +736,99 @@ const RevenueLines: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab 
                         <button onClick={() => onOpenTab(l.tab)} className="nt-btn-link mt-auto self-start">{l.cta} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
                     </div>
                 ))}
+            </div>
+        </section>
+    );
+};
+
+// --- LEAD-GEN REPORT: where you are, where you need to be, the IMG services that get you there ---
+const LeadGenReport = () => {
+    const lo = 500, hi = 850, score = 684, target = 750;
+    const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+    const services = [
+        { name: 'Academy+ 1-on-1 mental performance coaching', note: 'With an IMG sports psychologist, starting from this report', price: '$100 / session', cta: 'Book a session', primary: true },
+        { name: 'Academy+ group workshop', note: 'Pressure and focus, with athletes at the same level', price: 'Group rate', cta: 'See workshops', primary: false },
+        { name: 'More IMG Academy programs', note: 'Training, camps and other Academy+ services, chosen by IMG', price: 'Set by IMG', cta: 'Explore', primary: false },
+    ];
+    return (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                <div className="lg:col-span-5">
+                    <p className="nt-kicker mb-3">Lead generation, built into the report</p>
+                    <h3 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08] mb-4">
+                        Where you are. Where you need to be. Who at IMG gets you there.
+                    </h3>
+                    <p className="text-lg text-body leading-relaxed mb-6">
+                        Every report closes on three things: the athlete's score today, the next range up, and the IMG
+                        services that help them get there, each one click away. The family sees a development plan, and
+                        IMG's mental performance staff choose which services appear and how they are worded.
+                    </p>
+                    <ul className="space-y-3">
+                        {[
+                            ['Where you are', 'The score and range, in plain language, with what is going well.'],
+                            ['Where you need to be', 'The next range up and the two or three things to work on first.'],
+                            ['How to get there', 'Academy+ 1-on-1 coaching at $100 a session, workshops, and any other IMG service IMG wants in front of the family.'],
+                        ].map(([k, v]) => (
+                            <li key={k} className="flex gap-3 text-[15px] text-body leading-relaxed">
+                                <Check size={17} strokeWidth={1.8} className="text-ink shrink-0 mt-1" />
+                                <span><span className="text-ink font-semibold">{k}.</span> {v}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                {/* Report mock */}
+                <div className="lg:col-span-7">
+                    <div className="rounded-card border border-line-strong bg-white overflow-hidden shadow-[0_1px_0_rgba(0,0,0,0.04)]">
+                        <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-line bg-chip/60">
+                            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Clutch Factor™ report &middot; your next step</p>
+                            <img src="/IMGacademy+.png" alt="IMG Academy+" className="h-5 w-auto object-contain" />
+                        </div>
+                        <div className="p-5 sm:p-7">
+                            <div className="grid grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-1">Where you are</p>
+                                    <p className="text-4xl font-semibold text-ink tracking-tightest tabular-nums">{score}</p>
+                                    <p className="text-sm text-body">Above Average</p>
+                                </div>
+                                <div>
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-1">Where you need to be</p>
+                                    <p className="text-4xl font-semibold text-ink tracking-tightest tabular-nums">{target}+</p>
+                                    <p className="text-sm text-body">Great</p>
+                                </div>
+                            </div>
+                            {/* Scale */}
+                            <div className="relative h-2.5 rounded-full bg-chip border border-line mb-2">
+                                <div className="absolute inset-y-0 rounded-r-full bg-ink/15" style={{ left: `${pct(target)}%`, right: 0 }} />
+                                <div className="absolute inset-y-0 left-0 rounded-l-full bg-ink/70" style={{ width: `${pct(score)}%` }} />
+                                <div className="absolute -top-1.5 w-1 h-5 rounded-full bg-ink" style={{ left: `calc(${pct(score)}% - 2px)` }} />
+                            </div>
+                            <div className="relative h-4 mb-6 font-mono text-[10px] text-gray-brand tabular-nums">
+                                <span className="absolute left-0">{lo}</span>
+                                <span className="absolute -translate-x-1/2" style={{ left: `${pct(651)}%` }}>651</span>
+                                <span className="absolute -translate-x-1/2 text-ink" style={{ left: `${pct(target)}%` }}>{target} Great</span>
+                                <span className="absolute right-0">{hi}</span>
+                            </div>
+                            <div className="rounded-card border border-line bg-chip/40 p-4 mb-6">
+                                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-2">What to work on first</p>
+                                <p className="text-sm text-body leading-relaxed">Resetting after a mistake, and decision speed late in close games. {target - score} points to the Great range.</p>
+                            </div>
+                            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gray-brand mb-3">IMG services to help you get there</p>
+                            <div className="divide-y divide-line border border-line rounded-card">
+                                {services.map(sv => (
+                                    <div key={sv.name} className="flex items-center gap-4 p-4">
+                                        <div className="flex-1 min-w-0">
+                                            <p className="text-sm font-semibold text-ink">{sv.name}</p>
+                                            <p className="text-[12px] text-gray-brand leading-snug">{sv.note} &middot; <span className="tabular-nums">{sv.price}</span></p>
+                                        </div>
+                                        <span className={`shrink-0 px-3 py-1.5 rounded-pill text-[11px] font-semibold ${sv.primary ? 'bg-ink text-white' : 'border border-line-strong text-ink'}`}>{sv.cta}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                    <p className="text-[12px] text-gray-brand leading-relaxed mt-3">Illustrative report. The athlete is fictional; IMG's staff set the services shown and the wording.</p>
+                </div>
             </div>
         </section>
     );
@@ -1205,6 +1298,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   </div>
               </section>
 
+              <LeadGenReport />
+
               {/* THE NO-BRAINER */}
               <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-24 sm:mb-32">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center mb-10 sm:mb-12">
@@ -1356,7 +1451,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                               ringClass: 'border-line-strong bg-white',
                               tagClass: 'text-body border-line-strong bg-chip',
                               headline: 'Offer Academy+ 1-on-1 mental performance coaching.',
-                              detail: "The family sees a development plan, not a verdict. If they want support, Academy+ offers a 1-on-1 session ($85-$100) with IMG's mental performance staff, who decide what is offered and how it is worded.",
+                              detail: "The family sees a development plan, not a verdict. If they want support, Academy+ offers a 1-on-1 session ($100) with IMG's mental performance staff, who decide what is offered and how it is worded.",
                           },
                       ].map((tier) => (
                           <div key={tier.range} className={`rounded-card border ${tier.ringClass} p-5 sm:p-7 flex flex-col sm:flex-row sm:items-start gap-5`}>
