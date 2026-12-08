@@ -7,6 +7,7 @@ import { Logo, BookingModal, PageSwitch, IMG_DASHBOARD_URL } from './LandingPage
 import { VoiceProduct, CredibilityStrip } from './Pitch';
 import { CoachingCard, ChatCard } from './CampusTool';
 import { usePageReveal, HowieAvatar } from './Motion';
+import { NTerpretExplainer } from './NTerpretExplainer';
 
 // The product, explained once for both proposals: the assessment, Clutch Factor, NTerpret,
 // the Coach-Player Alignment Index and the dashboard. How NCSA and IMG Academy use it lives on their own pages.
@@ -206,20 +207,7 @@ const ProductPage: React.FC = () => {
                 </Section>
 
                 {/* NTERPRET */}
-                <Section id="nterpret" kicker="Output two · NTerpret™" title="How each athlete learns, communicates and competes."
-                    body="A profile written for the coach: how the athlete takes in instruction, the feedback they respond to, how they handle an unclear role and how to build trust. Practical guidance for communication and development.">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        <div className="lg:col-span-6"><CoachingCard /></div>
-                        <div className="lg:col-span-6">
-                            <Ticks items={[
-                                'One read for the head coach, the position coach and the mental performance staff.',
-                                'Coaches take a version too, so the dashboard can show how each coach and athlete work together.',
-                                'Written in plain language, not clinical terms. Not a diagnostic instrument.',
-                            ]} />
-                            <button onClick={() => setShowNterpret(true)} className="nt-btn-link mt-6">See a sample NTerpret™ report <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
-                        </div>
-                    </div>
-                </Section>
+                <NTerpretExplainer onSample={() => setShowNterpret(true)} />
 
                 {/* ALIGNMENT */}
                 <Section id="alignment" kicker="Coach-Player Alignment Index" title="How well each athlete and coach work together."

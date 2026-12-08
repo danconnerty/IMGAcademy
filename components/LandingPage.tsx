@@ -48,7 +48,7 @@ export const IMG_DASHBOARD_URL = dashboardUrl();
 // --- SWITCH BETWEEN THE TWO PROPOSALS ---
 export const PageSwitch = ({ current }: { current: 'product' | 'ncsa' | 'academy' | 'research' }) => (
     <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
-        {([['product', '/product', 'Product', 'Product'], ['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['research', '/research', 'Research & team', 'Research']] as const).map(([k, href, label, short]) => (
+        {([['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['product', '/product', 'Product', 'Product'], ['research', '/research', 'Team & research', 'Research']] as const).map(([k, href, label, short]) => (
             <a key={k} href={href}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
                 <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{short}</span>
@@ -2328,10 +2328,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
 
           <TodayVsBuild />
 
-          <ProductLink />
 
-          {/* RESEARCH */}
-          <ResearchTeaser />
 
           <NextSteps
               title="Pilot first. Then the full integration."

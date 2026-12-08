@@ -103,7 +103,6 @@ const AcademyPage: React.FC = () => {
                 <AssistantUse />
                 <ProgressUse />
 
-                <ProductLink />
 
                 {/* SAFEGUARDS */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
@@ -126,8 +125,6 @@ const AcademyPage: React.FC = () => {
                     </div>
                 </section>
 
-                {/* RESEARCH */}
-                <ResearchTeaser />
 
 
 

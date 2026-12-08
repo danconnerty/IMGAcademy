@@ -30,7 +30,6 @@ export const CredibilityStrip = ({ compact = false }: { compact?: boolean }) => 
                     className={`${c.cls ?? 'h-8'} w-auto max-w-[150px] object-contain opacity-80 hover:opacity-100 transition-opacity`} />
             ))}
         </div>
-        <p className="text-center mt-6"><a href="/research#press" className="nt-btn-link">What each one was <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a></p>
     </section>
 ) : (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="press">
@@ -266,15 +265,13 @@ export const BehindTheScore = () => (
                         ))}
                     </div>
                 </div>
-                <a href="/product#clutch" className="nt-btn-link mt-auto pt-5 self-start">What each range means <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
             </div>
             <div className="lg:col-span-7 rounded-card border border-line-strong bg-ink overflow-hidden flex flex-col">
                 <video src="/media/ntent-voice-model.mp4" poster="/media/ntent-voice-model.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full h-auto block" aria-label="NTent voice model reading the same answer from two sample athletes" />
                 <div className="p-5 sm:p-6 border-t border-white/10">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 mb-2">In training · NTent · sample athletes</p>
                     <p className="text-white text-lg font-semibold tracking-tightest mb-1.5">Next: does the athlete believe what they&rsquo;re saying?</p>
-                    <p className="text-white/70 text-[15px] leading-relaxed mb-3">NTent is the voice model we are training to read that. It is built to protect every assessment and make the score more accurate, behind the same API.</p>
-                    <a href="/product#ntent" className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white underline underline-offset-4">How NTent works <ArrowRight size={12} strokeWidth={1.8} /></a>
+                    <p className="text-white/70 text-[15px] leading-relaxed">NTent is the voice model we are training to read that. It is built to protect every assessment and make the score more accurate, behind the same API.</p>
                 </div>
             </div>
         </div>
