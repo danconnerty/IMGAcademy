@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTerpret Report</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;}
+  body{background:#F7F6F3;-webkit-font-smoothing:antialiased;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#0E0E0E;}
+  .ntp [data-lucide]{display:inline-block;vertical-align:middle;}
+  .ntp-play{transition:transform .25s cubic-bezier(0.22,1,0.36,1);}
+  .ntp-video:hover .ntp-play{transform:scale(1.06);}
+  @keyframes ntpPulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .ntp-lift{transition:transform .25s cubic-bezier(0.22,1,0.36,1),box-shadow .25s ease,border-color .2s ease;}
+  .ntp-lift:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(14,14,14,0.08);border-color:#0E0E0E !important;}
+  .ntp-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(0.22,1,0.36,1),transform .55s cubic-bezier(0.22,1,0.36,1);}
+  .ntp-reveal.ntp-in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){.ntp-reveal{opacity:1;transform:none;transition:none;}.ntp-lift,.ntp-play{transition:none;}}
+  html,body{overflow-x:hidden;}
+
+  /* ===== Unlock advert (unused in base) ===== */
+  @keyframes nt-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .nt-marquee { display:inline-flex; white-space:nowrap; animation: nt-marq 30s linear infinite; }
+  @media (prefers-reduced-motion: reduce){ .nt-marquee{ animation:none; } }
+  .nt-lock { transition: border-color .35s ease, background .35s ease, transform .35s ease; }
+  .nt-lock .nt-blur { filter: blur(7px); opacity:.55; transition: filter .4s ease, opacity .4s ease; }
+  .nt-lock:hover { border-color: rgba(255,255,255,0.42); background: rgba(255,255,255,0.045); transform: translateY(-2px); }
+  .nt-lock:hover .nt-blur { filter: blur(2.5px); opacity:.8; }
+  .nt-lock:hover .nt-lockbadge { opacity:0; transform:scale(.85); }
+  .nt-lockbadge { transition: opacity .35s ease, transform .35s ease; }
+  @keyframes nt-cta-pulse { 0%{ box-shadow:0 0 0 0 rgba(247,246,243,0.5), 0 16px 44px rgba(0,0,0,0.55);} 70%{ box-shadow:0 0 0 15px rgba(247,246,243,0), 0 16px 44px rgba(0,0,0,0.55);} 100%{ box-shadow:0 0 0 0 rgba(247,246,243,0), 0 16px 44px rgba(0,0,0,0.55);} }
+  .nt-unlock-cta { transition: transform .2s ease; animation: nt-cta-pulse 2.3s ease-out infinite; }
+  .nt-unlock-cta:hover { transform: translateY(-2px) scale(1.015); }
+  .nt-unlock-cta:active { transform: translateY(0) scale(0.99); }
+  @media (prefers-reduced-motion: reduce){ .nt-unlock-cta { animation:none; } }
+  .nt-store:hover { transform: translateY(-2px); }
+  .nt-store { transition: transform .25s ease; }
+  @media (max-width:900px){ .nt-ad-grid{ grid-template-columns:1fr !important; gap:34px !important; } .nt-ad-grid > div:last-child{ position:static !important; } .nt-lockgrid{ grid-template-columns:1fr 1fr !important; } }
+  @media (max-width:560px){ .nt-lockgrid{ grid-template-columns:1fr !important; } }
+
+
+  /* benefits tabs */
+  .nt-bentab{ cursor:pointer; border:0; background:transparent; display:flex; align-items:center; justify-content:center; gap:9px; padding:16px 10px; font-family:'Roboto Mono',monospace; font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#8A867E; transition:background .2s ease,color .2s ease; }
+  .nt-bentab + .nt-bentab{ border-left:1px solid #E6E3DD; }
+  .nt-bentab:hover{ color:#0A0A0A; }
+  .nt-bentab.is-active{ background:#0A0A0A; color:#F7F6F3; }
+  .nt-bentab svg{ width:15px; height:15px; }
+  .nt-bentab.is-active svg{ color:#F7F6F3 !important; }
+  @media (max-width:560px){ .nt-bentab{ font-size:9px; letter-spacing:0.08em; padding:13px 6px; gap:6px; } .nt-bentab svg{ width:13px; height:13px; } }
+
+
+  @media (max-width:720px){ .nt-buy-grid{ grid-template-columns:1fr !important; gap:24px !important; } .nt-buy-grid > div:last-child{ min-width:0 !important; } }
+
+
+  @media (max-width:820px){ .nt-rec-grid{ grid-template-columns:1fr !important; } }
+
+
+  @media (max-width:600px){
+    .nt-ink-band{ padding:26px 20px !important; }
+    .nt-info-pad{ padding:30px 20px 26px !important; }
+    .nt-app-pad{ padding:28px 22px !important; }
+    .nt-unlock-cta{ white-space:normal !important; font-size:15px !important; padding:17px 18px !important; gap:8px !important; }
+    .nt-hero-cta{ white-space:normal !important; }
+    .nt-rec-foot{ flex-wrap:wrap !important; }
+    .nt-app-pad{ flex-direction:column !important; flex-wrap:nowrap !important; justify-content:flex-start !important; align-items:center !important; text-align:center; }
+    .nt-app-pad > div:first-child{ flex:0 1 auto !important; }
+    .nt-app-pad > div:first-child > div:first-child{ justify-content:center; }
+    .nt-app-pad > div:first-child > div:last-child{ justify-content:center; }
+    .nt-app-pad p{ margin-left:auto !important; margin-right:auto !important; }
+  }
+
+</style>
+</head>
+<body>
+<div class="ntp" style="min-height:100vh;background-color:#F7F6F3;background-image:linear-gradient(to right,#EEECE6 1px,transparent 1px),linear-gradient(to bottom,#EEECE6 1px,transparent 1px);background-size:56px 40px;background-attachment:fixed;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;color:#0E0E0E;">
+  <main style="max-width:1120px;margin:0 auto;padding:56px 24px 40px;">
+
+    <!-- ===== HERO ===== -->
+    <section class="ntp-reveal" style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:56px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:56px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;height:1px;background:linear-gradient(to right,transparent,#D8D4CC,transparent);"></div>
+      <div style="display:inline-flex;align-items:center;gap:14px;background:#0E0E0E;border-radius:8px;padding:12px 18px;margin-bottom:28px;">
+        
+        
+        <img src="/white_logo_transparent_background%20-%20name%20only.PNG" alt="NTangible" style="height:22px;width:auto;">
+      </div>
+      <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid #D8D4CC;background:#F7F6F3;border-radius:999px;padding:6px 14px;margin-bottom:28px;">
+        <i data-lucide="check-circle" style="width:15px;height:15px;color:#0E0E0E;"></i>
+        <span style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.26em;text-transform:uppercase;color:#6F6C64;">Analysis Complete</span>
+      </div>
+      <h1 style="font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-0.03em;line-height:0.9;margin:0;font-size:clamp(3.25rem,9vw,5.5rem);color:#0E0E0E;">
+        <span style="display:block;">Jane</span>
+        <span style="display:block;margin-top:6px;color:#42403B;">Doe</span>
+      </h1>
+      <div style="height:1px;width:96px;background:#D8D4CC;margin:28px auto;"></div>
+      <p style="font-family:'Roboto Mono',monospace;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:#6F6C64;margin:0;">NTerpret / Mental Scouting Report</p>
+    </section>
+
+    <!-- ===== QUICK REPORT WALKTHROUGH ===== -->
+    <section class="ntp-reveal" style="margin-bottom:56px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+        <div style="width:4px;height:34px;background:#0E0E0E;"></div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;color:#0E0E0E;margin:0;">Quick Report Walkthrough</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch;">
+        <!-- Video card -->
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:32px;">
+          <h3 style="font-family:'Roboto Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;margin:0 0 22px;">Video Overview</h3>
+          <div style="display:flex;justify-content:center;">
+            <div class="ntp-video" data-gdrive="1yoXXDJ0O6dYvUSEczQyD-nZqaiPZn9wh" data-title="NTerpret Report" style="position:relative;overflow:hidden;width:100%;max-width:300px;aspect-ratio:9/16;cursor:pointer;background:#000;border-radius:2px;border:1px solid rgba(0,0,0,0.15);">
+              <img src="https://drive.google.com/thumbnail?id=1yoXXDJ0O6dYvUSEczQyD-nZqaiPZn9wh&sz=w1280" alt="NTerpret Report - Watch Video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;">
+              <span style="position:absolute;top:-1px;left:-1px;width:20px;height:20px;border-top:2px solid #fff;border-left:2px solid #fff;"></span>
+              <span style="position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-top:2px solid #fff;border-right:2px solid #fff;"></span>
+              <span style="position:absolute;bottom:-1px;left:-1px;width:20px;height:20px;border-bottom:2px solid #fff;border-left:2px solid #fff;"></span>
+              <span style="position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-bottom:2px solid #fff;border-right:2px solid #fff;"></span>
+              <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.25) 0%,transparent 30%,transparent 55%,rgba(0,0,0,0.85) 100%);"></div>
+              <div style="position:absolute;top:44%;left:0;width:100%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;">
+                <div class="ntp-play" style="width:66px;height:66px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .25s cubic-bezier(0.22,1,0.36,1);">
+                  <svg width="24" height="24" viewBox="0 0 28 28"><polygon points="10,5 10,23 25,14" fill="#0E0E0E"></polygon></svg>
+                </div>
+                <span style="font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-weight:600;">Play Video</span>
+              </div>
+              <div style="position:absolute;bottom:0;left:0;width:100%;padding:14px 16px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-family:'Roboto Mono',monospace;font-size:8px;letter-spacing:0.16em;text-transform:uppercase;color:#fff;font-weight:600;">NTerpret Report</span>
+                  <span style="font-family:'Roboto Mono',monospace;font-size:7px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 6px;border:1px solid rgba(255,255,255,0.4);border-radius:2px;color:#fff;font-weight:700;">HD 1080p</span>
+                </div>
+                <div style="font-family:'Inter',sans-serif;font-size:10px;color:rgba(255,255,255,0.5);">Video Walkthrough</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#6F6C64;margin:18px 0 0;">This brief walkthrough highlights what the report includes and how coaches, players, and families should use it.</p>
+        </article>
+
+        <!-- Summary card -->
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:32px;display:flex;flex-direction:column;">
+          <h3 style="font-family:'Roboto Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;margin:0 0 16px;">Summary Insights</h3>
+          <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;border:1px solid #D8D4CC;border-radius:999px;padding:5px 12px;margin-bottom:20px;">
+            <i data-lucide="calendar" style="width:14px;height:14px;color:#9A968E;"></i>
+            <span style="font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#6F6C64;">Generated: Dec 19 2025</span>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:#42403B;margin:0 0 22px;">You perform best when you know your role and feel like you belong. When your role is unclear you say you "mentally begin to spiral." You respond strongly to coaches who show they care and believe in you - that belief makes you try to exceed expectations. You want frequent feedback, prefer to have skills shown to you and then do them while being watched, and you open up slowly because you're shy and need time to build trust.</p>
+          <div style="height:2px;width:100%;background:#0E0E0E;margin-top:auto;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== THREE ATTRIBUTE CARDS ===== -->
+    <section class="ntp-reveal" style="margin-bottom:56px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#D8D4CC;border:1px solid #D8D4CC;border-radius:2px;overflow:hidden;">
+        <!-- Communication -->
+        <div style="background:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+          <div style="width:60px;height:60px;border-radius:50%;border:1px solid #D8D4CC;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i data-lucide="messages-square" style="width:26px;height:26px;color:#0E0E0E;"></i></div>
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;margin:0 0 12px;">Communication Style</p>
+          <div style="height:1px;width:32px;background:#0E0E0E;margin:0 auto 14px;"></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 12px;">Supportive</h3>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#42403B;margin:0 0 20px;">You typically share cautiously and respond best to caring, belief, and kindness. You open up after a relationship is built and do best when feedback is delivered with trust and encouragement.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.6;color:#6F6C64;margin:0;padding-top:16px;border-top:1px solid #E6E3DD;">Athletes with a Supportive communication style thrive in environments built on trust, encouragement, and connection. They respond best when direction is paired with belief - when a coach's words reinforce that they are valued and capable.</p>
+        </div>
+        <!-- Learning -->
+        <div style="background:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+          <div style="width:60px;height:60px;border-radius:50%;border:1px solid #D8D4CC;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i data-lucide="brain" style="width:26px;height:26px;color:#0E0E0E;"></i></div>
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;margin:0 0 12px;">Learning Style</p>
+          <div style="height:1px;width:32px;background:#0E0E0E;margin:0 auto 14px;"></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 12px;">Kinesthetic</h3>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#42403B;margin:0 0 20px;">You learn fastest by doing - you want skills shown to you and then to try them while someone watches. Hands-on reps with coach observation and immediate, specific feedback help you improve fastest.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.6;color:#6F6C64;margin:0;padding-top:16px;border-top:1px solid #E6E3DD;">Kinesthetic learners learn through experience - by physically doing, not by watching or hearing. They need to feel the skill in motion before it truly sticks. In practice, repetition, muscle memory, and live scenarios drive their development.</p>
+        </div>
+        <!-- Motivation -->
+        <div style="background:#fff;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+          <div style="width:60px;height:60px;border-radius:50%;border:1px solid #D8D4CC;display:flex;align-items:center;justify-content:center;margin-bottom:20px;"><i data-lucide="anchor" style="width:26px;height:26px;color:#0E0E0E;"></i></div>
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;margin:0 0 12px;">Motivational Anchor</p>
+          <div style="height:1px;width:32px;background:#0E0E0E;margin:0 auto 14px;"></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:22px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 12px;">Team Commitment</h3>
+          <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#42403B;margin:0 0 20px;">Belonging and harmony motivate you. You want a team where people get along and support each other - that sense of connection makes you feel secure and pushes you to perform for the group.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.6;color:#6F6C64;margin:0;padding-top:16px;border-top:1px solid #E6E3DD;">Athletes anchored by Team Commitment are driven by loyalty, trust, and the collective purpose of the group. Their best performances come when they feel their role directly impacts team success.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GROWTH AREAS ===== -->
+    <section class="ntp-reveal" style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:40px;margin-bottom:56px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:36px;">
+        <div style="width:4px;height:34px;background:#0E0E0E;"></div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;color:#0E0E0E;margin:0;">Growth Areas</h2>
+      </div>
+      <div style="position:relative;padding-left:34px;display:flex;flex-direction:column;gap:32px;">
+        <div style="position:absolute;left:9px;top:6px;bottom:6px;width:1px;background:#D8D4CC;"></div>
+        <div style="position:relative;">
+          <span style="position:absolute;left:-34px;top:2px;width:19px;height:19px;border-radius:50%;border:2px solid #0E0E0E;background:#fff;"></span>
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;margin:0 0 8px;">Growth Area 01</p>
+          <p style="font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;color:#0E0E0E;margin:0;">Unclear roles or perceived punishment trigger insecurity. Building a short routine to re-center and clarify your immediate responsibilities will cut that spiral short.</p>
+        </div>
+        <div style="position:relative;">
+          <span style="position:absolute;left:-34px;top:2px;width:19px;height:19px;border-radius:50%;border:2px solid #9A968E;background:#EDEBE5;"></span>
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;margin:0 0 8px;">Growth Area 02</p>
+          <p style="font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;color:#0E0E0E;margin:0;">Faster trust and adaptation to new coaching: you take '2-3 weeks' to trust a new coach. Shortening that period with proactive communication and small early wins would speed tactical adaptation and connection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PERFORMANCE HACKS ===== -->
+    <section class="ntp-reveal" style="margin-bottom:56px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;">
+        <div style="width:4px;height:34px;background:#0E0E0E;"></div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.02em;color:#0E0E0E;margin:0;">Performance Hacks</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;border-top:3px solid #0E0E0E;padding:26px;display:flex;flex-direction:column;min-height:200px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+            <span style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;">Pre-Game</span>
+            <i data-lucide="zap" style="width:20px;height:20px;color:#0E0E0E;"></i>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;color:#0E0E0E;margin:0;">Use a 3-word role cue before kickoff (example: 'control, connect, press') to lock in your responsibilities and speed up decision-making.</p>
+        </article>
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;border-top:3px solid #0E0E0E;padding:26px;display:flex;flex-direction:column;min-height:200px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+            <span style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;">Post-Game</span>
+            <i data-lucide="rotate-ccw" style="width:20px;height:20px;color:#0E0E0E;"></i>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;color:#0E0E0E;margin:0;">After the final whistle, run a 10-second reset: one deep breath, one honest reflection on what went well, and one clear intention to carry into your next game - keeps momentum positive and deliberate.</p>
+        </article>
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;border-top:3px solid #0E0E0E;padding:26px;display:flex;flex-direction:column;min-height:200px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+            <span style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.24em;text-transform:uppercase;color:#6F6C64;">Practice</span>
+            <i data-lucide="dumbbell" style="width:20px;height:20px;color:#0E0E0E;"></i>
+          </div>
+          <p style="font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;color:#0E0E0E;margin:0;">Implement a short practice checklist: 2 things I want to reinforce + 1 specific skill to drill - focuses repetition on what matters and builds confidence through intentional reps.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== COACH + SUPPORT CIRCLE PLAYBOOK ===== -->
+    <section class="ntp-reveal" style="margin-bottom:56px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+        <div style="width:4px;height:34px;background:#0E0E0E;"></div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:600;font-size:24px;letter-spacing:-0.02em;color:#0E0E0E;margin:0;">Coach + Support Circle Performance Playbook</h2>
+      </div>
+      <p style="font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;color:#42403B;margin:0 0 28px;">Applied pregame and postgame notes based on this athlete's selected styles: <span style="color:#0E0E0E;font-weight:600;">Supportive</span> communication, <span style="color:#0E0E0E;font-weight:600;">Kinesthetic</span> learning, and <span style="color:#0E0E0E;font-weight:600;">Team Commitment</span> motivation. <span style="color:#9A968E;">Support circle = parent, significant other, or partner.</span></p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+        <!-- Communication -->
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:26px;">
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#6F6C64;margin:0 0 6px;">Communication Style</p>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 20px;">Supportive</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:#F2F1EC;border-radius:2px;padding:14px 16px;border-left:3px solid #0E0E0E;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0E0E0E;margin:0 0 8px;">Coach</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Lead with belief and one clear role cue so confidence is stable before first rep.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Start with belonging and effort, then give one specific next-step adjustment.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #E6E3DD;border-radius:2px;padding:14px 16px;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;margin:0 0 8px;">Support Circle</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Keep communication calm and brief: confidence statement + one process cue.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Ask timing first ("Now or later?"), then use process questions instead of blame.</p>
+            </div>
+          </div>
+        </article>
+        <!-- Learning -->
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:26px;">
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#6F6C64;margin:0 0 6px;">Learning Style</p>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 20px;">Kinesthetic</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:#F2F1EC;border-radius:2px;padding:14px 16px;border-left:3px solid #0E0E0E;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0E0E0E;margin:0 0 8px;">Coach</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Use demo → quick rep progression with one body cue before first live sequence.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Debrief with one rep-based fix that can be physically rehearsed next practice.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #E6E3DD;border-radius:2px;padding:14px 16px;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;margin:0 0 8px;">Support Circle</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Keep prep movement-based (walkthrough + breath/posture cue), not long verbal talks.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Close with two effective actions and one physical reset cue to limit rumination.</p>
+            </div>
+          </div>
+        </article>
+        <!-- Motivation -->
+        <article style="background:#fff;border:1px solid #D8D4CC;border-radius:2px;padding:26px;">
+          <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#6F6C64;margin:0 0 6px;">Motivational Anchor</p>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;color:#0E0E0E;margin:0 0 20px;">Team Commitment</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:#F2F1EC;border-radius:2px;padding:14px 16px;border-left:3px solid #0E0E0E;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0E0E0E;margin:0 0 8px;">Coach</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Define team-role impact clearly so purpose and belonging are locked in early.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Evaluate contribution and trust behaviors before outcome stats.</p>
+            </div>
+            <div style="background:#fff;border:1px solid #E6E3DD;border-radius:2px;padding:14px 16px;">
+              <p style="font-family:'Roboto Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;margin:0 0 8px;">Support Circle</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0 0 6px;"><span style="font-weight:600;color:#0E0E0E;">Pregame:</span> Reinforce mission language ("How will you help the group today?"), not comparison.</p>
+              <p style="font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:#42403B;margin:0;"><span style="font-weight:600;color:#0E0E0E;">Postgame:</span> Debrief team impact and close with a belonging statement to protect confidence.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== GET THE APP ===== -->
+    <section class="ntp-reveal" style="margin-top:64px;">
+      <div class="nt-app-pad" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;border:1px solid #D8D4CC;border-radius:2px;background:#FFFFFF;padding:36px 40px;">
+        <div style="flex:1 1 360px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <span style="height:2px;width:34px;background:#0A0A0A;"></span>
+            <span style="font-family:'Roboto Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;">NTangible Player App</span>
+          </div>
+          <div style="font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.1;letter-spacing:-0.025em;color:#0A0A0A;margin-bottom:12px;">Take it with you. Every game.</div>
+          <p style="font-family:'Inter',sans-serif;font-size:15.5px;line-height:1.62;color:#42403B;margin:0 0 22px;max-width:34rem;text-wrap:pretty;">The app is where it all lives - your live Clutch Factor, your drills, and Howie, wherever you are.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#" class="nt-store" style="text-decoration:none;display:inline-flex;align-items:center;gap:11px;background:#0A0A0A;border-radius:9px;padding:9px 22px 9px 16px;min-width:150px;">
+              <svg viewBox="0 0 384 512" width="21" height="25" style="flex-shrink:0;" aria-hidden="true"><path fill="#fff" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.1 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+              <span style="display:flex;flex-direction:column;line-height:1;text-align:left;">
+                <span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.01em;color:#D8D4CC;margin-bottom:3px;">Download on the</span>
+                <span style="font-family:'Inter',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.01em;color:#fff;white-space:nowrap;">App Store</span>
+              </span>
+            </a>
+            <a href="#" class="nt-store" style="text-decoration:none;display:inline-flex;align-items:center;gap:11px;background:#0A0A0A;border-radius:9px;padding:9px 22px 9px 16px;min-width:150px;">
+              <svg viewBox="0 0 24 24" width="19" height="21" style="flex-shrink:0;" aria-hidden="true"><path fill="#00D2FF" d="M3.6 2.3C3.2 2.5 3 2.9 3 3.6v16.8c0 .7.2 1.1.6 1.3l9.4-9.7z"/><path fill="#00E676" d="M3.6 2.3c.5-.2 1.1-.1 1.8.3l11 6.5-2.9 3z"/><path fill="#FF3B44" d="M3.6 21.7c.5.2 1.1.1 1.8-.3l11-6.5-2.9-3z"/><path fill="#FFCE00" d="M16.4 9.1l3.4 2c1 .6 1 1.7 0 2.3l-3.4 2-3-3z"/></svg>
+              <span style="display:flex;flex-direction:column;line-height:1;text-align:left;">
+                <span style="font-family:'Inter',sans-serif;font-size:10px;font-weight:500;letter-spacing:0.01em;color:#D8D4CC;margin-bottom:3px;">GET IT ON</span>
+                <span style="font-family:'Inter',sans-serif;font-size:19px;font-weight:600;letter-spacing:-0.01em;color:#fff;white-space:nowrap;">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div style="flex:none;width:128px;height:128px;border:1px solid #D8D4CC;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <i data-lucide="smartphone" style="width:36px;height:36px;color:#0A0A0A;"></i>
+          <span style="font-family:'Roboto Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#6F6C64;">Scan / Tap</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="ntp-reveal" style="text-align:center;padding:32px 0;">
+      <p style="font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:#9A968E;margin:0;">© NTANGIBLE, INC. ALL RIGHTS RESERVED</p>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function icons() { try { window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.8 } }); } catch (e) {} }
+  icons();
+  document.querySelectorAll('.ntp-video').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-gdrive'), title = el.getAttribute('data-title') || '';
+      el.style.cursor = 'default';
+      el.innerHTML = '<iframe src="https://drive.google.com/file/d/' + id + '/preview" title="' + title + '" allowfullscreen allow="autoplay; encrypted-media" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:inherit;"><\/iframe>';
+    });
+  });
+  document.querySelectorAll('.ntp div, .ntp article').forEach(function (el) {
+    var s = el.getAttribute('style') || '';
+    if (s.indexOf('border:1px solid #D8D4CC') !== -1 && s.indexOf('border-radius:2px') !== -1) el.classList.add('ntp-lift');
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ntp-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.ntp-reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.ntp-reveal').forEach(function (el) { el.classList.add('ntp-in'); });
+  }
+  setTimeout(icons, 100);
+});
+</script>
+<script>
+/* ===== Stripe unlock: paste your Stripe Payment Link below to enable all Unlock buttons ===== */
+var NT_STRIPE_URL = ""; /* e.g. "https://buy.stripe.com/your_checkout_link" */
+function ntUnlock(){
+  if (NT_STRIPE_URL) { window.location.href = NT_STRIPE_URL; }
+  else { alert("Stripe checkout - add your Stripe Payment Link in NT_STRIPE_URL (top of the page script) to enable payments."); }
+}
+</script>
+<script data-nt-tabs>
+(function(){
+  document.querySelectorAll('.nt-bentabs').forEach(function(group){
+    var tabs=group.querySelectorAll('.nt-bentab');
+    var panels=group.querySelectorAll('.nt-benpanel');
+    tabs.forEach(function(t){
+      t.addEventListener('click',function(){
+        tabs.forEach(function(x){x.classList.remove('is-active');});
+        t.classList.add('is-active');
+        var k=t.getAttribute('data-tab');
+        panels.forEach(function(p){p.style.display=(p.getAttribute('data-panel')===k)?'block':'none';});
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -10,7 +10,6 @@ const logos = [
     "/TeamLogos/McLennan.png",
     "/TeamLogos/USMMA.png",
     "/TeamLogos/FAU.png",
-    "/TeamLogos/Michigan%20State.png",
     "/TeamLogos/Syracuse.svg.png",
     "/TeamLogos/Richmond.png",
     "/TeamLogos/Butler.png",

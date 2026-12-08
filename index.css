@@ -330,3 +330,62 @@ h1, h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- Proposal motion kit ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Sections fade up as they scroll in; grid cells follow in sequence */
+  .nt-rv { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--nt-ease), transform 0.8s var(--nt-ease); }
+  .nt-rv.nt-in { opacity: 1; transform: none; }
+  .nt-rv .nt-rv-cell { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--nt-ease), transform 0.6s var(--nt-ease); transition-delay: calc(180ms + var(--d, 0ms)); }
+  .nt-rv.nt-in .nt-rv-cell { opacity: 1; transform: none; }
+
+  /* Hero entrance */
+  .nt-hero > * { opacity: 0; animation: nt-hero-in 0.9s var(--nt-ease) forwards; }
+  .nt-hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .nt-hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .nt-hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .nt-hero > *:nth-child(4) { animation-delay: 0.38s; }
+  .nt-hero > *:nth-child(5) { animation-delay: 0.5s; }
+  .nt-hero > *:nth-child(n+6) { animation-delay: 0.6s; }
+
+  /* Howie: gentle bob, blinking eyes, pulsing antenna */
+  .nt-howie { animation: nt-bob 3.6s ease-in-out infinite; }
+  .nt-howie .nt-howie-eyes { transform-origin: 60px 60px; animation: nt-blink 4.2s infinite; }
+  .nt-howie .nt-howie-antenna { transform-origin: 60px 16px; animation: nt-ping 2.4s ease-in-out infinite; }
+
+  /* Flow connectors: dashes travel toward the next step */
+  .nt-flow-line { stroke-dasharray: 5 7; animation: nt-dash 1.1s linear infinite; }
+
+  /* Typing dots */
+  .nt-typing span { animation: nt-typing 1.1s ease-in-out infinite; }
+  .nt-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .nt-typing span:nth-child(3) { animation-delay: 0.3s; }
+  .nt-pop { animation: nt-pop 0.45s var(--nt-ease) both; }
+
+  /* Float for hero graphics */
+  .nt-float { animation: nt-float 6s ease-in-out infinite; }
+  .nt-float-slow { animation: nt-float 8s ease-in-out infinite reverse; }
+}
+/* Cards that are links lift on hover */
+a.rounded-card { transition: transform 0.25s var(--nt-ease), box-shadow 0.25s var(--nt-ease), border-color 0.2s var(--nt-ease); }
+a.rounded-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px -18px rgba(14, 14, 14, 0.28); }
+/* Bars that grow when their section arrives */
+.nt-grow { transform: scaleX(0); transform-origin: left center; transition: transform 1.2s var(--nt-ease) 0.3s; }
+.nt-in .nt-grow, .nt-grow.nt-on { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .nt-grow { transform: none; } }
+
+@keyframes nt-hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes nt-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes nt-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes nt-ping { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.55; } }
+@keyframes nt-dash { to { stroke-dashoffset: -24; } }
+@keyframes nt-typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes nt-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes nt-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Stories carousel */
+.nt-story-progress { width: 100%; transform-origin: left center; animation: nt-story-progress linear forwards; }
+.nt-story-in { animation: nt-story-in 0.6s var(--nt-ease) both; }
+@keyframes nt-story-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nt-story-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nt-story-progress { display: none; } }
