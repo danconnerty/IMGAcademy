@@ -8,6 +8,7 @@ import {
     Logo, BookingModal, IMG_DASHBOARD_URL, PageSwitch,
 } from './LandingPage';
 import { CredibilityStrip, ResearchTeaser, ProductLink } from './Pitch';
+import { usePageReveal, FloatChip, ChipLabel, HowieAvatar } from './Motion';
 import { RostersUse, CoachingUse, AssistantUse, ProgressUse } from './CampusTool';
 
 // IMG Academy campus proposal. Audience: IMG's Athletic & Personal Development leadership and the
@@ -34,6 +35,7 @@ const AcademyPage: React.FC = () => {
     const [showClutch, setShowClutch] = useState(false);
     const [showNterpret, setShowNterpret] = useState(false);
     const [showBooking, setShowBooking] = useState(false);
+    usePageReveal();
 
     return (
         <div className="min-h-screen bg-paper text-ink relative overflow-x-hidden">
@@ -49,7 +51,22 @@ const AcademyPage: React.FC = () => {
 
             <div className="relative z-10 w-full pt-28 sm:pt-32">
                 {/* HERO */}
-                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 text-center">
+                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 text-center relative nt-hero">
+                    <FloatChip className="-left-48 top-28">
+                        <div className="flex items-center gap-2.5">
+                            <HowieAvatar size={36} live />
+                            <div><ChipLabel>Howie</ChipLabel><p className="text-xs text-body max-w-[150px] leading-snug">"Direct and one-on-one, after practice."</p></div>
+                        </div>
+                    </FloatChip>
+                    <FloatChip className="-right-44 top-52" slow>
+                        <ChipLabel>Retest &middot; Feb 2027</ChipLabel>
+                        <p className="text-ink text-sm font-semibold">684 &rarr; 731</p>
+                        <p className="text-xs text-body">Above Average</p>
+                    </FloatChip>
+                    <FloatChip className="-left-40 top-[27rem]" slow>
+                        <ChipLabel>Team Read</ChipLabel>
+                        <p className="text-ink text-sm font-semibold">IMG Academy Football</p>
+                    </FloatChip>
                     <div className="flex justify-center mb-7">
                         <img src="/IMG.png" alt="IMG Academy" className="h-20 sm:h-24 w-auto object-contain" />
                     </div>
@@ -71,7 +88,7 @@ const AcademyPage: React.FC = () => {
                         </button>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                        {[['#rosters', 'Rosters'], ['#coaching', 'Coaching'], ['#assistant', 'The assistant'], ['#progress', 'Progress for parents']].map(([h, l]) => (
+                        {[['#rosters', 'Rosters'], ['#coaching', 'Coaching'], ['#assistant', 'Howie, the assistant'], ['#progress', 'Progress for parents']].map(([h, l]) => (
                             <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
                         ))}
                     </div>

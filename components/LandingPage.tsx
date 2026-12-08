@@ -11,6 +11,7 @@ import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
 import { CredibilityStrip, ResearchTeaser, NextSteps, ProductLink } from './Pitch';
 import { ProfileIntegration, BelowGreat, IntegrationFlow } from './NcsaFlow';
+import { usePageReveal, FloatChip, ChipLabel, CountUp } from './Motion';
 
 interface LandingPageProps {
   onEnter: (orgName: string, initialView?: ViewType) => void;
@@ -1258,6 +1259,7 @@ const TABS: { id: TabId; label: string }[] = [
 
 // --- MAIN LANDING PAGE ---
 const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
+    usePageReveal();
   const [isLoaded, setIsLoaded] = useState(false);
 
   const tabSectionRef = useRef<HTMLDivElement>(null);
@@ -2217,7 +2219,21 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
       <div className="relative z-10 w-full pt-28 sm:pt-32">
 
           {/* HERO SECTION */}
-          <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 text-center relative">
+          <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20 text-center relative nt-hero">
+              <FloatChip className="-left-44 top-24">
+                  <ChipLabel>On the NCSA profile</ChipLabel>
+                  <p className="text-ink text-3xl font-semibold tracking-tightest leading-none"><CountUp to={823} duration={1600} /></p>
+                  <p className="text-xs text-body mt-1">Clutch Factor&trade; &middot; Elite</p>
+              </FloatChip>
+              <FloatChip className="-right-48 top-56" slow>
+                  <ChipLabel>The report's next step</ChipLabel>
+                  <img src="/IMGacademy+.png" alt="" className="h-4 w-auto mb-1.5" />
+                  <p className="text-xs text-body">Personal Coach &middot; from $799</p>
+              </FloatChip>
+              <FloatChip className="-left-36 top-[26rem]" slow>
+                  <ChipLabel>Free profiles</ChipLabel>
+                  <p className="text-ink text-sm font-semibold">$29 add-on</p>
+              </FloatChip>
               <div className={`flex justify-center mb-7 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'} transition-all duration-700`}>
                   <div className="flex items-center gap-4 sm:gap-6">
                       <img src="/NCSA.jpg" alt="NCSA College Recruiting" className="h-16 sm:h-20 w-auto object-contain rounded-md" />

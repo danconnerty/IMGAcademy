@@ -2,19 +2,21 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import TrustedTeams from './TrustedTeams';
 import { Logo, BookingModal, PageSwitch, RecruitingCorrelations, AboutNTangible } from './LandingPage';
+import { usePageReveal, CountUp } from './Motion';
 import { CredibilityStrip } from './Pitch';
 
 // Third page: the full background behind both proposals. Research, who uses NTangible, credibility, team, films.
 
 const STATS = [
-    { big: '7,000+', label: 'Assessments' },
-    { big: '1.2M', label: 'Data points' },
-    { big: '11', label: 'Sports live' },
-    { big: '40+', label: 'Collegiate programs' },
+    { to: 7000, suffix: '+', label: 'Assessments' },
+    { to: 1.2, suffix: 'M', decimals: 1, label: 'Data points' },
+    { to: 11, suffix: '', label: 'Sports live' },
+    { to: 40, suffix: '+', label: 'Collegiate programs' },
 ];
 
 const ResearchPage: React.FC = () => {
     const [showBooking, setShowBooking] = useState(false);
+    usePageReveal();
 
     return (
         <div className="min-h-screen bg-paper text-ink relative overflow-x-hidden">
@@ -30,7 +32,7 @@ const ResearchPage: React.FC = () => {
 
             <div className="relative z-10 w-full pt-28 sm:pt-32">
                 {/* HERO */}
-                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-14 sm:mb-16 text-center">
+                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-14 sm:mb-16 text-center nt-hero">
                     <p className="nt-kicker mb-5">Research, team and background</p>
                     <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tightest mb-6 leading-[1.02] text-ink">
                         The work behind the score.
@@ -59,7 +61,7 @@ const ResearchPage: React.FC = () => {
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-10">
                             {STATS.map(s => (
                                 <div key={s.label} className="bg-white p-6">
-                                    <p className="text-ink text-4xl font-semibold tracking-tightest tabular-nums mb-1">{s.big}</p>
+                                    <p className="text-ink text-4xl font-semibold tracking-tightest tabular-nums mb-1"><CountUp to={s.to} suffix={s.suffix} decimals={'decimals' in s ? s.decimals : 0} /></p>
                                     <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">{s.label}</p>
                                 </div>
                             ))}

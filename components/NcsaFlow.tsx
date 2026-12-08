@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, ArrowDown, Check, RefreshCw } from 'lucide-react';
+import { Check, RefreshCw } from 'lucide-react';
+import { CountUp } from './Motion';
 
 // NCSA page: the profile integration, the below-Great share, and the downstream flowchart.
 
@@ -74,9 +75,9 @@ export const BelowGreat = () => {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-6">
                     {[
-                        { big: fmt(PAID), label: 'Paid NCSA members', body: 'One assessment a year, included in every paid package.' },
+                        { big: <CountUp to={PAID} />, label: 'Paid NCSA members', body: 'One assessment a year, included in every paid package.' },
                         { big: '75-80%', label: 'Score below Great (under 750)', body: 'The share we see across athletes assessed to date.' },
-                        { big: `~${fmt(below)}`, label: 'Paid members below Great', body: 'Each one gets a report that ends on an IMG next step.' },
+                        { big: <CountUp to={below} prefix="~" />, label: 'Paid members below Great', body: 'Each one gets a report that ends on an IMG next step.' },
                     ].map(s => (
                         <div key={s.label} className="bg-white p-6">
                             <p className="text-ink text-4xl font-semibold tracking-tightest tabular-nums mb-1">{s.big}</p>
@@ -84,6 +85,20 @@ export const BelowGreat = () => {
                             <p className="text-gray-brand text-sm leading-relaxed">{s.body}</p>
                         </div>
                     ))}
+                </div>
+                {/* 20 athletes: about 15 below Great, 5 at Great or Elite */}
+                <div className="rounded-card border border-line bg-chip/40 p-5 mb-6 flex flex-col md:flex-row md:items-center gap-5">
+                    <div className="grid grid-cols-10 gap-1.5 shrink-0">
+                        {Array.from({ length: 20 }).map((_, i) => (
+                            <svg key={i} viewBox="0 0 20 28" className="nt-rv-cell w-5 h-7" style={{ ['--d' as string]: `${i * 45}ms` }} fill={i < 15 ? 'var(--nt-ink)' : 'none'} stroke="var(--nt-ink)" strokeWidth="1.4">
+                                <circle cx="10" cy="6" r="4.3" /><path d="M2.5 27 V19 a7.5 7.5 0 0 1 15 0 V27 Z" />
+                            </svg>
+                        ))}
+                    </div>
+                    <p className="text-[15px] text-body leading-relaxed flex-1">
+                        <span className="text-ink font-semibold">Out of every 20 athletes tested, about 15 score below Great.</span>{' '}
+                        Each of the 15 leaves with a report that points to a next step. The other five carry a score that strengthens their profile.
+                    </p>
                 </div>
                 <p className="text-sm text-gray-brand leading-relaxed">
                     Below Great is not a failing grade. The report frames it as where the athlete is today and what to work on next,
@@ -106,8 +121,34 @@ const Node = ({ k, title, body, dark = false, logo }: { k: string; title: string
         <p className={`text-sm leading-relaxed ${dark ? 'text-paper/70' : 'text-gray-brand'}`}>{body}</p>
     </div>
 );
-const Right = () => <div className="hidden md:flex items-center justify-center text-gray-soft"><ArrowRight size={22} strokeWidth={1.6} /></div>;
-const Down = () => <div className="flex justify-center py-3 text-gray-soft"><ArrowDown size={22} strokeWidth={1.6} /></div>;
+// Connectors: dashed lines whose dashes travel toward the next step
+const Right = () => (
+    <div className="hidden md:flex items-center justify-center w-10 lg:w-14">
+        <svg viewBox="0 0 56 12" className="w-full h-3" fill="none" stroke="var(--nt-ink)" strokeWidth="1.6" strokeLinecap="round">
+            <line className="nt-flow-line" x1="2" y1="6" x2="46" y2="6" />
+            <path d="M44 1.5 L50 6 L44 10.5" />
+        </svg>
+    </div>
+);
+const Down = ({ h = 40 }: { h?: number }) => (
+    <div className="flex justify-center py-1.5">
+        <svg viewBox={`0 0 12 ${h}`} style={{ height: h }} className="w-3" fill="none" stroke="var(--nt-ink)" strokeWidth="1.6" strokeLinecap="round">
+            <line className="nt-flow-line" x1="6" y1="2" x2="6" y2={h - 8} />
+            <path d={`M1.5 ${h - 9} L6 ${h - 3} L10.5 ${h - 9}`} />
+        </svg>
+    </div>
+);
+// One trunk from the report that fans out to the three outcomes (desktop only)
+const Fork = () => (
+    <div className="hidden md:block">
+        <svg viewBox="0 0 1200 70" preserveAspectRatio="none" className="w-full h-[70px]" fill="none" stroke="var(--nt-ink)" strokeWidth="1.6" strokeLinecap="round" vectorEffect="non-scaling-stroke">
+            <path className="nt-flow-line" vectorEffect="non-scaling-stroke" d="M1000 0 V26 Q1000 34 992 34 H208 Q200 34 200 42 V64" />
+            <path className="nt-flow-line" vectorEffect="non-scaling-stroke" d="M600 34 V64" />
+            <path className="nt-flow-line" vectorEffect="non-scaling-stroke" d="M1000 34 V64" />
+            {[200, 600, 1000].map(x => <path key={x} vectorEffect="non-scaling-stroke" d={`M${x - 6} 58 L${x} 66 L${x + 6} 58`} />)}
+        </svg>
+    </div>
+);
 
 export const IntegrationFlow = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="flow">
@@ -130,7 +171,8 @@ export const IntegrationFlow = () => (
             <Node k="Back on the profile" title="Score, range and report" body="Clutch Factor™ on the card and in the coach view. A report for the family." dark />
         </div>
 
-        <Down />
+        <Fork />
+        <div className="md:hidden"><Down /></div>
 
         {/* Fork */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
@@ -147,7 +189,7 @@ export const IntegrationFlow = () => (
                 <p className="text-gray-brand text-xs">{((PROFILES - PAID) / 1_000_000).toFixed(1)}M who pay nothing today</p>
             </div>
         </div>
-        <div className="hidden md:grid grid-cols-3 gap-3"><Down /><Down /><Down /></div>
+        <div className="hidden md:grid grid-cols-3 gap-3"><Down h={30} /><Down h={30} /><Down h={30} /></div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
             <Node k="Channel 1 · NCSA" title="A stronger profile" body="A mental performance signal on the card college coaches already search. A reason to stay on a paid package." logo="/NCSA.jpg" />
             <Node k="Channel 2 · IMG Academy+" title="The report's next step" body="Personal Coach (from $799 for 6 sessions), Essentials ($120 a year) or another IMG program, one click from the report." logo="/IMGacademy+.png" />

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useInView, HowieAvatar, CountUp } from './Motion';
 import { Check, ArrowRight, Sparkles } from 'lucide-react';
 
 // IMG Academy page: how the campus uses the tool. Rosters, coaching, one assistant across the
@@ -107,37 +108,68 @@ export const CHAT: { who: 'coach' | 'nt'; name?: string; text: string }[] = [
     { who: 'coach', name: 'Mental performance staff', text: 'How should we approach the first one?' },
     { who: 'nt', text: 'Direct and one-on-one, after practice rather than on the field. He responds to a clear plan more than encouragement.' },
 ];
-export const ChatCard = () => (
-        <div className="rounded-card border border-line-strong bg-white overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-line bg-chip/60">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">NTangible assistant &middot; IMG Academy</p>
+// Howie chat: messages arrive one at a time once the card scrolls into view, with typing dots before each reply.
+export const ChatCard = () => {
+    const { ref, inView } = useInView<HTMLDivElement>(0.35);
+    const [shown, setShown] = useState(0);
+    const [typing, setTyping] = useState(false);
+    useEffect(() => {
+        if (!inView) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(CHAT.length); return; }
+        if (shown >= CHAT.length) return;
+        const next = CHAT[shown];
+        const wait = next.who === 'nt' ? 1300 : 700;
+        setTyping(next.who === 'nt');
+        const t = setTimeout(() => { setTyping(false); setShown(n => n + 1); }, wait);
+        return () => clearTimeout(t);
+    }, [inView, shown]);
+    return (
+        <div ref={ref} className="rounded-card border border-line-strong bg-white overflow-hidden shadow-[0_18px_40px_-28px_rgba(14,14,14,0.35)]">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-line bg-chip/60">
+                <div className="flex items-center gap-2.5">
+                    <HowieAvatar size={34} live />
+                    <div>
+                        <p className="text-ink text-sm font-semibold leading-tight">Howie</p>
+                        <p className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-gray-brand">NTangible assistant &middot; IMG Academy</p>
+                    </div>
+                </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gray-brand"><Sparkles size={12} strokeWidth={1.8} /> Sample</span>
             </div>
-            <div className="p-5 sm:p-6 space-y-4">
-                {CHAT.map((m, i) => m.who === 'coach' ? (
-                    <div key={i} className="flex flex-col items-end">
+            <div className="p-5 sm:p-6 space-y-4 min-h-[330px]">
+                {CHAT.slice(0, shown).map((m, i) => m.who === 'coach' ? (
+                    <div key={i} className="flex flex-col items-end nt-pop">
                         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">{m.name}</p>
                         <div className="max-w-[82%] bg-ink text-white text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-br-sm">{m.text}</div>
                     </div>
                 ) : (
-                    <div key={i} className="flex flex-col items-start">
-                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1">Assistant</p>
+                    <div key={i} className="flex items-end gap-2 nt-pop">
+                        <HowieAvatar size={28} className="shrink-0" />
                         <div className="max-w-[82%] bg-chip border border-line text-body text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-bl-sm">{m.text}</div>
                     </div>
                 ))}
+                {typing && (
+                    <div className="flex items-end gap-2 nt-pop">
+                        <HowieAvatar size={28} className="shrink-0" />
+                        <div className="nt-typing bg-chip border border-line px-4 py-3.5 rounded-2xl rounded-bl-sm flex gap-1">
+                            {[0, 1, 2].map(i => <span key={i} className="w-1.5 h-1.5 rounded-full bg-gray-brand inline-block" />)}
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
-);
+    );
+};
 export const AssistantUse = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-28 scroll-mt-20" id="assistant">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-                <Head n="03" kicker="One channel across IMG" title="Every coach, working from the same read."
-                    body="The assistant inside the dashboard answers any coach's question about any IMG roster: who is pressing, how to approach a player, which coach in the position room they align with. Head coaches, position coaches and the mental performance staff get the same answer, so the athlete hears one consistent message across the whole organization." />
+                <div className="flex items-center gap-3 mb-4"><HowieAvatar size={56} live /><span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand border border-line-strong bg-white rounded-pill px-2.5 py-1">Meet Howie</span></div>
+                <Head n="03" kicker="One channel across IMG" title="Howie puts every coach on the same read."
+                    body="Howie is the assistant inside the dashboard. He answers any coach's question about any IMG roster: who is pressing, how to approach a player, which coach in the position room they align with. Head coaches, position coaches and the mental performance staff get the same answer, so the athlete hears one consistent message across the whole organization." />
                 <Ticks items={[
                     'Live in the coach dashboard today, across every team IMG sets up.',
-                    'Answers stay inside one team and one position room, and never reach into private details.',
-                    'Coming next: the athlete and parent assistant, so the same read reaches the family.',
+                    'Howie stays inside one team and one position room, and never reaches into private details.',
+                    'Coming next: Howie for athletes and parents, so the same read reaches the family.',
                 ]} />
             </div>
             <div className="lg:col-span-7">
@@ -179,14 +211,14 @@ export const ProgressUse = () => {
                                 {ROUNDS.map(r => (
                                     <div key={r.when} className="bg-white p-4">
                                         <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-gray-brand mb-1.5">{r.when}</p>
-                                        <p className={`text-3xl font-semibold tracking-tightest tabular-nums ${r.score ? 'text-ink' : 'text-gray-soft'}`}>{r.score ?? '—'}</p>
+                                        <p className={`text-3xl font-semibold tracking-tightest tabular-nums ${r.score ? 'text-ink' : 'text-gray-soft'}`}>{r.score ? <CountUp to={r.score} duration={1100} /> : '—'}</p>
                                         <p className="text-xs text-body">{r.tier}</p>
                                     </div>
                                 ))}
                             </div>
                             <div className="relative h-2.5 rounded-full bg-chip border border-line mb-2">
                                 <div className="absolute inset-y-0 rounded-r-full bg-ink/10" style={{ left: `${pct(750)}%`, right: 0 }} />
-                                <div className="absolute inset-y-0 bg-ink/60 rounded-full" style={{ left: `${pct(684)}%`, width: `${pct(731) - pct(684)}%` }} />
+                                <div className="absolute inset-y-0 bg-ink/60 rounded-full nt-grow" style={{ left: `${pct(684)}%`, width: `${pct(731) - pct(684)}%` }} />
                                 <div className="absolute -top-1.5 w-1 h-5 rounded-full bg-gray-soft" style={{ left: `calc(${pct(684)}% - 2px)` }} />
                                 <div className="absolute -top-1.5 w-1 h-5 rounded-full bg-ink" style={{ left: `calc(${pct(731)}% - 2px)` }} />
                             </div>

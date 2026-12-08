@@ -6,6 +6,7 @@ import NTerpretAssessment from './NTerpretAssessment';
 import { Logo, BookingModal, PageSwitch, IMG_DASHBOARD_URL } from './LandingPage';
 import { VoiceProduct, CredibilityStrip } from './Pitch';
 import { CoachingCard, ChatCard } from './CampusTool';
+import { usePageReveal, HowieAvatar } from './Motion';
 
 // The product, explained once for both proposals: the assessment, Clutch Factor, NTerpret,
 // the Coach-Player Alignment Index and the dashboard. How NCSA and IMG Academy use it lives on their own pages.
@@ -36,7 +37,7 @@ const FEATURES: { icon: React.ElementType; title: string; body: string; shot?: s
     { icon: Grid2x2, title: 'Alignment Matrix', body: 'Players grouped by pressure response and coach alignment, for each coach on staff.', shot: '/shots/img-demo/matrix.webp' },
     { icon: Users, title: 'Recruit Board', body: 'Incoming athletes on the same scale, with invites, testing status and alignment to your staff.', shot: '/shots/img-demo/recruit-board.webp' },
     { icon: ClipboardList, title: 'Development plans', body: 'For each athlete, the two or three things to work on first, written from their reports.' },
-    { icon: MessageSquare, title: 'The assistant', body: 'Ask about any roster in plain language: who is pressing, how to approach a player, who they align with.' },
+    { icon: MessageSquare, title: 'Howie, the assistant', body: 'Ask Howie about any roster in plain language: who is pressing, how to approach a player, who they align with.' },
     { icon: RefreshCw, title: 'Testing rounds and retests', body: 'Send a retest from any profile. Every 6 to 12 months, rounds sit side by side.' },
     { icon: Download, title: 'Decision pack', body: 'Export a player or roster read to share with staff, in one file.' },
 ];
@@ -62,7 +63,7 @@ const Scale = ({ tiers, title }: { tiers: { label: string; span: string }[]; tit
         <div className="grid grid-cols-5 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
             {tiers.map((t, i) => (
                 <div key={t.label} className="bg-white p-3 sm:p-4">
-                    <div className="flex gap-0.5 mb-2.5">{[0, 1, 2, 3, 4].map(j => <span key={j} className={`h-1.5 flex-1 rounded-full ${j <= i ? 'bg-ink' : 'bg-chip'}`} />)}</div>
+                    <div className="flex gap-0.5 mb-2.5">{[0, 1, 2, 3, 4].map(j => <span key={j} className="h-1.5 flex-1 rounded-full bg-chip overflow-hidden">{j <= i && <span className="block h-full bg-ink nt-grow" style={{ transitionDelay: `${300 + i * 120 + j * 60}ms` }} />}</span>)}</div>
                     <p className="text-ink text-[13px] sm:text-sm font-semibold leading-tight">{t.label}</p>
                     <p className="font-mono text-[10px] text-gray-brand tabular-nums mt-0.5">{t.span}</p>
                 </div>
@@ -76,6 +77,7 @@ const ProductPage: React.FC = () => {
     const [showClutch, setShowClutch] = useState(false);
     const [showNterpret, setShowNterpret] = useState(false);
     const [showBooking, setShowBooking] = useState(false);
+    usePageReveal();
 
     return (
         <div className="min-h-screen bg-paper text-ink relative overflow-x-hidden">
@@ -91,7 +93,7 @@ const ProductPage: React.FC = () => {
 
             <div className="relative z-10 w-full pt-28 sm:pt-32">
                 {/* HERO */}
-                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-14 sm:mb-16 text-center">
+                <section className="max-w-5xl mx-auto px-4 sm:px-6 mb-14 sm:mb-16 text-center nt-hero">
                     <p className="nt-kicker mb-5">The product</p>
                     <h1 className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tightest mb-6 leading-[1.02] text-ink">
                         One assessment. Two reports. One dashboard.
@@ -105,7 +107,7 @@ const ProductPage: React.FC = () => {
                         <a href={IMG_DASHBOARD_URL} className="nt-btn-ghost nt-btn-hero w-full sm:w-auto">Open the dashboard</a>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                        {[['#assessment', 'The assessment'], ['#clutch', 'Clutch Factor™'], ['#nterpret', 'NTerpret™'], ['#alignment', 'Alignment Index'], ['#dashboard', 'The dashboard']].map(([h, l]) => (
+                        {[['#assessment', 'The assessment'], ['#clutch', 'Clutch Factor™'], ['#nterpret', 'NTerpret™'], ['#alignment', 'Alignment Index'], ['#dashboard', 'The dashboard and Howie']].map(([h, l]) => (
                             <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
                         ))}
                     </div>
@@ -200,11 +202,12 @@ const ProductPage: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div className="lg:col-span-5">
-                            <p className="nt-kicker mb-3">The assistant</p>
-                            <p className="text-ink text-2xl font-semibold tracking-tightest mb-3">Ask about any roster in plain language.</p>
+                            <HowieAvatar size={72} live className="mb-4" />
+                            <p className="nt-kicker mb-3">Meet Howie, the assistant</p>
+                            <p className="text-ink text-2xl font-semibold tracking-tightest mb-3">Ask Howie about any roster in plain language.</p>
                             <p className="text-body text-[15px] leading-relaxed mb-5">
-                                Answers come from the same reads the dashboard shows, scoped to one team and one position room. Live in the
-                                coach dashboard today; the athlete and parent version is coming next.
+                                Howie answers from the same reads the dashboard shows, scoped to one team and one position room. Live in the
+                                coach dashboard today; Howie for athletes and parents is coming next.
                             </p>
                             <a href={IMG_DASHBOARD_URL} className="nt-btn-primary">Open the dashboard <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" /></a>
                         </div>
