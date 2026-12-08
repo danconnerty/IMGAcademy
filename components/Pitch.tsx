@@ -4,39 +4,86 @@ import { ArrowRight, Mic, Globe2, Smartphone, Layers, Play } from 'lucide-react'
 // Shared, streamlined sections for both proposals: the voice product, credibility, films, team, next steps.
 
 // --- CREDIBILITY: verified press, stages and awards only (see the ntangible-claims verified list) ---
-export type Credit = { name: string; detail: string; logo?: string; dark?: boolean; href?: string };
+// Logos come from the NTangible website repo (public/Features and public/). White-on-transparent marks are
+// inverted so they read on paper.
+export type Credit = { name: string; detail: string; logo: string; cls?: string; href?: string };
 export const CREDITS: Credit[] = [
-    { name: 'TechCrunch Disrupt', detail: 'Startup Battlefield Top 20 finalist · 2026' },
-    { name: 'Web Summit', detail: 'Runner-up, IBM Sports Tech challenge · 2026' },
-    { name: 'MIT Sloan', detail: 'Analytics Startup Competition' },
-    { name: 'Sports Business Journal', detail: 'Feature · June 2026', logo: '/SBJ.png', href: 'https://www.sportsbusinessjournal.com/Articles/2026/06/24/ntangibles-pursuit-to-make-clutch-a-measurable-attribute/?issueId=AKO7YHR2AFDJJJ5NXWKUVL5NJE' },
-    { name: 'TEDx', detail: 'Measuring the invisible · TEDxUW', href: 'https://www.youtube.com/watch?v=mhY7L_WyEEw' },
-    { name: 'Youth Sports Business Report', detail: '2026 Rising Star Award', logo: '/ysbr.png', dark: true, href: 'https://youthsportsbusinessreport.com/dan-connerty-wins-youth-sports-award-for-rising-star/' },
-    { name: 'ALL IN Canada', detail: '2026 Top 100 AI Company' },
-    { name: 'SMT Data Challenge', detail: '2026 winners', href: 'https://ntangible.co/blog/smt-data-challenge-2026-shift-happens/' },
-    { name: 'MaRS Accelerator', detail: 'Toronto' },
-    { name: '1871', detail: 'Innovation Lab · Chicago' },
+    { name: 'TechCrunch Disrupt', detail: 'Startup Battlefield Top 20 finalist · 2026', logo: '/press/techcrunch.png', cls: 'h-9', href: 'https://techcrunch.com/2026/08/20/the-2026-startup-battlefield-200-is-here-see-who-made-the-cut/' },
+    { name: 'Web Summit', detail: 'Runner-up, IBM Sports Tech challenge · 2026', logo: '/press/websummit.png', cls: 'h-8 [filter:brightness(0)]' },
+    { name: 'MIT Sloan Sports Analytics Conference', detail: 'Analytics Startup Competition', logo: '/press/sloan.png', cls: 'h-12 [filter:invert(1)]', href: 'https://www.sloansportsconference.com/' },
+    { name: 'Sports Business Journal', detail: 'Feature · June 2026', logo: '/press/sbj.png', cls: 'h-6', href: 'https://www.sportsbusinessjournal.com/Articles/2026/06/24/ntangibles-pursuit-to-make-clutch-a-measurable-attribute/?issueId=AKO7YHR2AFDJJJ5NXWKUVL5NJE' },
+    { name: 'TEDx', detail: 'Measuring the invisible · TEDxUW', logo: '/press/tedx.png', cls: 'h-6', href: 'https://www.youtube.com/watch?v=mhY7L_WyEEw' },
+    { name: 'Youth Sports Business Report', detail: '2026 Rising Star Award', logo: '/press/ysbr.png', cls: 'h-12 [filter:invert(1)]', href: 'https://youthsportsbusinessreport.com/dan-connerty-wins-youth-sports-award-for-rising-star/' },
+    { name: 'ALL IN Canada', detail: '2026 Top 100 AI Company', logo: '/press/allin.png', cls: 'h-10' },
+    { name: 'SMT Data Challenge', detail: '2026 winners', logo: '/press/smt-logo.png', cls: 'h-8', href: 'https://ntangible.co/blog/smt-data-challenge-2026-shift-happens/' },
+    { name: 'MaRS Discovery District', detail: 'Accelerator · Toronto', logo: '/press/mars.png', cls: 'h-11', href: 'https://www.marsdd.com/' },
+    { name: '1871', detail: 'Innovation lab · Chicago', logo: '/press/1871.png', cls: 'h-10', href: 'https://1871.com/' },
 ];
 
-export const CredibilityStrip = ({ credits = CREDITS }: { credits?: Credit[] }) => (
+// compact: one row of logos for the proposal pages. Full: logo plus what it was, for the research page.
+export const CredibilityStrip = ({ compact = false }: { compact?: boolean }) => compact ? (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
-        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-gray-brand mb-6">As featured, on stage and awarded</p>
-        <div className={`grid grid-cols-2 sm:grid-cols-3 ${credits.length > 6 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'} gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden`}>
-            {credits.map(c => {
+        <p className="text-center font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-gray-brand mb-6">Featured, on stage and awarded</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:gap-x-7">
+            {CREDITS.map(c => (
+                <img key={c.name} src={c.logo} alt={c.name} title={`${c.name}: ${c.detail}`} loading="lazy"
+                    className={`${c.cls ?? 'h-8'} w-auto max-w-[150px] object-contain opacity-80 hover:opacity-100 transition-opacity`} />
+            ))}
+        </div>
+        <p className="text-center mt-6"><a href="/research#press" className="nt-btn-link">What each one was <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a></p>
+    </section>
+) : (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="press">
+        <p className="nt-kicker mb-5">Featured, on stage and awarded</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
+            {CREDITS.map(c => {
                 const inner = (
                     <>
-                        <div className="h-9 flex items-center justify-center mb-2">
-                            {c.logo
-                                ? <span className={c.dark ? 'bg-ink rounded-md px-2 py-1 inline-flex' : 'inline-flex'}><img src={c.logo} alt={c.name} className="max-h-7 max-w-[120px] w-auto object-contain" /></span>
-                                : <span className="text-ink text-[15px] font-semibold tracking-tightest text-center leading-tight">{c.name}</span>}
+                        <div className="h-14 flex items-center justify-center mb-3">
+                            <img src={c.logo} alt={c.name} loading="lazy" className={`${c.cls ?? 'h-8'} w-auto max-w-[150px] object-contain`} />
                         </div>
+                        <p className="text-ink text-[13px] font-semibold text-center leading-tight mb-1">{c.name}</p>
                         <p className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-gray-brand text-center leading-snug">{c.detail}</p>
                     </>
                 );
                 return c.href
-                    ? <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className="bg-white p-4 sm:p-5 flex flex-col items-center justify-center hover:bg-chip/40 transition-colors">{inner}</a>
-                    : <div key={c.name} className="bg-white p-4 sm:p-5 flex flex-col items-center justify-center">{inner}</div>;
+                    ? <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer" className="bg-white p-5 flex flex-col items-center justify-start hover:bg-chip/40 transition-colors">{inner}</a>
+                    : <div key={c.name} className="bg-white p-5 flex flex-col items-center justify-start">{inner}</div>;
             })}
+        </div>
+    </section>
+);
+
+// --- RESEARCH TEASER: the proposal pages link out to /research for the full section ---
+export const ResearchTeaser = () => (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="research">
+        <div className="rounded-card border border-line-strong bg-white p-7 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
+                <div className="max-w-2xl">
+                    <p className="nt-kicker mb-3">The research</p>
+                    <h2 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08]">
+                        What the research shows so far, with the sample on every number.
+                    </h2>
+                </div>
+                <a href="/research" className="nt-btn-primary self-start md:self-auto shrink-0">Research and team <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" /></a>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden">
+                <div className="bg-white p-6">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">The D1 Signal · published</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">49% <span className="text-gray-brand text-xl">vs 23%</span></p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Baseball showcase study: 49% of 750+ scorers reached D1, vs 23% below 750 (309 players, observational).</p>
+                </div>
+                <div className="bg-white p-6">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">NIL evaluation · launching soon</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">8 sports</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Clutch and NIL potential across D1 and D2 athletes. Findings publish with the paper.</p>
+                </div>
+                <div className="bg-white p-6">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Peer review · in preparation</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">10 papers</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Published white papers, with a manuscript in preparation. Early access for IMG under NDA.</p>
+                </div>
+            </div>
         </div>
     </section>
 );
@@ -105,7 +152,7 @@ export const FILMS = [
     { id: 'DIwamWeF0MA', title: 'A Different Voice', label: 'Hofstra Baseball', poster: '/landing/films/hofstra-poster.webp' },
 ];
 
-export const Walkthroughs = ({ dashboardUrl }: { dashboardUrl: string }) => (
+export const Walkthroughs = ({ dashboardUrl, films = false }: { dashboardUrl: string; films?: boolean }) => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="watch">
         <div className="mb-8 max-w-2xl">
             <p className="nt-kicker mb-3">See it working</p>
@@ -113,7 +160,7 @@ export const Walkthroughs = ({ dashboardUrl }: { dashboardUrl: string }) => (
                 What the coach sees.
             </h2>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 ${films ? 'mb-8' : ''}`}>
             <figure className="lg:col-span-8 rounded-card border border-line-strong bg-white overflow-hidden">
                 <video src="/media/ncontrol-tour.mp4" poster="/media/ncontrol-tour.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full h-auto block bg-chip" />
             </figure>
@@ -126,7 +173,7 @@ export const Walkthroughs = ({ dashboardUrl }: { dashboardUrl: string }) => (
                 <a href={dashboardUrl} className="nt-btn-primary self-start">Open IMG Academy's dashboard <ArrowRight size={16} strokeWidth={1.8} className="nt-arrow" /></a>
             </div>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+        {films && <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             {FILMS.map(f => (
                 <a key={f.id} href={`https://www.youtube.com/watch?v=${f.id}`} target="_blank" rel="noopener noreferrer" className="group block">
                     <div className="relative rounded-card overflow-hidden border border-line-strong bg-chip aspect-video mb-2.5">
@@ -139,7 +186,7 @@ export const Walkthroughs = ({ dashboardUrl }: { dashboardUrl: string }) => (
                     <p className="text-ink text-sm font-semibold">{f.title}</p>
                 </a>
             ))}
-        </div>
+        </div>}
     </section>
 );
 

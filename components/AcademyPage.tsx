@@ -5,9 +5,9 @@ import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
 import {
-    Logo, BookingModal, RecruitingCorrelations, IMG_DASHBOARD_URL, PageSwitch,
+    Logo, BookingModal, IMG_DASHBOARD_URL, PageSwitch,
 } from './LandingPage';
-import { CredibilityStrip, VoiceProduct, Walkthroughs, TeamStrip } from './Pitch';
+import { CredibilityStrip, VoiceProduct, Walkthroughs, ResearchTeaser } from './Pitch';
 
 // IMG Academy campus proposal. Audience: IMG's Athletic & Personal Development leadership and the
 // mental performance staff. Campus access is included at no cost, contingent on the NCSA integration.
@@ -82,7 +82,7 @@ const AcademyPage: React.FC = () => {
 
                 <div className="w-full mb-16 sm:mb-20"><TrustedTeams /></div>
 
-                <CredibilityStrip />
+                <CredibilityStrip compact />
 
                 <VoiceProduct onTry={() => setShowTestDrive(true)} onClutch={() => setShowClutch(true)} onNterpret={() => setShowNterpret(true)} />
 
@@ -131,11 +131,10 @@ const AcademyPage: React.FC = () => {
                 </section>
 
                 {/* RESEARCH */}
-                <RecruitingCorrelations />
+                <ResearchTeaser />
 
                 <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
 
-                <TeamStrip />
 
                 {/* PILOT */}
                 <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24">
@@ -192,6 +191,7 @@ const AcademyPage: React.FC = () => {
                     <div className="flex gap-5">
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy campus</a>
+                        <a href="/research" className="hover:text-ink">Research &amp; team</a>
                     </div>
                 </div>
             </footer>

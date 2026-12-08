@@ -9,7 +9,7 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
-import { CredibilityStrip, VoiceProduct, Walkthroughs, TeamStrip, NextSteps } from './Pitch';
+import { CredibilityStrip, VoiceProduct, Walkthroughs, ResearchTeaser, NextSteps } from './Pitch';
 
 interface LandingPageProps {
   onEnter: (orgName: string, initialView?: ViewType) => void;
@@ -40,9 +40,9 @@ const dashboardUrl = (hash = '') =>
 export const IMG_DASHBOARD_URL = dashboardUrl();
 
 // --- SWITCH BETWEEN THE TWO PROPOSALS ---
-export const PageSwitch = ({ current }: { current: 'ncsa' | 'academy' }) => (
+export const PageSwitch = ({ current }: { current: 'ncsa' | 'academy' | 'research' }) => (
     <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
-        {([['ncsa', '/', 'NCSA + Academy+'], ['academy', '/academy', 'IMG Academy campus']] as const).map(([k, href, label]) => (
+        {([['ncsa', '/', 'NCSA + Academy+'], ['academy', '/academy', 'Academy campus'], ['research', '/research', 'Research & team']] as const).map(([k, href, label]) => (
             <a key={k} href={href}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
                 {label}
@@ -796,7 +796,7 @@ const FILMS = [
     { id: 'DIwamWeF0MA', title: 'A Different Voice', label: 'Hofstra Baseball', poster: '/landing/films/hofstra-poster.webp' },
 ];
 
-export const AboutNTangible = () => (
+export const AboutNTangible = ({ press = true }: { press?: boolean }) => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="about">
         <div className="mb-10 sm:mb-12 max-w-2xl">
             <p className="nt-kicker mb-3">About NTangible</p>
@@ -836,6 +836,7 @@ export const AboutNTangible = () => (
         </div>
 
         {/* Press and awards */}
+        {press && <>
         <p className="nt-kicker mb-5">Press and awards</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-14">
             {PRESS.map(pr => (
@@ -849,6 +850,8 @@ export const AboutNTangible = () => (
                 </a>
             ))}
         </div>
+
+        </>}
 
         {/* Films */}
         <p className="nt-kicker mb-5">Films</p>
@@ -1217,7 +1220,7 @@ const WhyNow = () => (
                 Be the recruiting platform that moved first on the mental side.
             </h2>
             <p className="text-base sm:text-lg text-body leading-relaxed mb-8 max-w-3xl">
-                Every recruiting platform shows stats and film. None of them yet shows how an athlete performs under
+                Recruiting profiles today show stats and film. They do not yet show how an athlete performs under
                 pressure. That is where recruiting analytics is heading, and the platform that moves first sets the
                 standard families and coaches expect everywhere else.
             </p>
@@ -2273,7 +2276,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           </div>
 
           {/* CREDIBILITY + TRUSTED BY */}
-          <CredibilityStrip />
+          <CredibilityStrip compact />
 
           {/* THE PRODUCT: verbal, 20 languages, any phone */}
           <VoiceProduct
@@ -2299,14 +2302,13 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           <LeadGenReport />
 
           {/* RESEARCH */}
-          <RecruitingCorrelations />
+          <ResearchTeaser />
 
           {/* SEE IT WORKING */}
           <Walkthroughs dashboardUrl={IMG_DASHBOARD_URL} />
 
           <WhyNow />
 
-          <TeamStrip />
 
           <NextSteps
               title="Pilot first. Then the full integration."
@@ -2339,6 +2341,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
                           <li><a href="#research" className="text-body hover:text-ink transition-colors">Research</a></li>
                           <li><a href="/academy" className="text-body hover:text-ink transition-colors">IMG Academy campus</a></li>
+                          <li><a href="/research" className="text-body hover:text-ink transition-colors">Research &amp; team</a></li>
                       </ul>
                   </div>
                   <div>
