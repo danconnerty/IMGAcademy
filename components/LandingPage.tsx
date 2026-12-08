@@ -9,7 +9,7 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
-import { CredibilityStrip, ResearchTeaser, NextSteps, ProductLink } from './Pitch';
+import { CredibilityStrip, ResearchTeaser, NextSteps, ProductLink, BehindTheScore } from './Pitch';
 import { ProfileIntegration, BelowGreat, IntegrationFlow } from './NcsaFlow';
 import { usePageReveal, FloatChip, ChipLabel, CountUp } from './Motion';
 
@@ -2309,6 +2309,8 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           <ProfileIntegration />
 
           {/* 02 EVERY ATHLETE GETS A REPORT: the below-Great share, then the report itself */}
+          <BehindTheScore />
+
           <BelowGreat />
           <LeadGenReport />
 

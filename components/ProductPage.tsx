@@ -18,6 +18,24 @@ const CLUTCH_TIERS = [
     { label: 'Great', span: '750-799', from: 750, to: 799 },
     { label: 'Elite', span: '800+', from: 800, to: 1000 },
 ];
+const MEASURES = [
+    { n: '01', title: 'Processing', body: 'How the athlete takes in the situation and reads what matters when the stakes go up.' },
+    { n: '02', title: 'Composure', body: 'Whether they stay steady as the moment gets bigger.' },
+    { n: '03', title: 'Decisions', body: 'The call they make, and whether it holds up as the pressure rises.' },
+];
+// Meanings follow the athlete report, tier for tier.
+const TIER_MEANING: Record<string, string> = {
+    'Elite': 'Strong awareness and composure in big moments. Tends to perform well when the pressure peaks.',
+    'Great': 'The stability and decision-making that college coaches look for in high-pressure moments.',
+    'Above Average': 'Handles pressure well. The report\'s exercises build the skills behind the score.',
+    'Average': 'The foundation is there. Consistency under stress is the part to work on next.',
+    'Below Average': 'Pressure may be pulling focus in game situations. The exercises target the skills behind the score.',
+};
+const NTENT_POINTS = [
+    { title: 'Protects every assessment', body: 'An answer that sounds right but is not believed gets flagged, instead of being scored at face value.' },
+    { title: 'A more accurate score', body: 'Built to weigh how an answer is said alongside what is said, so the number reflects the athlete and not a rehearsed answer.' },
+    { title: 'Shows a coach where to step in', body: 'A flag is a conversation for the coach to have. It is not a verdict on the athlete.' },
+];
 const ALIGN_TIERS = [
     { label: 'Poor', span: '0-37%' },
     { label: 'Developmental', span: '37.5-49%' },
@@ -107,7 +125,7 @@ const ProductPage: React.FC = () => {
                         <a href={IMG_DASHBOARD_URL} className="nt-btn-ghost nt-btn-hero w-full sm:w-auto">Open the dashboard</a>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                        {[['#assessment', 'The assessment'], ['#clutch', 'Clutch Factor™'], ['#nterpret', 'NTerpret™'], ['#alignment', 'Alignment Index'], ['#dashboard', 'The dashboard and Howie']].map(([h, l]) => (
+                        {[['#assessment', 'The assessment'], ['#clutch', 'Clutch Factor™'], ['#nterpret', 'NTerpret™'], ['#alignment', 'Alignment Index'], ['#ntent', 'NTent'], ['#dashboard', 'The dashboard and Howie']].map(([h, l]) => (
                             <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
                         ))}
                     </div>
@@ -121,23 +139,68 @@ const ProductPage: React.FC = () => {
                 {/* CLUTCH FACTOR */}
                 <Section id="clutch" kicker="Output one · Clutch Factor™" title="How decision-making holds up under pressure."
                     body="A score from 1 to 1000, built to measure how an athlete's decisions hold up as the leverage rises. Staff use it alongside scouting, film and what they see in competition.">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">What it measures</p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-4">
+                        {MEASURES.map(m => (
+                            <div key={m.n} className="bg-white p-6">
+                                <p className="font-mono text-[11px] text-gray-brand mb-3">{m.n}</p>
+                                <p className="text-ink text-xl font-semibold tracking-tightest mb-2">{m.title}</p>
+                                <p className="text-body text-[15px] leading-relaxed">{m.body}</p>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-sm text-gray-brand leading-relaxed max-w-3xl mb-12">
+                        The athlete works through game situations and pressure scenarios from their own sport and talks through what they
+                        would do and why. The score comes from those answers. It does not ask athletes to rate themselves.
+                    </p>
+
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                        <div className="lg:col-span-7 space-y-6">
-                            <Scale title="Five ranges, the same on every report" tiers={CLUTCH_TIERS} />
-                            <p className="text-sm text-gray-brand leading-relaxed">
+                        <div className="lg:col-span-7">
+                            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">What a score means</p>
+                            <div className="border border-line-strong rounded-card overflow-hidden bg-white divide-y divide-line-strong">
+                                {[...CLUTCH_TIERS].reverse().map((t, i) => (
+                                    <div key={t.label} className="p-4 sm:p-5 grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7.5rem_1fr] gap-4 items-start">
+                                        <div>
+                                            <p className="font-mono text-[11px] text-gray-brand tabular-nums mb-2">{t.span}</p>
+                                            <div className="flex gap-0.5">{[0, 1, 2, 3, 4].map(j => <span key={j} className="h-1.5 flex-1 rounded-full bg-chip overflow-hidden">{j <= 4 - i && <span className="block h-full bg-ink nt-grow" style={{ transitionDelay: `${300 + i * 100 + j * 60}ms` }} />}</span>)}</div>
+                                        </div>
+                                        <div>
+                                            <p className="text-ink font-semibold leading-tight mb-1">{t.label}</p>
+                                            <p className="text-body text-[15px] leading-relaxed">{TIER_MEANING[t.label]}</p>
+                                            {t.label === 'Great' && (
+                                                <p className="text-[13px] text-gray-brand leading-relaxed mt-2">
+                                                    Baseball showcase study: 49% of 750+ scorers reached D1, vs 23% below 750.{' '}
+                                                    <a href="https://ntangible.co/blog/the-d1-signal-showcase-whitepaper/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-ink">Read the study</a>
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <p className="text-sm text-gray-brand leading-relaxed mt-4">
                                 750 is the line between Above Average and Great. About three in four athletes score below it, and the
                                 report frames that as where they are today and what to work on next.
                             </p>
                         </div>
-                        <div className="lg:col-span-5 rounded-card border border-line-strong bg-white p-6">
-                            <p className="nt-kicker mb-4">What the report gives the athlete</p>
-                            <Ticks items={[
-                                'The score and range in plain language, with what is going well.',
-                                'The next range up and the two or three things to work on first.',
-                                'A next step the partner chooses: coaching, a program or a camp.',
-                                'A retest every 6 to 12 months, with the change since the last one.',
-                            ]} />
-                            <button onClick={() => setShowClutch(true)} className="nt-btn-link mt-5">See a sample Clutch Factor™ report <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
+                        <div className="lg:col-span-5 space-y-5">
+                            <div className="rounded-card border border-line-strong bg-white p-6">
+                                <p className="nt-kicker mb-4">How to read it</p>
+                                <Ticks items={[
+                                    'A baseline, not a label. About a third of clutch performance is trainable, and that third is the part worth coaching.',
+                                    'One input for staff, next to scouting and film. It does not predict any one athlete\'s future.',
+                                    'A change on a retest shows how the athlete answered. Staff confirm it in practice and games.',
+                                ]} />
+                            </div>
+                            <div className="rounded-card border border-line-strong bg-white p-6">
+                                <p className="nt-kicker mb-4">What the report gives the athlete</p>
+                                <Ticks items={[
+                                    'The score and range in plain language, with what is going well.',
+                                    'The next range up and the two or three things to work on first.',
+                                    'A next step the partner chooses: coaching, a program or a camp.',
+                                    'A retest every 6 to 12 months, with the change since the last one.',
+                                ]} />
+                                <button onClick={() => setShowClutch(true)} className="nt-btn-link mt-5">See a sample Clutch Factor™ report <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
+                            </div>
                         </div>
                     </div>
                 </Section>
@@ -181,6 +244,35 @@ const ProductPage: React.FC = () => {
                             <img src="/shots/img-demo/matrix.webp" alt="Alignment Matrix in the dashboard" loading="lazy" className="w-full h-auto block rounded-card border border-line-strong bg-white" />
                             <figcaption className="mt-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-gray-brand">Alignment Matrix · IMG Academy Football demo</figcaption>
                         </figure>
+                    </div>
+                </Section>
+
+                {/* NTENT */}
+                <Section id="ntent" kicker="In training · NTent" title="Does the athlete believe what they're saying?"
+                    body="NTent is the voice model we are training to read whether an athlete actually believes what they are saying. Two athletes can give the same answer. NTent is built to tell them apart.">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <figure className="lg:col-span-7 rounded-card border border-line-strong bg-ink overflow-hidden">
+                            <video src="/media/ntent-voice-model.mp4" poster="/media/ntent-voice-model.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full h-auto block" aria-label="NTent voice model reading the same answer from two sample athletes" />
+                            <figcaption className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 border-t border-white/10">Sample athletes · illustrative numbers</figcaption>
+                        </figure>
+                        <div className="lg:col-span-5">
+                            <div className="space-y-5 mb-6">
+                                {NTENT_POINTS.map(n => (
+                                    <div key={n.title}>
+                                        <p className="text-ink font-semibold mb-1">{n.title}</p>
+                                        <p className="text-body text-[15px] leading-relaxed">{n.body}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="rounded-card border border-line-strong bg-chip p-5">
+                                <p className="nt-kicker mb-2">Where it stands</p>
+                                <p className="text-body text-sm leading-relaxed">
+                                    In training. It is not part of the score today and we are not quoting an accuracy figure yet. When it
+                                    ships, it is designed to run behind the same assessment and the same API, with nothing new for the
+                                    athlete to do.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </Section>
 

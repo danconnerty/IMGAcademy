@@ -237,6 +237,50 @@ export const NextSteps = ({ steps, title, onCta, cta }: { steps: { title: string
 );
 
 // --- LINK TO THE PRODUCT PAGE: the proposals explain use; /product explains the product ---
+export const BehindTheScore = () => (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-28 scroll-mt-20" id="score">
+        <div className="mb-8 max-w-3xl">
+            <p className="nt-kicker mb-3">What the number means</p>
+            <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">What sits behind the score on the profile.</h2>
+            <p className="text-lg text-body leading-relaxed">Clutch Factor&trade; is built to measure how an athlete processes, stays composed and makes decisions under simulated high-stakes pressure. 1 to 1000, five ranges, the same on every profile.</p>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-5 rounded-card border border-line-strong bg-white p-6 flex flex-col">
+                <div className="divide-y divide-line-strong">
+                    {[['Processing', 'How they read the situation when the stakes go up.'], ['Composure', 'Whether they stay steady as the moment gets bigger.'], ['Decisions', 'The call they make, and whether it holds.']].map(([t, b]) => (
+                        <div key={t} className="py-3.5 first:pt-0">
+                            <p className="text-ink font-semibold">{t}</p>
+                            <p className="text-body text-[15px] leading-relaxed">{b}</p>
+                        </div>
+                    ))}
+                </div>
+                <div className="mt-6 border-t border-line-strong pt-5">
+                    <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">The five ranges</p>
+                    <div className="space-y-2">
+                        {[['Elite', '800+'], ['Great', '750-799'], ['Above Average', '725-749'], ['Average', '651-724'], ['Below Average', '650 and under']].map(([l, r], i) => (
+                            <div key={l} className="flex items-center gap-3">
+                                <span className="flex gap-0.5 w-20 shrink-0">{[0, 1, 2, 3, 4].map(j => <span key={j} className={`h-1.5 flex-1 rounded-full ${j <= 4 - i ? 'bg-ink' : 'bg-chip'}`} />)}</span>
+                                <span className="text-ink text-sm font-semibold">{l}</span>
+                                <span className="font-mono text-[11px] text-gray-brand tabular-nums ml-auto">{r}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <a href="/product#clutch" className="nt-btn-link mt-auto pt-5 self-start">What each range means <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
+            </div>
+            <div className="lg:col-span-7 rounded-card border border-line-strong bg-ink overflow-hidden flex flex-col">
+                <video src="/media/ntent-voice-model.mp4" poster="/media/ntent-voice-model.jpg" autoPlay muted loop playsInline preload="metadata" className="w-full h-auto block" aria-label="NTent voice model reading the same answer from two sample athletes" />
+                <div className="p-5 sm:p-6 border-t border-white/10">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 mb-2">In training · NTent · sample athletes</p>
+                    <p className="text-white text-lg font-semibold tracking-tightest mb-1.5">Next: does the athlete believe what they&rsquo;re saying?</p>
+                    <p className="text-white/70 text-[15px] leading-relaxed mb-3">NTent is the voice model we are training to read that. It is built to protect every assessment and make the score more accurate, behind the same API.</p>
+                    <a href="/product#ntent" className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white underline underline-offset-4">How NTent works <ArrowRight size={12} strokeWidth={1.8} /></a>
+                </div>
+            </div>
+        </div>
+    </section>
+);
+
 export const ProductLink = () => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-16 sm:mb-20">
         <a href="/product" className="group rounded-card border border-line-strong bg-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center gap-5 md:gap-8 hover:border-ink transition-colors">
