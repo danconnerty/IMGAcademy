@@ -45,7 +45,7 @@ const AcademyPage: React.FC = () => {
                 <Logo size="small" brand="academy" />
                 <div className="flex items-center gap-2 sm:gap-4">
                     <PageSwitch current="academy" />
-                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm max-sm:!hidden sm:inline-flex">Send questions</button>
+                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm max-lg:!hidden lg:inline-flex">Send questions</button>
                 </div>
             </nav>
 
@@ -180,10 +180,11 @@ const AcademyPage: React.FC = () => {
             <footer className="relative z-10 w-full border-t border-line bg-paper">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 font-mono text-[11px] text-gray-brand uppercase tracking-[0.16em]">
                     <span>&copy; 2026 NTangible, Inc. - Proposal for IMG Academy</span>
-                    <div className="flex gap-5">
+                    <div className="flex flex-wrap gap-x-5 gap-y-2">
                         <a href="/product" className="hover:text-ink">Product</a>
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy campus</a>
+                        <a href="/who" className="hover:text-ink">Who uses it</a>
                         <a href="/research" className="hover:text-ink">Team &amp; research</a>
                     </div>
                 </div>

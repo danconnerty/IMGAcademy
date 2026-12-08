@@ -4,6 +4,7 @@ import App from './App';
 import AcademyPage from './components/AcademyPage';
 import ResearchPage from './components/ResearchPage';
 import ProductPage from './components/ProductPage';
+import ClientsPage from './components/ClientsPage';
 import './index.css';
 
 const rootElement = document.getElementById('root');
@@ -19,6 +20,7 @@ root.render(
       if (path === '/academy') return <AcademyPage />;
       if (path === '/research') return <ResearchPage />;
       if (path === '/product') return <ProductPage />;
+      if (path === '/who') return <ClientsPage />;
       return <App />;
     })()}
   </React.StrictMode>

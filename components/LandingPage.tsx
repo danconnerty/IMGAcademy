@@ -46,12 +46,12 @@ const dashboardUrl = (hash = '') =>
 export const IMG_DASHBOARD_URL = dashboardUrl();
 
 // --- SWITCH BETWEEN THE TWO PROPOSALS ---
-export const PageSwitch = ({ current }: { current: 'product' | 'ncsa' | 'academy' | 'research' }) => (
+export const PageSwitch = ({ current }: { current: 'product' | 'ncsa' | 'academy' | 'research' | 'who' }) => (
     <div className="inline-flex p-1 rounded-pill border border-line-strong bg-white">
-        {([['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['product', '/product', 'Product', 'Product'], ['research', '/research', 'Team & research', 'Research']] as const).map(([k, href, label, short]) => (
+        {([['ncsa', '/', 'NCSA + Academy+', 'NCSA'], ['academy', '/academy', 'IMG Academy', 'IMG'], ['product', '/product', 'Product', 'Product'], ['who', '/who', 'Who uses it', 'Users'], ['research', '/research', 'Team & research', 'Research']] as const).map(([k, href, label, short]) => (
             <a key={k} href={href}
-                className={`px-3 sm:px-3.5 py-1.5 rounded-pill text-[12px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
-                <span className="hidden sm:inline">{label}</span><span className="sm:hidden">{short}</span>
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-pill text-[11.5px] sm:text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ease-nt ${current === k ? 'bg-ink text-white' : 'text-body hover:text-ink'}`}>
+                <span className="hidden md:inline">{label}</span><span className="md:hidden">{short}</span>
             </a>
         ))}
     </div>
@@ -2003,7 +2003,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
               <PageSwitch current="ncsa" />
               <button
                   onClick={() => setShowBooking(true)}
-                  className="nt-btn-primary !py-2 !px-4 !text-sm max-sm:!hidden sm:inline-flex"
+                  className="nt-btn-primary !py-2 !px-4 !text-sm max-lg:!hidden lg:inline-flex"
               >
                   Send questions
               </button>
@@ -2153,6 +2153,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
                           <li><a href="#score" className="text-body hover:text-ink transition-colors">Behind the score</a></li>
                           <li><a href="/academy" className="text-body hover:text-ink transition-colors">IMG Academy campus</a></li>
+                          <li><a href="/who" className="text-body hover:text-ink transition-colors">Who uses it</a></li>
                           <li><a href="/research" className="text-body hover:text-ink transition-colors">Team &amp; research</a></li>
                       </ul>
                   </div>

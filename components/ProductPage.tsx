@@ -108,7 +108,7 @@ const ProductPage: React.FC = () => {
                 <Logo size="small" brand="none" />
                 <div className="flex items-center gap-2 sm:gap-4">
                     <PageSwitch current="product" />
-                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm max-sm:!hidden sm:inline-flex">Send questions</button>
+                    <button onClick={() => setShowBooking(true)} className="nt-btn-primary !py-2 !px-4 !text-sm max-lg:!hidden lg:inline-flex">Send questions</button>
                 </div>
             </nav>
 
@@ -327,6 +327,7 @@ const ProductPage: React.FC = () => {
                         <a href="/product" className="hover:text-ink">Product</a>
                         <a href="/" className="hover:text-ink">NCSA &amp; IMG Academy+</a>
                         <a href="/academy" className="hover:text-ink">IMG Academy</a>
+                        <a href="/who" className="hover:text-ink">Who uses it</a>
                         <a href="/research" className="hover:text-ink">Team &amp; research</a>
                     </div>
                 </div>
