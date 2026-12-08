@@ -135,7 +135,7 @@ export const VoiceProduct = ({ onTry, onClutch, onNterpret }: { onTry: () => voi
         <div className="mt-5 rounded-card border border-line-strong bg-white p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:items-center">
             <p className="md:col-span-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Built to scale</p>
             <p className="md:col-span-9 text-sm sm:text-[15px] text-body leading-relaxed">
-                Scoring both outputs costs about <span className="text-ink font-semibold">1.4 cents</span> in compute. The same
+                No hardware and nothing to install, so it scales from one team to millions of profiles. The same
                 assessment runs on a recruiting profile, at a camp, in a classroom and with a team, so one integration serves
                 NCSA, SportsRecruits, Elevate, IMG Academy+ and IMG Academy's campus.
             </p>

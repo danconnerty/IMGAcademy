@@ -125,7 +125,7 @@ export const IntegrationFlow = () => (
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 md:gap-2 items-stretch">
             <Node k="Start" title="The NCSA profile" body={`${fmt(PAID)} paid members get it included. ${((PROFILES - PAID) / 1_000_000).toFixed(1)}M free profiles see a $29 add-on.`} logo="/NCSA.jpg" />
             <Right />
-            <Node k="15 minutes" title="The assessment" body="On the athlete's phone, spoken or typed, in their language. Scored for 1.4 cents of compute." />
+            <Node k="15 minutes" title="The assessment" body="On the athlete's phone, spoken or typed, in their language. Scored in minutes, with no hardware." />
             <Right />
             <Node k="Back on the profile" title="Score, range and report" body="Clutch Factor™ on the card and in the coach view. A report for the family." dark />
         </div>
