@@ -410,8 +410,8 @@ const PartnerProperties = () => (
                 </span>
             </div>
             <p className="text-sm sm:text-base text-body leading-relaxed flex-1">
-                <span className="font-semibold text-ink">Free on-campus assessment access</span>{' '}
-                <span className="text-body">for IMG's boarding students and other people on campus. Same instruments, same dashboard - no extra cost, no separate SOW.</span>
+                <span className="font-semibold text-ink">On-campus assessment access, included with the integration</span>{' '}
+                <span className="text-body">for IMG's boarding students and other people on campus. Same instruments, same dashboard - no extra cost, no separate SOW, once NCSA is live.</span>
             </p>
         </div>
     </section>
@@ -614,7 +614,7 @@ const RecruitingCorrelations: React.FC = () => (
                 </p>
             </div>
             <div className="bg-white p-6 sm:p-7 flex flex-col">
-                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">Proposed &middot; led by IMG</p>
+                <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-3">With the integration &middot; led by IMG</p>
                 <p className="text-ink text-base font-semibold mb-2">A study at IMG Academy, designed by IMG's staff</p>
                 <p className="text-gray-brand text-sm leading-relaxed">
                     IMG athletes take the assessment alongside the tools IMG already uses. IMG's mental performance
@@ -696,14 +696,14 @@ const SCENARIOS = [50_000, 250_000, 1_000_000];
 const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) => (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 sm:mb-24 scroll-mt-20" id="two-deals">
         <div className="mb-10 sm:mb-12 max-w-3xl">
-            <p className="nt-kicker mb-3">Two deals, one partnership</p>
+            <p className="nt-kicker mb-3">One integration, two wins</p>
             <h2 className="text-4xl sm:text-5xl font-semibold text-ink tracking-tightest leading-[1.05] mb-4">
-                Campus proves it. NCSA scales it.
+                NCSA earns the revenue. Campus comes free with it.
             </h2>
             <p className="text-lg text-body leading-relaxed">
-                Each deal has its own owner and its own approval. Either can go first, and each one makes the
-                other easier to say yes to: the campus program gives NCSA IMG-owned evidence and the sign-off of
-                IMG's own mental performance staff, and the NCSA integration keeps the campus program free for good.
+                Approve the NCSA integration and IMG Academy's campus program is included at no cost, for as long
+                as the integration runs. The revenue lands on the NCSA side; the campus is where IMG's own mental
+                performance staff shape the product, the study and the family-facing wording that NCSA sells.
             </p>
         </div>
 
@@ -711,14 +711,14 @@ const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) =
             {/* DEAL 1: CAMPUS */}
             <div className="bg-white p-6 sm:p-9 flex flex-col">
                 <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Deal 1 &middot; IMG Academy campus</span>
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Included &middot; IMG Academy campus</span>
                     <img src="/IMG.png" alt="IMG Academy" className="h-7 w-auto object-contain" />
                 </div>
                 <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-1">$0 to IMG</p>
-                <p className="text-sm text-gray-brand mb-6">Approved by Athletic &amp; Personal Development</p>
+                <p className="text-sm text-gray-brand mb-6">Included with the NCSA integration &middot; for Athletic &amp; Personal Development</p>
                 <ul className="space-y-3 mb-6">
                     {[
-                        'Every IMG program that wants testing gets it, at no cost',
+                        'Every IMG program that wants testing gets it, at no cost, once the integration is signed',
                         'The dashboard for coaches and the mental performance staff, set up as IMG Academy',
                         'A study at IMG designed by IMG\'s staff, co-authored and published',
                         'Early access to the peer-review manuscript, before submission',
@@ -728,8 +728,8 @@ const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) =
                     ))}
                 </ul>
                 <div className="mt-auto border-t border-line pt-5">
-                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives the NCSA deal</p>
-                    <p className="text-sm text-body leading-relaxed">IMG-owned data, a study IMG's staff stand behind, and family-facing wording they have approved. The internal case for NCSA, already made.</p>
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives NCSA</p>
+                    <p className="text-sm text-body leading-relaxed">A product shaped and checked by IMG's own mental performance staff, IMG-owned data behind it, and family-facing wording they have approved. Nobody else in recruiting can say that.</p>
                     <button onClick={() => onOpenTab('academy-plus')} className="nt-btn-link mt-4">See the Academy+ pathway <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
                 </div>
             </div>
@@ -737,7 +737,7 @@ const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) =
             {/* DEAL 2: NCSA */}
             <div className="bg-white p-6 sm:p-9 flex flex-col">
                 <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">Deal 2 &middot; NCSA + SportsRecruits</span>
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-pill border border-line-strong bg-chip font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand">The integration &middot; NCSA + SportsRecruits</span>
                     <img src="/NCSA.jpg" alt="NCSA" className="h-7 w-auto object-contain" />
                 </div>
                 <p className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest mb-1 tabular-nums">{usd(revenueAt(SCENARIOS[0]).total)} to {usd(revenueAt(SCENARIOS[SCENARIOS.length - 1]).total)} a year</p>
@@ -767,8 +767,8 @@ const TwoDeals: React.FC<{ onOpenTab: (id: TabId) => void }> = ({ onOpenTab }) =
                     $90 a session). Before the family conversion lift on $1,300 to $6,000 packages, which is the bigger number.
                 </p>
                 <div className="mt-auto border-t border-line pt-5">
-                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives the campus deal</p>
-                    <p className="text-sm text-body leading-relaxed">Campus testing stays free permanently, and the research program at IMG is funded for as long as the integration runs.</p>
+                    <p className="font-mono text-[10px] font-medium text-gray-brand uppercase tracking-[0.16em] mb-2">What it gives the campus</p>
+                    <p className="text-sm text-body leading-relaxed">Every IMG program tested at no cost, and the research program at IMG funded, for as long as the integration runs.</p>
                     <button onClick={() => onOpenTab('economics')} className="nt-btn-link mt-4">Run your own numbers <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></button>
                 </div>
             </div>
@@ -1501,7 +1501,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                   <div className="rounded-card border border-line-strong bg-white p-7 sm:p-10">
                       <p className="nt-kicker mb-3">Bundled in the deal</p>
                       <h2 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tightest leading-[1.08] mb-5 max-w-3xl">
-                          On-campus assessment access for IMG's flagship programs. Free.
+                          On-campus assessment access for IMG's programs. Included with the integration.
                       </h2>
                       <p className="text-base sm:text-lg text-body leading-relaxed max-w-3xl">
                           Once the integration is live, the same Clutch Factor and NTerpret assessments are
