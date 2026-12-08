@@ -4,6 +4,7 @@ import TrustedTeams from './TrustedTeams';
 import { Logo, BookingModal, PageSwitch, RecruitingCorrelations, AboutNTangible } from './LandingPage';
 import { usePageReveal, CountUp } from './Motion';
 import { CredibilityStrip } from './Pitch';
+import { SuccessStories } from './Stories';
 
 // Third page: the full background behind both proposals. Research, who uses NTangible, credibility, team, films.
 
@@ -42,7 +43,7 @@ const ResearchPage: React.FC = () => {
                         states its sample, comparison and limits.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                        {[['#research', 'Research'], ['#who', 'Who uses it'], ['#press', 'Press and awards'], ['#about', 'Team and films']].map(([h, l]) => (
+                        {[['#research', 'Research'], ['#who', 'Who uses it'], ['#stories', 'Success stories'], ['#press', 'Press and awards'], ['#about', 'Team and films']].map(([h, l]) => (
                             <a key={h} href={h} className="nt-btn-link">{l} <ArrowRight size={12} strokeWidth={1.8} className="nt-arrow" /></a>
                         ))}
                     </div>
@@ -69,6 +70,9 @@ const ResearchPage: React.FC = () => {
                     </div>
                     <TrustedTeams />
                 </section>
+
+                {/* SUCCESS STORIES */}
+                <SuccessStories />
 
                 {/* CREDIBILITY */}
                 <CredibilityStrip />
