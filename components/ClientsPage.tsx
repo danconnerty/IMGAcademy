@@ -34,7 +34,7 @@ const COMPANIES: { name: string; src: string; cls: string }[] = [
 ];
 
 const DEFENSE: { name: string; src: string; cls: string; note: string }[] = [
-    { name: 'Booz Allen Hamilton', src: '/logos/boozallen.png', cls: 'h-4 sm:h-5', note: 'United States · NDA signed' },
+    { name: 'Booz Allen Hamilton', src: '/logos/boozallen.png', cls: 'h-4 sm:h-5', note: 'United States' },
     { name: 'Canadian Armed Forces', src: '/logos/dnd.png', cls: 'h-14', note: 'Canada' },
     { name: 'Canadian Special Operations Forces Command', src: '/logos/cansofcom.png', cls: 'h-14', note: 'Canada' },
     { name: 'Royal Canadian Air Force', src: '/logos/rcaf.png', cls: 'h-14', note: 'Canada' },
@@ -122,7 +122,7 @@ const ClientsPage: React.FC = () => {
                             </p>
                             <p className="text-body text-[15px] leading-relaxed">
                                 We are in discussion with the UF Sports Analytics Laboratory about full-scale testing across Florida's varsity
-                                department, with the lab studying the results. Nothing is signed yet.
+                                department, with the lab studying the results.
                             </p>
                         </div>
                     </div>
@@ -165,7 +165,7 @@ const ClientsPage: React.FC = () => {
                                 ))}
                             </div>
                             <p className="px-6 sm:px-8 py-4 border-t border-line text-[12px] text-gray-brand leading-relaxed">
-                                Aviation, enterprise software, engineering and consulting. These are conversations about pilots, not customers.
+                                Aviation, enterprise software, engineering and consulting, all in discussion about pilots.
                             </p>
                         </div>
                     </div>
@@ -195,8 +195,7 @@ const ClientsPage: React.FC = () => {
                         ))}
                     </div>
                     <p className="mt-4 text-[12px] text-gray-brand leading-relaxed max-w-3xl">
-                        Conversations only. No contract or pilot is in place, and details of the Booz Allen discussion stay under NDA.
-                        Outside sport, the assessment informs a decision and never makes one, and a validation study for workforce use is planned as part of the pilots.
+                        Outside sport, the assessment informs hiring, leadership and development decisions.
                     </p>
                 </section>
 
