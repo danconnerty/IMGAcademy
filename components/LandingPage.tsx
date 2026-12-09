@@ -462,7 +462,7 @@ export const RecruitingCorrelations: React.FC = () => (
                 <p className="text-2xl font-semibold text-ink tracking-tightest leading-snug mb-3">Clutch and NIL potential</p>
                 <p className="text-sm text-body leading-relaxed mb-4">
                     A joint white paper with Prodisphere: Clutch Factor™ scores set against Prodisphere's season ratings and
-                    estimated NIL potential, for 467 D1 and D2 athletes from 17 programs across eight sports, all tested before
+                    estimated NIL potential, for 534 D1 and D2 athletes across eight sports, all tested before
                     their season. The findings are published with the paper.
                 </p>
                 <p className="text-[13px] text-gray-brand leading-relaxed mt-auto pt-4 border-t border-line">
