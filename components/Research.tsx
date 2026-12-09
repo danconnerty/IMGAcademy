@@ -53,21 +53,21 @@ const Bar = ({ label, pct, of, max = 60, strong = true }: { label: string; pct: 
 );
 
 const NIL_BANDS = [
-    { label: 'Elite · 800+', pct: 28, n: 'n = 25' },
-    { label: 'Great · 750-799', pct: 22, n: 'n = 90' },
-    { label: 'Above Average · 725-749', pct: 12, n: 'n = 90' },
-    { label: 'Average · 651-724', pct: 10, n: 'n = 191' },
-    { label: 'Below Average · 650 and under', pct: 8, n: 'n = 71' },
+    { label: 'Elite · 800+', pct: 25, n: 'n = 28' },
+    { label: 'Great · 750-799', pct: 23, n: 'n = 100' },
+    { label: 'Above Average · 725-749', pct: 11, n: 'n = 103' },
+    { label: 'Average · 651-724', pct: 9, n: 'n = 227' },
+    { label: 'Below Average · 650 and under', pct: 9, n: 'n = 76' },
 ];
 // 750+ against below 750, same sport (and division). From Exhibit A and the robustness table of the NIL paper.
 const BY_GROUP: { group: string; n: number; score: string; nil: string }[] = [
-    { group: 'Baseball', n: 190, score: '+3.4', nil: '+95%' },
-    { group: 'Softball', n: 114, score: '+2.5', nil: '+80%' },
+    { group: 'Baseball', n: 209, score: '+3.5', nil: '+101%' },
+    { group: 'Softball', n: 162, score: '+3.6', nil: '+104%' },
     { group: 'Volleyball, football, soccer, basketball', n: 163, score: '+3.2', nil: '+77%' },
-    { group: 'Men', n: 264, score: '+3.1', nil: '+79%' },
-    { group: 'Women', n: 203, score: '+3.4', nil: '+112%' },
-    { group: 'D1', n: 275, score: '+2.4', nil: '+70%' },
-    { group: 'D2', n: 192, score: '+4.2', nil: '+99%' },
+    { group: 'Men', n: 283, score: '+3.2', nil: '+84%' },
+    { group: 'Women', n: 251, score: '+4.1', nil: '+125%' },
+    { group: 'D1', n: 335, score: '+3.1', nil: '+88%' },
+    { group: 'D2', n: 199, score: '+3.8', nil: '+91%' },
 ];
 
 export const ResearchNumbers: React.FC = () => (
@@ -87,8 +87,8 @@ export const ResearchNumbers: React.FC = () => (
         <div className="rounded-card overflow-hidden border border-ink mb-6">
             <Tiles dark items={[
                 { big: <><CountUp to={49} suffix="%" /> <span className="text-white/50 text-2xl sm:text-3xl">vs 23%</span></>, label: 'of 750+ scorers reached D1, against those below 750', n: 'Baseball showcase · n = 309' },
-                { big: <CountUp to={86} prefix="+" suffix="%" />, label: 'higher estimated NIL potential than peers in the same sport and division', n: 'D1 and D2 · n = 467 · p = .005' },
-                { big: <CountUp to={3.7} prefix="+" decimals={1} />, label: 'Prodiscore points over their own teammates, same roster and season', n: 'n = 382 · p < .001' },
+                { big: <CountUp to={94} prefix="+" suffix="%" />, label: 'higher estimated NIL potential than peers in the same sport and division', n: 'D1 and D2 · n = 534 · p = .001' },
+                { big: <CountUp to={4.0} prefix="+" decimals={1} />, label: 'Prodiscore points over their own teammates, same roster and season', n: 'n = 394 · p < .001' },
                 { big: <>761 <span className="text-white/50 text-2xl sm:text-3xl">vs 710</span></>, label: 'average score of drafted athletes, against all baseball players assessed', n: 'MLB Draft 2025-26 · n = 12 of 1,299' },
             ]} />
         </div>
@@ -106,7 +106,7 @@ export const ResearchNumbers: React.FC = () => (
                     <p className="text-sm text-body leading-relaxed mb-4">309 high school baseball showcase players, followed to their college outcome. Observational.</p>
                     <div className="rounded-card border border-line-strong bg-chip p-4">
                         <p className="text-ink text-sm font-semibold mb-1">It reads early.</p>
-                        <p className="text-body text-sm leading-relaxed">Athletes who scored 750+ in high school rated <span className="text-ink font-semibold">5.7 Prodiscore points higher</span> in their first college season (71 freshmen, p = .035).</p>
+                        <p className="text-body text-sm leading-relaxed">Athletes who scored 750+ in high school rated <span className="text-ink font-semibold">6.0 Prodiscore points higher</span> in their first D1 or D2 season (67 freshmen, p = .039).</p>
                     </div>
                 </div>
             </div>
@@ -115,9 +115,9 @@ export const ResearchNumbers: React.FC = () => (
         {/* 2 NIL */}
         <Card n="2" title="NIL and on-field performance · Clutch and NIL Potential · December 2026" tag="Pre-publication">
             <Tiles items={[
-                { big: '+86%', label: 'NIL estimate, same sport and division', n: 'p = .005' },
-                { big: '+5.8', label: 'points on Prodisphere\'s on-field performance rating', n: 'p = .002' },
-                { big: '2.3×', label: 'as likely to carry an NIL estimate of $1,000 or more', n: '23% vs 10%' },
+                { big: '+94%', label: 'NIL estimate, same sport and division', n: 'n = 534 · p = .001' },
+                { big: '+6.1', label: 'points on Prodisphere\'s on-field performance rating', n: 'p < .001' },
+                { big: '2.4×', label: 'as likely to carry an NIL estimate of $1,000 or more', n: '23% vs 10%' },
                 { big: '+55%', label: 'NIL potential with last season\'s rating held constant', n: 'n = 258 · p = .039' },
             ]} />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-5 sm:p-8 border-t border-line">
@@ -138,7 +138,8 @@ export const ResearchNumbers: React.FC = () => (
                 <div className="lg:col-span-5">
                     <p className="text-ink text-xl font-semibold tracking-tightest leading-snug mb-3">A 15-minute score taken before the season lines up with how athletes played and what the market expects them to earn.</p>
                     <ul className="space-y-2 text-sm text-body leading-relaxed">
-                        <li><span className="text-ink font-semibold">467 D1 and D2 athletes</span>, 17 programs, eight sports, three seasons.</li>
+                        <li><span className="text-ink font-semibold">534 D1 and D2 athletes</span>, eight sports, three seasons: 467 tested in college at 17 programs, plus 67 tested in high school and rated as freshmen.</li>
+                        <li><span className="text-ink font-semibold">Against their own teammates</span>, same roster and season, the 750+ group carried more than double the NIL estimate (+111%, p &lt; .001).</li>
                         <li><span className="text-ink font-semibold">Every score was taken before the season</span> it is compared with.</li>
                         <li><span className="text-ink font-semibold">The 750 line was set in advance</span>, before any athlete was matched.</li>
                         <li><span className="text-ink font-semibold">Measured by someone else:</span> ratings and NIL estimates are Prodisphere&rsquo;s.</li>
@@ -176,8 +177,8 @@ export const ResearchNumbers: React.FC = () => (
                         </tbody>
                     </table>
                     <p className="px-5 sm:px-8 py-3 border-t border-line text-[12px] text-gray-brand leading-relaxed">
-                        From Clutch and NIL Potential. Every group points the same way. Baseball, men and D2 clear statistical
-                        significance on their own; the smaller groups are the same size of gap on fewer athletes.
+                        From Clutch and NIL Potential. Every group points the same way. Baseball, men, women and D1 clear statistical
+                        significance on their own; softball, the other sports and D2 show a gap of similar size on fewer athletes.
                     </p>
                 </div>
                 <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-line divide-y divide-line">

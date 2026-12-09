@@ -74,8 +74,8 @@ export const ResearchTeaser = () => (
                 </div>
                 <div className="bg-white p-6">
                     <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Clutch and NIL Potential · pre-publication</p>
-                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">+86%</p>
-                    <p className="text-gray-brand text-sm leading-relaxed">Higher estimated NIL potential for 750+ scorers than peers in the same sport and division (467 D1 and D2 athletes, p = .005).</p>
+                    <p className="text-ink text-3xl font-semibold tracking-tightest tabular-nums mb-2">+94%</p>
+                    <p className="text-gray-brand text-sm leading-relaxed">Higher estimated NIL potential for 750+ scorers than peers in the same sport and division (534 D1 and D2 athletes, p = .001).</p>
                 </div>
                 <div className="bg-white p-6">
                     <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-3">Peer review · submission coming</p>
