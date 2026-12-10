@@ -9,6 +9,7 @@ import { TestDriveModal } from './TestDriveModal';
 import ClutchAssessment from './ClutchAssessment';
 import NTerpretAssessment from './NTerpretAssessment';
 import TrustedTeams from './TrustedTeams';
+import CoachMatch from './CoachMatch';
 import { CredibilityStrip, ResearchTeaser, NextSteps, ProductLink, BehindTheScore } from './Pitch';
 import { ProfileIntegration, BelowGreat, IntegrationFlow } from './NcsaFlow';
 import { usePageReveal, FloatChip, ChipLabel, CountUp } from './Motion';
@@ -2106,6 +2107,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           {/* 02 EVERY ATHLETE GETS A REPORT: the below-Great share, then the report itself */}
           <BehindTheScore />
 
+          {/* 03 COACH-PLAYER MATCHING */}
+          <CoachMatch />
+
           <BelowGreat />
           <LeadGenReport />
 
@@ -2123,7 +2127,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
           <NextSteps
               title="Pilot first. Then the full integration."
               steps={[
-                  { title: 'Run the pilot', body: 'A group of NCSA athletes in the sports NCSA picks take the assessment. NCSA sees the data on the profile, in the coach view and in Academy+ take-up.' },
+                  { title: 'Run the pilot', body: 'A group of NCSA athletes in the sports NCSA picks take the assessment. NCSA sees the data on the profile, the coach matches in match analysis, and Academy+ take-up.' },
                   { title: 'Sign the Letter of Intent', body: 'Per-member rate, exclusivity through contract negotiation, and confidentiality. Terms within 48 hours of the pilot readout.' },
                   { title: 'Integrate in 60 days', body: 'First sport ships within 7 days of the LOI. $0 to NCSA until launch; billing starts on the first completed assessment.' },
               ]}
@@ -2152,6 +2156,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onEnter }) => {
                           <li><a href="#revenue" className="text-body hover:text-ink transition-colors">Revenue channels</a></li>
                           <li><a href="#leadgen" className="text-body hover:text-ink transition-colors">The Academy+ lead engine</a></li>
                           <li><a href="#score" className="text-body hover:text-ink transition-colors">Behind the score</a></li>
+                          <li><a href="#match" className="text-body hover:text-ink transition-colors">Coach matching</a></li>
                           <li><a href="/academy" className="text-body hover:text-ink transition-colors">IMG Academy campus</a></li>
                           <li><a href="/who" className="text-body hover:text-ink transition-colors">Who uses it</a></li>
                           <li><a href="/research" className="text-body hover:text-ink transition-colors">Team &amp; research</a></li>
