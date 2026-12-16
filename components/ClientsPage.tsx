@@ -16,7 +16,7 @@ const STATS = [
 ];
 
 const TEAMS: [string, string][] = [
-    ['RFK Racing', '/TeamLogos/RFK.png'], ['Hofstra', '/TeamLogos/Hofstra.png'], ['Boston College', '/TeamLogos/BC.png'],
+    ['Roush Fenway Racing', '/TeamLogos/RFK.png'], ['Hofstra', '/TeamLogos/Hofstra.png'], ['Boston College', '/TeamLogos/BC.png'],
     ['Syracuse', '/TeamLogos/Syracuse.svg.png'], ['Florida Atlantic', '/TeamLogos/FAU.png'], ['Richmond', '/TeamLogos/Richmond.png'],
     ['Butler', '/TeamLogos/Butler.png'], ['Northwood', '/TeamLogos/Northwood.png'], ['Missouri State', '/TeamLogos/Missouri%20State.png'],
     ['Central Michigan', '/TeamLogos/CMU.png'], ['Utah Valley', '/TeamLogos/Utah%20Valley.png'], ['UIndy', '/TeamLogos/UIndy.png'],
@@ -107,7 +107,7 @@ const ClientsPage: React.FC = () => {
                     </div>
                     <p className="mt-4 text-[12px] text-gray-brand leading-relaxed max-w-3xl">
                         A selection of the programs, clubs and events that have tested with NTangible. NTangible is part of the RFK TeK Alliance,
-                        RFK's technology group, where the work is cognitive screening for the pit crews.
+                        Roush Fenway's technology group, where the work is cognitive screening for the pit crews.
                     </p>
                     <div className="mt-8 rounded-card border border-line-strong bg-white overflow-hidden grid grid-cols-1 md:grid-cols-12">
                         <div className="md:col-span-4 flex flex-col items-center justify-center gap-3 p-8 border-b md:border-b-0 md:border-r border-line">

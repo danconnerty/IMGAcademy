@@ -147,7 +147,7 @@ export const FILMS = [
     { id: 'dyoVse-bKx4', title: 'NTangible in 90 seconds', label: 'Overview', poster: '/landing/films/ntangible-90.jpg' },
     { id: 'mhY7L_WyEEw', title: 'Measuring the invisible', label: 'TEDx talk · TEDxUW', poster: 'https://i.ytimg.com/vi/mhY7L_WyEEw/hqdefault.jpg' },
     { id: 'kqmujCqo3TE', title: 'Who do you hand the ball to?', label: 'Soccer', poster: 'https://i.ytimg.com/vi/kqmujCqo3TE/hqdefault.jpg' },
-    { id: '45MNCzxmOz4', title: 'Six Months to Daytona', label: 'RFK Racing · Part of the RFK TeK Alliance', poster: '/landing/films/rfk-poster.webp' },
+    { id: '45MNCzxmOz4', title: 'Six Months to Daytona', label: 'Roush Fenway Racing · Part of the RFK TeK Alliance', poster: '/landing/films/rfk-poster.webp' },
     { id: 'DIwamWeF0MA', title: 'A Different Voice', label: 'Hofstra Baseball', poster: '/landing/films/hofstra-poster.webp' },
 ];
 

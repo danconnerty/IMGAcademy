@@ -1,7 +1,7 @@
 
 import React from 'react';
 
-// The RFK mark is white-on-transparent, so it's rendered black to show on the light bar.
+// The Roush Fenway Racing mark is white-on-transparent, so it's rendered black to show on the light bar.
 const logos = [
     "/TeamLogos/RFK.png",
     "/TeamLogos/Appollon.png",
