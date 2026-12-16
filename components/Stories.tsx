@@ -40,7 +40,7 @@ const STORIES: Story[] = [
         ],
         note: 'Team results during the period NTangible has screened the crews. Context, not outcomes the assessment produced.',
         image: '/stories/rfk.webp', alt: 'Roush Fenway Racing pit crew in preparation',
-        lockup: '/stories/rfk-tek-alliance.png', lockupAlt: 'RFK TeK Alliance', lockupCls: 'h-12',
+        lockup: '/stories/rfk-tek-alliance.png', lockupAlt: 'Roush Fenway Racing', lockupCls: 'h-12',
         story: 'https://ntangible.co/stories/rfk-racing/', film: 'https://www.youtube.com/watch?v=45MNCzxmOz4',
     },
     {
