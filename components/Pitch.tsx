@@ -14,6 +14,7 @@ export const CREDITS: Credit[] = [
     { name: 'Sports Business Journal', detail: 'Feature · June 2026', logo: '/press/sbj.png', cls: 'h-6', href: 'https://www.sportsbusinessjournal.com/Articles/2026/06/24/ntangibles-pursuit-to-make-clutch-a-measurable-attribute/?issueId=AKO7YHR2AFDJJJ5NXWKUVL5NJE' },
     { name: 'TEDx', detail: 'Measuring the invisible · TEDxUW', logo: '/press/tedx.png', cls: 'h-6', href: 'https://www.youtube.com/watch?v=mhY7L_WyEEw' },
     { name: 'Youth Sports Business Report', detail: '2026 Rising Star Award', logo: '/press/ysbr.png', cls: 'h-12 [filter:invert(1)]', href: 'https://youthsportsbusinessreport.com/dan-connerty-wins-youth-sports-award-for-rising-star/' },
+    { name: 'Toronto Star', detail: '10 Canadian tech entrepreneurs to watch in 2027', logo: '/press/toronto-star-black.png', cls: 'h-4', href: 'https://www.thestar.com/business/mars/10-canadian-tech-entrepreneurs-to-watch-in-2027/article_39e0d108-1d1d-472e-8102-adfb1495e8de.html' },
     { name: 'ALL IN Canada', detail: '2026 Top 100 AI Company', logo: '/press/allin.png', cls: 'h-10' },
     { name: 'SMT Data Challenge', detail: '2026 winners', logo: '/press/smt-logo.png', cls: 'h-8', href: 'https://ntangible.co/blog/smt-data-challenge-2026-shift-happens/' },
     { name: 'MaRS Discovery District', detail: 'Accelerator · Toronto', logo: '/press/mars.png', cls: 'h-11', href: 'https://www.marsdd.com/' },
