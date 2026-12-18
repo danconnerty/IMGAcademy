@@ -601,6 +601,7 @@ const TEAM = [
 const PRESS = [
     { logo: '/SBJ.png', outlet: 'Sports Business Journal', type: 'Feature · June 24, 2026', title: 'NTangible\'s pursuit to make clutch a measurable attribute.', href: 'https://www.sportsbusinessjournal.com/Articles/2026/06/24/ntangibles-pursuit-to-make-clutch-a-measurable-attribute/?issueId=AKO7YHR2AFDJJJ5NXWKUVL5NJE' },
     { logo: '/ysbr.png', dark: true, outlet: 'Youth Sports Business Report', type: 'Award · 2026', title: 'Dan Connerty named a 2026 Rising Star.', href: 'https://youthsportsbusinessreport.com/dan-connerty-wins-youth-sports-award-for-rising-star/' },
+    { logo: '/toronto-star-black.png', logoCls: 'h-5', outlet: 'Toronto Star', type: 'Feature · Dec 2026', title: 'Dan Connerty named one of 10 Canadian tech entrepreneurs to watch in 2027.', href: 'https://www.thestar.com/business/mars/10-canadian-tech-entrepreneurs-to-watch-in-2027/article_39e0d108-1d1d-472e-8102-adfb1495e8de.html' },
     { logo: '/landing/smt-winners.webp', outlet: 'SMT Data Challenge', type: 'Award · 2026', title: 'NTangible\'s team won the 2026 SMT Data Challenge with Shift Happens.', href: 'https://ntangible.co/blog/smt-data-challenge-2026-shift-happens/' },
 ];
 const FILMS = [
@@ -652,11 +653,11 @@ export const AboutNTangible = ({ press = true }: { press?: boolean }) => (
         {/* Press and awards */}
         {press && <>
         <p className="nt-kicker mb-5">Press and awards</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-line-strong border border-line-strong rounded-card overflow-hidden mb-14">
             {PRESS.map(pr => (
                 <a key={pr.outlet} href={pr.href} target="_blank" rel="noopener noreferrer" className="group bg-white p-6 flex flex-col hover:bg-chip/40 transition-colors">
                     <span className={`self-start mb-4 inline-flex items-center ${'dark' in pr && pr.dark ? 'bg-ink rounded-md px-2 py-1' : ''}`}>
-                        <img src={pr.logo} alt={pr.outlet} loading="lazy" className="h-8 w-auto object-contain" />
+                        <img src={pr.logo} alt={pr.outlet} loading="lazy" className={`${'logoCls' in pr ? pr.logoCls : 'h-8'} w-auto max-w-full object-contain`} />
                     </span>
                     <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-gray-brand mb-2">{pr.outlet} &middot; {pr.type}</p>
                     <p className="text-ink text-base font-semibold leading-snug mb-4">{pr.title}</p>
